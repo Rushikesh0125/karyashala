@@ -20,14 +20,14 @@
  },
  "cast": {
   "sachin": {
-   "speaker": "soham_mr_narration",
-   "pace": 1.0,
-   "temperature": 0.8
+   "speaker": "nilesh_mr_conversation",
+   "pace": 1,
+   "temperature": 0.3
   },
   "bai": {
    "speaker": "neha_mr_narration",
-   "pace": 0.88,
-   "temperature": 0.8
+   "pace": 0.95,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "mrunal_mr_narration",

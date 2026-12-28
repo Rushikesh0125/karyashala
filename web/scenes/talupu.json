@@ -20,14 +20,14 @@
  },
  "cast": {
   "anu": {
-   "speaker": "mounika_te_narration",
-   "pace": 0.98,
-   "temperature": 0.9
+   "speaker": "kavitha_te_conversation",
+   "pace": 1,
+   "temperature": 0.3
   },
   "ravi": {
-   "speaker": "raviteja_te_narration",
-   "pace": 0.95,
-   "temperature": 0.9
+   "speaker": "venkat_te_narration",
+   "pace": 1,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "lavanya_te_narration",

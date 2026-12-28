@@ -21,13 +21,13 @@
  "cast": {
   "nila": {
    "speaker": "nila_ta_customer",
-   "pace": 1.03,
-   "temperature": 0.8
+   "pace": 1,
+   "temperature": 0.3
   },
   "kavin": {
    "speaker": "vijay_ta_narration",
-   "pace": 1.05,
-   "temperature": 0.8
+   "pace": 1,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "meenakshi_ta_narration",

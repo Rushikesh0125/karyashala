@@ -20,14 +20,14 @@
  },
  "cast": {
   "baba": {
-   "speaker": "ashok_hi_character",
-   "pace": 0.88,
-   "temperature": 0.8
+   "speaker": "kabir_hi_conversational",
+   "pace": 0.95,
+   "temperature": 0.3
   },
   "meera": {
-   "speaker": "kavya_hi_conversational",
-   "pace": 0.95,
-   "temperature": 0.8
+   "speaker": "shreya_hi_conversational",
+   "pace": 1,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "roopa_hi_narration",

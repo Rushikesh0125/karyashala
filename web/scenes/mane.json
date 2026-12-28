@@ -20,14 +20,14 @@
  },
  "cast": {
   "arjun": {
-   "speaker": "prajwal_kn_narration",
-   "pace": 1.02,
-   "temperature": 0.8
+   "speaker": "chetan_kn_conversation",
+   "pace": 1,
+   "temperature": 0.3
   },
   "kaveri": {
-   "speaker": "suchitra_kn_narration",
-   "pace": 0.92,
-   "temperature": 0.8
+   "speaker": "hamsa_kn_narration",
+   "pace": 0.95,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "hamsa_kn_narration",

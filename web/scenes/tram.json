@@ -21,13 +21,13 @@
  "cast": {
   "mitali": {
    "speaker": "roopa_bn_conversational",
-   "pace": 0.92,
-   "temperature": 0.8
+   "pace": 1,
+   "temperature": 0.3
   },
   "anirban": {
    "speaker": "arnab_bn_conversation",
-   "pace": 0.92,
-   "temperature": 0.8
+   "pace": 1,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "roopa_bn_conversational",

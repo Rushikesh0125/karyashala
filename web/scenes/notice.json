@@ -20,14 +20,14 @@
  },
  "cast": {
   "dev": {
-   "speaker": "dev_en_conversational",
-   "pace": 0.97,
-   "temperature": 0.8
+   "speaker": "deven_en_conversation",
+   "pace": 1,
+   "temperature": 0.3
   },
   "farah": {
    "speaker": "roopa_en_conversational",
-   "pace": 0.95,
-   "temperature": 0.8
+   "pace": 1,
+   "temperature": 0.3
   },
   "wings": {
    "speaker": "aditi_en_stories",
