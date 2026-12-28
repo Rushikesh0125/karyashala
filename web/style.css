@@ -102,3 +102,7 @@ video#demo { margin-top:1rem } #demo.mirror { transform:scaleX(-1) } #demostate 
 @media (max-width:44rem) { .pair { grid-template-columns:1fr; gap:0 } #castlist li { grid-template-columns:1fr 1fr } #castlist button { justify-self:start } #newlines li { grid-template-columns:1fr 1fr } #newlines li > div:nth-child(2) { grid-column:1/-1; order:3 } .tools { grid-column:1/-1; order:4 } }
 /* Each word with its sound right below it */
 .w { display:inline-block; vertical-align:top; text-align:center } .w .say { display:block; font-style:normal; font-weight:500; font-size:max(.88rem,.5em); line-height:1.25; color:var(--gold); padding:0 .12em; letter-spacing:.01em } #wings .say { color:#fff }
+/* A word that plays when tapped */
+button.w { font:inherit; color:inherit; background:none; padding:.1em .22em; margin:0 -.22em; border-radius:6px } button.w:hover { background:rgb(251 243 234/.14) } button.w.playing { background:var(--gold); color:var(--ink) } button.w.playing .say { color:inherit }
+button.w.getting { animation:getting .7s ease-in-out infinite alternate } @keyframes getting { from { background:rgb(255 182 46/.12) } to { background:rgb(255 182 46/.42) } }
+#heard:not(:empty) { position:fixed; left:50%; bottom:1.4rem; transform:translateX(-50%); width:max-content; max-width:88vw; background:var(--lamp); color:var(--ink); border-radius:8px; padding:.8rem 1.2rem; font-weight:600; z-index:9 }

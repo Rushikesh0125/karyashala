@@ -4,6 +4,7 @@ import { warm } from './clips.js';
 import { allMine, dropMine, saveMine } from './mine.js';
 import { openNew } from './new.js';
 import { addSounds, dialogue } from './say.js';
+import { hush, playable } from './hear.js';
 import { LANGS } from './voices.js';
 import { $, make, art, clock, FEELINGS, loadScenes, loadTake, openDevices, send, shared } from './ui.js';
 
@@ -66,7 +67,7 @@ function choose(s) {
 function drawScript() {
   $('script').replaceChildren(...scene.lines.map((l) => {
     const words = make('p');
-    words.append(...dialogue(scene, l.text, l.roman));
+    words.append(...playable(dialogue(scene, l.text, l.roman), scene, l));
     words.lang = scene.lang;
     return make('li', { className: l.who === role ? 'mine' : '' }, make('b', { textContent: scene.roles[l.who].nameEn + (l.who === role ? ' (you)' : '') }), words,
       ...[l.en, [FEELINGS[l.feel], l.note].filter(Boolean).join('. ')].filter((x, n) => x && (!n || scene.mine)).map((x) => make('small', { textContent: x })));
@@ -83,6 +84,7 @@ async function spellOut(s) {
 // The address says which scene is open, so Back works and a scene can be linked to.
 function route() {
   if (run) return;
+  hush();
   const id = location.hash.slice(1), s = [...mine, ...samples].find((x) => x.id === id);
   $('take').pause();
   $('source').pause();
@@ -98,6 +100,7 @@ function route() {
 addEventListener('hashchange', route);
 
 async function begin(demo) {
+  hush();
   $('problem').textContent = '';
   $('source').pause();
   for (const b of ['start', 'demo', 'again']) $(b).disabled = true;

@@ -24,3 +24,8 @@ test('words already in English letters are not repeated', () => {
   assert.deepEqual(sounds('Bas ek chai.', undefined, 'hi-IN').map((x) => x[1]), ['', '', '']);
   assert.deepEqual(sounds('ठीक है OK', undefined, 'hi-IN').map((x) => x[1]), ['theek', 'hai', '']);
 });
+test('only the word itself is sent to be spoken, with its vowel signs intact', async () => {
+  globalThis.Audio ??= class {}; globalThis.indexedDB ??= { open: () => ({}) };
+  const { bare } = await import('../web/hear.js');
+  assert.deepEqual(['குடுங்க.', '"Fine,', "can't", 'है।', '—', 'चाबी...'].map(bare), ['குடுங்க', 'Fine', "can't", 'है', '', 'चाबी']);
+});
