@@ -1,0 +1,130 @@
+{
+ "id": "tram",
+ "title": "শেষ ট্রাম",
+ "titleEn": "The Last Tram",
+ "lang": "bn-IN",
+ "language": "Bengali",
+ "genre": "Romance",
+ "setup": "Kolkata, midnight rain. She has come to return an umbrella he lost five years ago.",
+ "roles": {
+  "mitali": {
+   "name": "মিতালী",
+   "nameEn": "Mitali",
+   "about": "Took five years to walk to this tram stop."
+  },
+  "anirban": {
+   "name": "অনির্বাণ",
+   "nameEn": "Anirban",
+   "about": "Has come here in the rain more often than he will admit."
+  }
+ },
+ "cast": {
+  "mitali": {
+   "speaker": "roopa_bn_conversational",
+   "pace": 0.92,
+   "temperature": 0.8
+  },
+  "anirban": {
+   "speaker": "arnab_bn_conversation",
+   "pace": 0.92,
+   "temperature": 0.8
+  },
+  "wings": {
+   "speaker": "roopa_bn_conversational",
+   "pace": 0.95,
+   "temperature": 0.4
+  }
+ },
+ "lines": [
+  {
+   "who": "anirban",
+   "text": "শেষ ট্রামটা চলে গেছে।",
+   "roman": "Shesh tram-ta chole gechhe.",
+   "en": "The last tram has gone.",
+   "feel": "cold",
+   "wait": 3.5,
+   "cover": "শেষ ট্রামটা চলে গেল, তাই না?"
+  },
+  {
+   "who": "mitali",
+   "text": "জানি। আমি ট্রামের জন্য দাঁড়িয়ে নেই।",
+   "roman": "Jaani. Aami tramer jonno daariye nei.",
+   "en": "I know. I'm not waiting for the tram.",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "তুমি কি ট্রামের জন্য দাঁড়িয়ে আছ?"
+  },
+  {
+   "who": "anirban",
+   "text": "তাহলে এই বৃষ্টিতে কার জন্য দাঁড়িয়ে আছ?",
+   "roman": "Tahole ei brishtite kaar jonno daariye aachho?",
+   "en": "Then who are you waiting for in this rain?",
+   "feel": "suspicious",
+   "wait": 3.5,
+   "cover": "জানতে চাও না, কার জন্য দাঁড়িয়ে আছি?"
+  },
+  {
+   "who": "mitali",
+   "text": "ছাতাটা ফেরত দিতে এসেছি। পাঁচ বছর ধরে আমার কাছে পড়ে আছে।",
+   "roman": "Chhata-ta pherot dite eshechhi. Paanch bochhor dhore aamar kaachhe pore aachhe.",
+   "en": "I came to return the umbrella. It has been with me for five years.",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "ওটা আমার ছাতা না? এতদিন তোমার কাছে ছিল?"
+  },
+  {
+   "who": "anirban",
+   "text": "ওটা আমি ইচ্ছে করেই ফেলে গিয়েছিলাম।",
+   "roman": "Ota aami ichchhe korei phele giyechhilam.",
+   "en": "I left it behind on purpose.",
+   "feel": "proud",
+   "wait": 3.5,
+   "cover": "ছাতাটা কি ইচ্ছে করে ফেলে গিয়েছিলে?"
+  },
+  {
+   "who": "mitali",
+   "text": "ইচ্ছে করে? কেন?",
+   "roman": "Ichchhe kore? Keno?",
+   "en": "On purpose? Why?",
+   "feel": "shocked",
+   "wait": 3.5,
+   "cover": "কেন ফেলে গিয়েছিলাম, জানতে চাও?"
+  },
+  {
+   "who": "anirban",
+   "text": "যাতে ফেরত দিতে একদিন আসো।",
+   "roman": "Jaate pherot dite ekdin aasho.",
+   "en": "So that one day you would come to return it.",
+   "feel": "tender",
+   "wait": 3.5,
+   "cover": "যাতে আমি ফেরত দিতে আসি? তাই?"
+  },
+  {
+   "who": "mitali",
+   "text": "পাঁচ বছর লাগল। রাগ করোনি?",
+   "roman": "Paanch bochhor laaglo. Raag koroni?",
+   "en": "It took five years. Weren't you angry?",
+   "feel": "sorry",
+   "wait": 3.5,
+   "cover": "পাঁচ বছর লাগল তোমার আসতে।"
+  },
+  {
+   "who": "anirban",
+   "text": "রোজ বৃষ্টিতে ভিজেছি। রাগ ধুয়ে গেছে।",
+   "roman": "Roj brishtite bhijechhi. Raag dhuye gechhe.",
+   "en": "I got wet in the rain every day. The anger washed away.",
+   "feel": "tender",
+   "wait": 3.5,
+   "cover": "তোমার রাগ কি ধুয়ে গেছে?"
+  },
+  {
+   "who": "mitali",
+   "text": "চলো, হেঁটে যাই। ছাতা তো একটাই।",
+   "roman": "Cholo, hente jaai. Chhata to ektai.",
+   "en": "Come, let's walk. There's only one umbrella.",
+   "feel": "hopeful",
+   "wait": 3.5,
+   "cover": "চলো, একটাই ছাতা। হেঁটে যাই।"
+  }
+ ]
+}
