@@ -95,6 +95,7 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 | `api/scripts.js` | Reads files, understands scenes and speaks lines, through Sarvam |
 | `web/match.js` | Compares what you said with the line |
 | `web/cue.js` | Decides when to whisper and when the cast covers |
+| `web/mode.js` | Dark and light modes. Both sets of colours are at the top of `web/style.css` |
 | `web/rehearsal.js` | Runs a take: sound, listening, recording |
 | `web/watch.js` | The friend's or coach's page: guess, demonstrate, advise |
 | `web/feedback.js` | The actor's private feedback page |
