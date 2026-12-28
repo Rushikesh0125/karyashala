@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Your feedback | The Prompter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page" id="gone" hidden><header><p class="mark">The Prompter</p></header><p class="lead" id="why"></p><p><a class="button" href="./">Back to the scene</a></p></main>
+<main class="page" id="feedback" hidden>
+  <header><p class="mark">The Prompter</p><p id="who"></p></header>
+  <div class="spread">
+    <section class="setup"><video id="take" controls playsinline></video>
+      <div class="go"><a class="button main" href="./">Do another take</a><button id="copy">Copy the link again</button><button id="delete">Delete this take</button></div>
+      <p class="fine" id="expires"></p><p id="problem" role="alert"></p></section>
+    <section><h2>What people saw</h2><p id="empty" class="fine">No replies yet. This page checks for new ones while it's open.</p><ol id="lines"></ol><h2 id="noteshead" hidden>What they told you</h2><ul id="notes" class="plain"></ul></section>
+  </div>
+</main>
+<script type="module" src="feedback.js"></script>
+</body>
+</html>
