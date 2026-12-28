@@ -4,64 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Prompter</title>
-<meta name="description" content="Rehearse a scene with a cast that waits for you, and a whisper when you forget your line.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Act short scenes in seven languages with a cast that waits for you, and a whisper when you forget your line.">
+<meta name="theme-color" content="#150f13">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="book">
-  <header><p class="mark">The Prompter</p><p>Act with a cast that waits for you. Forget a line and someone whispers it.</p></header>
-  <div class="spread">
-    <section class="setup" aria-labelledby="title">
-      <h1 id="title" lang="hi"></h1>
-      <p id="premise"></p>
-      <fieldset id="roles"><legend>Who will you play?</legend></fieldset>
-      <fieldset class="small"><legend>During the scene</legend>
-        <label><input type="checkbox" id="camera" checked> Record me on camera</label>
-        <label><input type="checkbox" id="showlines"> Show my lines on screen</label>
-      </fieldset>
-      <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
-      <p id="problem" role="alert"></p>
-      <p class="fine">Headphones work best, so the cast doesn't leak into your microphone. Your recording stays in this browser unless you share it. The sound of your lines goes to Sarvam to check the words.</p>
-      <div id="shared" hidden><h2>Feedback on your takes</h2><ul id="sharedlist" class="plain"></ul></div>
-    </section>
-    <section aria-label="Script" class="script"><ol id="script"></ol></section>
+<nav id="nav"><a class="logo" href="#">The Prompter</a><a href="#mine" id="minelink" hidden>Feedback on your takes</a></nav>
+
+<main id="home" hidden>
+  <section id="hero"><img alt="" id="heroart"><div class="herotext"><p class="kind" id="herokind"></p><h1 id="herotitle" class="title"></h1><p id="heroen" class="en"></p><p id="herosetup"></p>
+    <div class="go"><a class="button main" id="heroplay">Act this scene</a><button id="herodemo">Watch a demo</button></div></div></section>
+  <section class="shelf" aria-labelledby="pick"><h2 id="pick">Pick a scene</h2><div id="langs" class="chips" role="group" aria-label="Language"></div><ul id="posters" class="posters"></ul></section>
+  <section class="how"><h2>How it works</h2><p>The cast says their lines and waits for yours. Freeze, and someone in the wings whispers the next words. Watch your take back, then send it to a friend or your coach.</p></section>
+  <section id="mine" class="shelf" hidden><h2>Feedback on your takes</h2><ul id="sharedlist" class="plain"></ul></section>
+</main>
+
+<main id="scene" hidden>
+  <div class="cover"><img alt="" id="art"></div>
+  <div class="about">
+    <p class="kind" id="kind"></p><h1 id="title" class="title"></h1><p id="titleen" class="en"></p><p id="setup" class="lead"></p>
+    <fieldset id="roles"><legend>Who will you play?</legend></fieldset>
+    <div class="options"><label><input type="checkbox" id="camera" checked> Record me on camera</label><label><input type="checkbox" id="showlines"> Show my lines while I act</label></div>
+    <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
+    <p id="problem" role="alert"></p>
+    <p class="fine">Use headphones, so the cast doesn't leak into your microphone. The sound of your lines goes to Sarvam to check the words. Your recording stays in this browser unless you share it.</p>
+    <h2>The script</h2><ol id="script"></ol>
   </div>
 </main>
 
 <main id="stage" hidden>
-  <video id="mirror" muted playsinline></video>
-  <div class="names" aria-hidden="true"><span id="nameA" lang="hi"></span><span id="nameB" lang="hi"></span></div>
-  <p id="wings" lang="hi" aria-live="polite"></p>
+  <img id="backdrop" alt=""><video id="mirror" muted playsinline></video>
+  <div class="names" aria-hidden="true"><span id="nameA"></span><span id="nameB"></span></div>
+  <p id="wings" aria-live="polite"></p>
   <div class="foot">
-    <p id="turn" aria-live="polite"></p>
-    <p id="caption" lang="hi"></p>
-    <p id="captionEn"></p>
-    <div id="meter" aria-hidden="true"><i></i></div>
+    <p id="turn" aria-live="polite"></p><p id="caption"></p><p id="captionEn"></p>
+    <div id="meter" aria-hidden="true"><i></i></div><ol id="beats" aria-hidden="true"></ol>
   </div>
-  <p id="tag"></p>
-  <button id="stop">Stop the scene</button>
+  <p id="tag"></p><button id="stop">Stop</button>
 </main>
 
-<main id="review" hidden>
-  <header><p class="mark">The Prompter</p><p id="takeinfo"></p></header>
+<main id="review" class="page" hidden>
+  <p class="kind" id="takeinfo"></p><h1 id="verdict"></h1>
   <div class="spread">
     <section><video id="take" controls playsinline></video>
-      <div class="go"><button id="again" class="main">Do it again</button><a id="save" class="button">Save this take</a><button id="back">Back to the script</button></div>
-      <div id="takes" class="takes"></div>
-    </section>
-    <section aria-labelledby="yours"><h2 id="yours">Your lines</h2><p class="fine">Press a line to see it again.</p><ol id="results"></ol>
-      <div id="sharing"><h2>Ask a friend or your coach</h2>
-        <form id="shareform"><p class="fine">They watch your take, guess what you were feeling, and can record how they'd play a line. They won't see your answers until they've replied.</p>
-          <div id="aims"></div>
-          <label for="actor">Your name</label><input id="actor" maxlength="40" autocomplete="name">
-          <label for="ask">Anything you want them to look for?</label><input id="ask" maxlength="300">
-          <p class="fine">Anyone with the link can watch. You can delete it any time, and it deletes itself after 7 days.</p>
-          <p id="shareproblem" role="alert"></p><button class="main" id="sharebutton">Upload and make a link</button></form>
-        <div id="linkbox" hidden><label for="link">Send this link</label><input id="link" readonly>
-          <p id="localonly" class="fine">You're running The Prompter on your own computer, so this link opens only here for now.</p>
-          <div class="go"><button id="copy" class="main">Copy link</button><a id="tofeedback" class="button">See feedback</a></div></div></div></section>
+      <div class="go"><button id="again" class="main">Do it again</button><a id="save" class="button">Save this take</a><button id="back">Back to the scene</button></div>
+      <div id="takes" class="chips"></div>
+      <h2 id="yours">Your lines</h2><ol id="results"></ol></section>
+    <section id="sharing" class="panel"><h2>Ask a friend or your coach</h2>
+      <form id="shareform"><p class="fine">They guess what you were feeling and can record how they'd play a line. They see your answers only after replying.</p>
+        <div id="aims"></div>
+        <label for="actor">Your name</label><input id="actor" maxlength="40" autocomplete="name">
+        <label for="ask">Anything you want them to look for?</label><input id="ask" maxlength="300">
+        <p class="fine">Anyone with the link can watch. You can delete it any time, and it deletes itself after 7 days.</p>
+        <p id="shareproblem" role="alert"></p><button class="main" id="sharebutton">Upload and make a link</button></form>
+      <div id="linkbox" hidden><label for="link">Send this link</label><input id="link" readonly>
+        <p id="localonly" class="fine">You're running The Prompter on your own computer, so this link opens only here for now.</p>
+        <div class="go"><button id="copy" class="main">Copy link</button><a id="tofeedback" class="button">See feedback</a></div></div></section>
   </div>
 </main>
 <script type="module" src="app.js"></script>

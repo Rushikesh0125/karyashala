@@ -1,0 +1,12 @@
+/* Anek is one type family drawn for many Indian scripts, so every language looks at home.
+   Titles get a display face that suits their script and mood. */
+@import url("https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700;800&family=Anek+Devanagari:wght@400;600&family=Anek+Tamil:wght@400;600&family=Anek+Telugu:wght@400;600&family=Anek+Bangla:wght@400;600&family=Anek+Kannada:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Arima:wght@700&family=Ramaraja&family=Galada&family=Baloo+Tamma+2:wght@800&family=Abril+Fatface&display=swap");
+:root { --text:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Bangla","Anek Kannada",system-ui,sans-serif }
+.title { font-family:"Abril Fatface",var(--text); font-weight:400 }
+.title:lang(hi) { font-family:"Rozha One",serif }
+.title:lang(mr) { font-family:"Yatra One",serif }
+.title:lang(ta) { font-family:"Arima",serif; font-weight:700 }
+.title:lang(te) { font-family:"Ramaraja",serif }
+.title:lang(bn) { font-family:"Galada",serif }
+.title:lang(kn) { font-family:"Baloo Tamma 2",serif; font-weight:800 }
