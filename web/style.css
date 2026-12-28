@@ -82,3 +82,21 @@ video#demo { margin-top:1rem } #demo.mirror { transform:scaleX(-1) } #demostate 
 }
 @media (max-width:30rem) { #roles { grid-template-columns:1fr } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important } }
+
+/* Bringing your own scene */
+#hero h1 { font-size:clamp(2.6rem,6.2vw,5rem); line-height:1.08 } #herosetup { max-width:42ch; margin-top:1rem }
+#new form { max-width:62rem } #new > section > .lead { margin-top:.6rem; max-width:60ch } #new h2 { margin:2.4rem 0 .4rem }
+#bringform > .main, #checkform > .main { margin-top:1.6rem } #bringform .fine { margin-top:1.4rem }
+#drop { border:2px dashed var(--seam); border-radius:10px; padding:clamp(1.8rem,6vw,3.6rem) 1.5rem; text-align:center; cursor:pointer; background:var(--velvet) } #drop:hover, #drop.over { border-color:var(--gold) }
+#drop:has(:focus-visible) { outline:3px solid var(--lamp); outline-offset:3px } #drop b { display:block; font-size:1.5rem } #drop span { display:block; color:var(--dim); font-weight:400; max-width:46ch; margin:.4rem auto 0 } #drop input { position:absolute; opacity:0; width:1px; height:1px }
+#picked li { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem } #picked b { overflow-wrap:anywhere } #picked span { color:var(--dim) } #picked button, .tools button, #castlist button { padding:.55em .9em; font-weight:500 } #picked button { margin-left:auto }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem }
+.sweep { height:5px; border-radius:3px; max-width:26rem; margin-top:1.6rem; overflow:hidden; background:var(--velvet) } .sweep::after { content:""; display:block; width:35%; height:100%; border-radius:3px; background:var(--gold); animation:sweep 1.6s ease-in-out infinite alternate } @keyframes sweep { to { transform:translateX(186%) } }
+#found { margin-top:1.2rem; max-width:52rem } #found button { width:100%; text-align:left; background:var(--velvet); font-weight:400; line-height:1.45; padding:1.1rem 1.3rem } #found button:hover { background:#33262d } #found b { display:block; font-size:1.3rem; font-weight:600 } #found span { display:block } #found small { font-size:.97rem; color:var(--dim) }
+#castlist li { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto; gap:.7rem; align-items:end }
+#newlines li { display:grid; grid-template-columns:minmax(7rem,1fr) minmax(0,4fr) minmax(7rem,.9fr); gap:.2rem .8rem; padding:.7rem 0; align-items:start } #newlines textarea { font-size:1.2rem; field-sizing:content; resize:none } #newlines small { font-size:1rem; color:var(--dim); display:block; margin-top:.2rem }
+.tools { display:flex; gap:.5rem; grid-column:2 } #newlines .tools button { background:none; color:var(--dim); padding:.35em .5em; margin-left:-.5em; font-size:.95rem } #newlines .tools button:hover { color:var(--lamp); text-decoration:underline }
+#newlines .doubt textarea { border-color:var(--miss) } #newlines .doubt p { color:var(--miss); margin-top:.3rem } #leftlist li { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; justify-content:space-between }
+#casting:empty { display:none } #casting { margin-top:.9rem; font-weight:500 } .role .wants { color:var(--lamp) } #source { width:100%; max-height:26rem; background:#0b0709; border-radius:8px; margin-top:.6rem } #manage { margin-top:.4rem }
+.names.many { flex-wrap:wrap; align-content:center; gap:.1em .8em; padding:0 6vw; font-size:clamp(1.8rem,5vw,3.8rem) }
+@media (max-width:44rem) { .pair { grid-template-columns:1fr; gap:0 } #castlist li { grid-template-columns:1fr 1fr } #castlist button { justify-self:start } #newlines li { grid-template-columns:1fr 1fr } #newlines li > div:nth-child(2) { grid-column:1/-1; order:3 } .tools { grid-column:1/-1; order:4 } }

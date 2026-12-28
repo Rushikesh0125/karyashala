@@ -2,10 +2,9 @@
 export const $ = (id) => document.getElementById(id);
 export const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-export const FEELINGS = {
-  nervous: 'Nervous', hurt: 'Hurt', cold: 'Cold', angry: 'Angry', tender: 'Tender', afraid: 'Afraid',
-  proud: 'Proud', sorry: 'Sorry', shocked: 'Shocked', playful: 'Playful', hopeful: 'Hopeful', suspicious: 'Suspicious',
-};
+export { FEELINGS } from './feelings.js';
+/** The picture for a scene. Uploaded scenes share an empty stage. */
+export const art = (s, wide = false) => `art/${s.mine ? 'stage' : s.id}${wide ? '-wide' : ''}.webp`;
 export async function loadScene(id) {
   if (!/^[a-z]{1,20}$/.test(id)) return null;
   const res = await fetch(`scenes/${id}.json`);

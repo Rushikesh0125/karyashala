@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Prompter</title>
-<meta name="description" content="Act short scenes in seven languages with a cast that waits for you, and a whisper when you forget your line.">
+<meta name="description" content="Upload your script and rehearse with an AI cast that waits for you, and whispers when you forget your line.">
 <meta name="theme-color" content="#150f13">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
@@ -12,11 +12,43 @@
 <nav id="nav"><a class="logo" href="#">The Prompter</a><a href="#mine" id="minelink" hidden>Feedback on your takes</a></nav>
 
 <main id="home" hidden>
-  <section id="hero"><img alt="" id="heroart"><div class="herotext"><p class="kind" id="herokind"></p><h1 id="herotitle" class="title"></h1><p id="heroen" class="en"></p><p id="herosetup"></p>
-    <div class="go"><a class="button main" id="heroplay">Act this scene</a><button id="herodemo">Watch a demo</button></div></div></section>
-  <section class="shelf" aria-labelledby="pick"><h2 id="pick">Pick a scene</h2><div id="langs" class="chips" role="group" aria-label="Language"></div><ul id="posters" class="posters"></ul></section>
+  <section id="hero"><img alt="" id="heroart" src="art/stage-wide.webp"><div class="herotext"><h1>Bring your scene.<br>We'll bring the cast.</h1>
+    <p id="herosetup">Upload your script or a recording of the scene. AI finds the roles and lines, casts the other parts, and rehearses with you.</p>
+    <div class="go"><a class="button main" href="#new">Upload your scene</a><a class="button" href="#pick">Try a sample</a></div></div></section>
+  <section id="own" class="shelf" hidden><h2>Your scenes</h2><ul id="ownlist" class="posters"></ul></section>
+  <section class="shelf" aria-labelledby="pick"><h2 id="pick">Sample scenes</h2><div id="langs" class="chips" role="group" aria-label="Language"></div><ul id="posters" class="posters"></ul></section>
   <section class="how"><h2>How it works</h2><p>The cast says their lines and waits for yours. Freeze, and someone in the wings whispers the next words. Watch your take back, then send it to a friend or your coach.</p></section>
   <section id="mine" class="shelf" hidden><h2>Feedback on your takes</h2><ul id="sharedlist" class="plain"></ul></section>
+</main>
+
+<main id="new" class="page" hidden>
+  <section id="bring">
+    <h1>Bring your scene</h1>
+    <form id="bringform">
+      <label id="drop" for="files"><b>Choose a file, or drop it here</b><span>Your script as a PDF, Word file, text file or photo of the page. Or the scene itself as video or sound.</span>
+        <input type="file" id="files" multiple accept=".pdf,.docx,.txt,.fountain,.md,.png,.jpg,.jpeg,.tif,.tiff,audio/*,video/*"></label>
+      <ul id="picked" class="plain"></ul>
+      <label for="paste">Or paste the script</label><textarea id="paste" rows="6" maxlength="200000"></textarea>
+      <div class="pair"><div><label for="scriptlang">Language</label><select id="scriptlang"><option value="">Work it out for me</option></select></div>
+        <div id="people" hidden><label for="count">How many people speak?</label><select id="count"><option value="">Not sure</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+      <p id="bringproblem" role="alert"></p>
+      <button class="main">Read my scene</button>
+      <p class="fine">Add both a script and a recording, and the words come from the script while the recording stays here for you to watch. Up to 20 pages or 10 minutes. Files go to Sarvam to be read. Your scene is then kept only in this browser. Use scripts you're allowed to use.</p>
+    </form>
+  </section>
+  <section id="reading" hidden><h1>Reading your scene</h1><p id="doing" class="lead" aria-live="polite"></p><div class="sweep" aria-hidden="true"></div></section>
+  <section id="choose" hidden><h1>Which scene?</h1><ul id="found" class="plain"></ul></section>
+  <section id="check" hidden>
+    <h1>Check the script</h1><p id="checklead" class="lead"></p>
+    <form id="checkform">
+      <div class="pair"><div><label for="newtitle">Title</label><input id="newtitle" maxlength="120"></div><div><label for="newsetup">What's happening</label><textarea id="newsetup" rows="2" maxlength="400"></textarea></div></div>
+      <h2>The cast</h2><ul id="castlist" class="plain"></ul>
+      <div id="left" hidden><h2>Did we miss these?</h2><p class="fine">They look like spoken lines in your script but aren't in the scene yet.</p><ul id="leftlist" class="plain"></ul></div>
+      <h2>The lines</h2><ol id="newlines"></ol>
+      <p id="checkproblem" role="alert"></p>
+      <button class="main">Save and rehearse</button>
+    </form>
+  </section>
 </main>
 
 <main id="scene" hidden>
@@ -26,15 +58,16 @@
     <fieldset id="roles"><legend>Who will you play?</legend></fieldset>
     <div class="options"><label><input type="checkbox" id="camera" checked> Record me on camera</label><label><input type="checkbox" id="showlines"> Show my lines while I act</label></div>
     <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
-    <p id="problem" role="alert"></p>
+    <p id="casting" aria-live="polite"></p><p id="problem" role="alert"></p>
     <p class="fine">Use headphones, so the cast doesn't leak into your microphone. The sound of your lines goes to Sarvam to check the words. Your recording stays in this browser unless you share it.</p>
-    <h2>The script</h2><ol id="script"></ol>
+    <div id="original" hidden><h2>The original scene</h2><video id="source" controls playsinline></video></div>
+    <h2>The script</h2><div id="manage" class="go" hidden><button id="edit">Edit the script</button><button id="remove">Delete this scene</button></div><ol id="script"></ol>
   </div>
 </main>
 
 <main id="stage" hidden>
   <img id="backdrop" alt=""><video id="mirror" muted playsinline></video>
-  <div class="names" aria-hidden="true"><span id="nameA"></span><span id="nameB"></span></div>
+  <div class="names" id="names" aria-hidden="true"></div>
   <p id="wings" aria-live="polite"></p>
   <div class="foot">
     <p id="turn" aria-live="polite"></p><p id="caption"></p><p id="captionEn"></p>
