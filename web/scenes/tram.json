@@ -43,7 +43,8 @@
    "en": "The last tram has gone.",
    "feel": "cold",
    "wait": 3.5,
-   "cover": "শেষ ট্রামটা চলে গেল, তাই না?"
+   "cover": "শেষ ট্রামটা চলে গেল, তাই না?",
+   "coverRoman": "shesh traamta chole gelo tai na"
   },
   {
    "who": "mitali",
@@ -52,7 +53,8 @@
    "en": "I know. I'm not waiting for the tram.",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "তুমি কি ট্রামের জন্য দাঁড়িয়ে আছ?"
+   "cover": "তুমি কি ট্রামের জন্য দাঁড়িয়ে আছ?",
+   "coverRoman": "tumi ki traamer jonno daariye aachho"
   },
   {
    "who": "anirban",
@@ -61,7 +63,8 @@
    "en": "Then who are you waiting for in this rain?",
    "feel": "suspicious",
    "wait": 3.5,
-   "cover": "জানতে চাও না, কার জন্য দাঁড়িয়ে আছি?"
+   "cover": "জানতে চাও না, কার জন্য দাঁড়িয়ে আছি?",
+   "coverRoman": "jaante chao na kaar jonno daariye aachhi"
   },
   {
    "who": "mitali",
@@ -70,7 +73,8 @@
    "en": "I came to return the umbrella. It has been with me for five years.",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "ওটা আমার ছাতা না? এতদিন তোমার কাছে ছিল?"
+   "cover": "ওটা আমার ছাতা না? এতদিন তোমার কাছে ছিল?",
+   "coverRoman": "ota aamar chhaata na etodin tomar kaachhe chhilo"
   },
   {
    "who": "anirban",
@@ -79,7 +83,8 @@
    "en": "I left it behind on purpose.",
    "feel": "proud",
    "wait": 3.5,
-   "cover": "ছাতাটা কি ইচ্ছে করে ফেলে গিয়েছিলে?"
+   "cover": "ছাতাটা কি ইচ্ছে করে ফেলে গিয়েছিলে?",
+   "coverRoman": "chhaatata ki ichchhe kore phele giyechhile"
   },
   {
    "who": "mitali",
@@ -88,7 +93,8 @@
    "en": "On purpose? Why?",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "কেন ফেলে গিয়েছিলাম, জানতে চাও?"
+   "cover": "কেন ফেলে গিয়েছিলাম, জানতে চাও?",
+   "coverRoman": "keno phele giyechhilam jaante chao"
   },
   {
    "who": "anirban",
@@ -97,7 +103,8 @@
    "en": "So that one day you would come to return it.",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "যাতে আমি ফেরত দিতে আসি? তাই?"
+   "cover": "যাতে আমি ফেরত দিতে আসি? তাই?",
+   "coverRoman": "jaate aami ferot dite aashi tai"
   },
   {
    "who": "mitali",
@@ -106,7 +113,8 @@
    "en": "It took five years. Weren't you angry?",
    "feel": "sorry",
    "wait": 3.5,
-   "cover": "পাঁচ বছর লাগল তোমার আসতে।"
+   "cover": "পাঁচ বছর লাগল তোমার আসতে।",
+   "coverRoman": "paanch bochhor laaglo tomar aaste"
   },
   {
    "who": "anirban",
@@ -115,7 +123,8 @@
    "en": "I got wet in the rain every day. The anger washed away.",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "তোমার রাগ কি ধুয়ে গেছে?"
+   "cover": "তোমার রাগ কি ধুয়ে গেছে?",
+   "coverRoman": "tomar raag ki dhuye gechhe"
   },
   {
    "who": "mitali",
@@ -124,7 +133,8 @@
    "en": "Come, let's walk. There's only one umbrella.",
    "feel": "hopeful",
    "wait": 3.5,
-   "cover": "চলো, একটাই ছাতা। হেঁটে যাই।"
+   "cover": "চলো, একটাই ছাতা। হেঁটে যাই।",
+   "coverRoman": "cholo ektai chhaata hete jaai"
   }
  ]
 }

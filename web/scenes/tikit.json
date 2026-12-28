@@ -43,7 +43,8 @@
    "en": "Tickets! Come on, tickets, quickly!",
    "feel": "proud",
    "wait": 3.5,
-   "cover": "कंडक्टर, तिकीट द्या ना."
+   "cover": "कंडक्टर, तिकीट द्या ना.",
+   "coverRoman": "kandaktar tikit dya na"
   },
   {
    "who": "bai",
@@ -52,7 +53,8 @@
    "en": "One for Shivajinagar. I don't have change.",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "कुठे जायचं? शिवाजीनगर? सुट्टे द्या."
+   "cover": "कुठे जायचं? शिवाजीनगर? सुट्टे द्या.",
+   "coverRoman": "kuthe jaycha shivajinagar sutte dya"
   },
   {
    "who": "sachin",
@@ -61,7 +63,8 @@
    "en": "Granny, no change, no ride. Get off.",
    "feel": "cold",
    "wait": 3.5,
-   "cover": "सुट्टे नाहीत म्हणून खाली उतरवणार का?"
+   "cover": "सुट्टे नाहीत म्हणून खाली उतरवणार का?",
+   "coverRoman": "sutte nahit mhanun khali utarvanar ka"
   },
   {
    "who": "bai",
@@ -70,7 +73,8 @@
    "en": "Not Granny. Call me Teacher. Your voice is still the same, Sachin.",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "आजी नाही तर काय म्हणू? बाई?"
+   "cover": "आजी नाही तर काय म्हणू? बाई?",
+   "coverRoman": "aaji nahi tar kay mhanu bai"
   },
   {
    "who": "sachin",
@@ -79,7 +83,8 @@
    "en": "Deshpande Teacher? You recognised me?",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "हो, मी देशपांडे बाई. ओळखलंस ना?"
+   "cover": "हो, मी देशपांडे बाई. ओळखलंस ना?",
+   "coverRoman": "ho mi deshpande bai olakhlas na"
   },
   {
    "who": "bai",
@@ -88,7 +93,8 @@
    "en": "How could I forget the boy on the last bench?",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "मी शेवटच्या बाकावरचा मुलगा. आठवतो का?"
+   "cover": "मी शेवटच्या बाकावरचा मुलगा. आठवतो का?",
+   "coverRoman": "mi shevatchya bakavarcha mulga aathvato ka"
   },
   {
    "who": "sachin",
@@ -97,7 +103,8 @@
    "en": "You said nothing would ever come of me.",
    "feel": "hurt",
    "wait": 3.5,
-   "cover": "मी म्हणाले होते, तुझं काही होणार नाही."
+   "cover": "मी म्हणाले होते, तुझं काही होणार नाही.",
+   "coverRoman": "mi mhanale hote tujha kahi honar nahi"
   },
   {
    "who": "bai",
@@ -106,7 +113,8 @@
    "en": "I was wrong. Today a whole bus listens to you.",
    "feel": "sorry",
    "wait": 3.5,
-   "cover": "आज संपूर्ण बस माझं ऐकते, बाई."
+   "cover": "आज संपूर्ण बस माझं ऐकते, बाई.",
+   "coverRoman": "aaj sampurn bas majha aikte bai"
   },
   {
    "who": "sachin",
@@ -115,7 +123,8 @@
    "en": "Sit down, Teacher. This ticket is on me.",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "तिकीट तुझ्याकडून? बरं, बसते मी."
+   "cover": "तिकीट तुझ्याकडून? बरं, बसते मी.",
+   "coverRoman": "tikit tujhyakadun bara baste mi"
   }
  ]
 }

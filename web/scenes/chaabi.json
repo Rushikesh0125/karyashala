@@ -43,7 +43,8 @@
    "en": "Who is it? The door's open.",
    "feel": "nervous",
    "wait": 2.5,
-   "cover": "पापा? मैं अंदर आ रही हूँ।"
+   "cover": "पापा? मैं अंदर आ रही हूँ।",
+   "coverRoman": "paapa main andar aa rahi hoon"
   },
   {
    "who": "meera",
@@ -52,7 +53,8 @@
    "en": "It's me, Papa.",
    "feel": "nervous",
    "wait": 4,
-   "cover": "बोलोगी नहीं? तुम्हारे क़दमों की आहट पहचानता हूँ।"
+   "cover": "बोलोगी नहीं? तुम्हारे क़दमों की आहट पहचानता हूँ।",
+   "coverRoman": "bologi nahin tumhare kadmon ki aahat pehchaanta hoon"
   },
   {
    "who": "baba",
@@ -61,7 +63,8 @@
    "en": "Meera? Three years, and now you remember the way home?",
    "feel": "proud",
    "wait": 4,
-   "cover": "हाँ, मैं। जानती हूँ, तीन साल हो गए।"
+   "cover": "हाँ, मैं। जानती हूँ, तीन साल हो गए।",
+   "coverRoman": "haan main jaanti hoon teen saal ho gaye"
   },
   {
    "who": "meera",
@@ -70,7 +73,8 @@
    "en": "I never forgot the way. I just never had the courage.",
    "feel": "hurt",
    "wait": 3.5,
-   "cover": "हिम्मत नहीं हुई होगी। समझता हूँ।"
+   "cover": "हिम्मत नहीं हुई होगी। समझता हूँ।",
+   "coverRoman": "himmat nahin hui hogi samajhta hoon"
   },
   {
    "who": "baba",
@@ -79,7 +83,8 @@
    "en": "I've put tea on. Two cups. I make two every day.",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "चूल्हे पर चाय है? दो कप?"
+   "cover": "चूल्हे पर चाय है? दो कप?",
+   "coverRoman": "choolhe par chai hai do kap"
   },
   {
    "who": "meera",
@@ -88,7 +93,8 @@
    "en": "I didn't come for tea. I came to return this key.",
    "feel": "cold",
    "wait": 3.5,
-   "cover": "तुम्हारे हाथ में क्या है? चाबी?"
+   "cover": "तुम्हारे हाथ में क्या है? चाबी?",
+   "coverRoman": "tumhare haath mein kya hai chaabi"
   },
   {
    "who": "baba",
@@ -97,7 +103,8 @@
    "en": "Who returns the key to their own home?",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "हाँ, चाबी। अपने ही घर की।"
+   "cover": "हाँ, चाबी। अपने ही घर की।",
+   "coverRoman": "haan chaabi apne hi ghar ki"
   },
   {
    "who": "meera",
@@ -106,7 +113,8 @@
    "en": "You're the one who said this home isn't mine any more.",
    "feel": "angry",
    "wait": 3.5,
-   "cover": "जानता हूँ। मैंने ही कहा था, ये घर अब तुम्हारा नहीं है।"
+   "cover": "जानता हूँ। मैंने ही कहा था, ये घर अब तुम्हारा नहीं है।",
+   "coverRoman": "jaanta hoon maine hi kaha tha ye ghar ab tumhara nahin hai"
   },
   {
    "who": "baba",
@@ -115,7 +123,8 @@
    "en": "I said it in anger. The door has been open since the next morning.",
    "feel": "sorry",
    "wait": 4,
-   "cover": "ग़ुस्से में कहा था ना? मुझे भी यही लगा था।"
+   "cover": "ग़ुस्से में कहा था ना? मुझे भी यही लगा था।",
+   "coverRoman": "gusse mein kaha tha na mujhe bhi yahi laga tha"
   },
   {
    "who": "meera",
@@ -124,7 +133,8 @@
    "en": "Then why didn't you call, even once?",
    "feel": "hurt",
    "wait": 4,
-   "cover": "पूछोगी नहीं, फ़ोन क्यों नहीं किया?"
+   "cover": "पूछोगी नहीं, फ़ोन क्यों नहीं किया?",
+   "coverRoman": "poochogi nahin phone kyon nahin kiya"
   },
   {
    "who": "baba",
@@ -133,7 +143,8 @@
    "en": "I was afraid. What if you didn't pick up?",
    "feel": "afraid",
    "wait": 5,
-   "cover": "डर लगता था, है ना? मुझे भी।"
+   "cover": "डर लगता था, है ना? मुझे भी।",
+   "coverRoman": "dar lagta tha hai na mujhe bhi"
   },
   {
    "who": "meera",
@@ -142,7 +153,8 @@
    "en": "You did put ginger in the tea, didn't you?",
    "feel": "tender",
    "wait": 5,
-   "cover": "अदरक डाली है। तुम्हें पसंद है ना।"
+   "cover": "अदरक डाली है। तुम्हें पसंद है ना।",
+   "coverRoman": "adrak daali hai tumhein pasand hai na"
   },
   {
    "who": "baba",
@@ -151,7 +163,8 @@
    "en": "Always. And put that key back in your pocket.",
    "feel": "tender",
    "wait": 4,
-   "cover": "ठीक है। चाबी अपने पास ही रख लेती हूँ।"
+   "cover": "ठीक है। चाबी अपने पास ही रख लेती हूँ।",
+   "coverRoman": "theek hai chaabi apne paas hi rakh leti hoon"
   }
  ]
 }

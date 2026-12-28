@@ -43,7 +43,8 @@
    "en": "The house is lovely. Why is the rent so low?",
    "feel": "suspicious",
    "wait": 3.5,
-   "cover": "ಬಾಡಿಗೆ ಕಡಿಮೆ ಅಂತ ಯೋಚನೆ ಮಾಡ್ತಿದ್ದೀರಾ?"
+   "cover": "ಬಾಡಿಗೆ ಕಡಿಮೆ ಅಂತ ಯೋಚನೆ ಮಾಡ್ತಿದ್ದೀರಾ?",
+   "coverRoman": "baadige kadime anta yochane maadtiddira"
   },
   {
    "who": "kaveri",
@@ -52,7 +53,8 @@
    "en": "It's an old house. Nobody stays very long.",
    "feel": "cold",
    "wait": 3.5,
-   "cover": "ಹಳೇ ಮನೆ ಅಂತ ಯಾರೂ ಇರಲ್ವಾ?"
+   "cover": "ಹಳೇ ಮನೆ ಅಂತ ಯಾರೂ ಇರಲ್ವಾ?",
+   "coverRoman": "hale mane anta yaaroo iralva"
   },
   {
    "who": "arjun",
@@ -61,7 +63,8 @@
    "en": "Why? Is it a water problem?",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "ನೀರಿನ ಸಮಸ್ಯೆ ಇಲ್ಲ, ಭಯ ಬೇಡ."
+   "cover": "ನೀರಿನ ಸಮಸ್ಯೆ ಇಲ್ಲ, ಭಯ ಬೇಡ.",
+   "coverRoman": "neerina samasye illa bhaya beda"
   },
   {
    "who": "kaveri",
@@ -70,7 +73,8 @@
    "en": "No. There is a little noise at night.",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "ರಾತ್ರಿ ಶಬ್ದ ಬರುತ್ತಾ? ಪರವಾಗಿಲ್ಲ."
+   "cover": "ರಾತ್ರಿ ಶಬ್ದ ಬರುತ್ತಾ? ಪರವಾಗಿಲ್ಲ.",
+   "coverRoman": "raatri shabda barutta paravaagilla"
   },
   {
    "who": "arjun",
@@ -79,7 +83,8 @@
    "en": "No problem. How many years have you been here?",
    "feel": "hopeful",
    "wait": 3.5,
-   "cover": "ನಾನು ಎಷ್ಟು ವರ್ಷದಿಂದ ಇಲ್ಲಿದ್ದೀನಿ ಗೊತ್ತಾ?"
+   "cover": "ನಾನು ಎಷ್ಟು ವರ್ಷದಿಂದ ಇಲ್ಲಿದ್ದೀನಿ ಗೊತ್ತಾ?",
+   "coverRoman": "naanu eshtu varshadinda illiddini gotta"
   },
   {
    "who": "kaveri",
@@ -88,7 +93,8 @@
    "en": "Sixty years. I stopped counting after I died.",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "ಅರವತ್ತು ವರ್ಷನಾ? ನೋಡಿದ್ರೆ ಹಾಗೆ ಅನ್ಸಲ್ಲ!"
+   "cover": "ಅರವತ್ತು ವರ್ಷನಾ? ನೋಡಿದ್ರೆ ಹಾಗೆ ಅನ್ಸಲ್ಲ!",
+   "coverRoman": "aravattu varshana nodidre haage ansalla"
   },
   {
    "who": "arjun",
@@ -97,7 +103,8 @@
    "en": "After you died? You mean you are a ghost?",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "ಹೆದರಬೇಡಿ. ನಾನು ಒಳ್ಳೇ ದೆವ್ವ."
+   "cover": "ಹೆದರಬೇಡಿ. ನಾನು ಒಳ್ಳೇ ದೆವ್ವ.",
+   "coverRoman": "hedarabedi naanu olle devva"
   },
   {
    "who": "kaveri",
@@ -106,7 +113,8 @@
    "en": "Yes. But I make very good filter coffee.",
    "feel": "proud",
    "wait": 3.5,
-   "cover": "ನೀವು ಕಾಫಿ ಮಾಡ್ತೀರಾ?"
+   "cover": "ನೀವು ಕಾಫಿ ಮಾಡ್ತೀರಾ?",
+   "coverRoman": "neevu kaafi maadteera"
   },
   {
    "who": "arjun",
@@ -115,7 +123,8 @@
    "en": "There's coffee? Then I'm moving in tomorrow!",
    "feel": "hopeful",
    "wait": 3.5,
-   "cover": "ಹಾಗಾದ್ರೆ ನಾಳೆನೇ ಬನ್ನಿ. ಕಾಫಿ ರೆಡಿ ಇರುತ್ತೆ."
+   "cover": "ಹಾಗಾದ್ರೆ ನಾಳೆನೇ ಬನ್ನಿ. ಕಾಫಿ ರೆಡಿ ಇರುತ್ತೆ.",
+   "coverRoman": "haagaadre naalene banni kaafi redi irutte"
   }
  ]
 }

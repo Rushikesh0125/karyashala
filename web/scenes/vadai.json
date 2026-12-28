@@ -43,7 +43,8 @@
    "en": "Brother, one vada please.",
    "feel": "hopeful",
    "wait": 3.5,
-   "cover": "என்ன வேணும்? அந்த வடையா?"
+   "cover": "என்ன வேணும்? அந்த வடையா?",
+   "coverRoman": "enna venum andha vadaiya"
   },
   {
    "who": "kavin",
@@ -52,7 +53,8 @@
    "en": "That vada is mine.",
    "feel": "cold",
    "wait": 3.5,
-   "cover": "ஏன் முறைக்கிறீங்க? இது உங்க வடையா?"
+   "cover": "ஏன் முறைக்கிறீங்க? இது உங்க வடையா?",
+   "coverRoman": "yen muraikkireenga idhu unga vadaiya"
   },
   {
    "who": "nila",
@@ -61,7 +63,8 @@
    "en": "Is your name written on it?",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "என் பேரு அதுல இல்ல. ஆனா அது என்னோடது!"
+   "cover": "என் பேரு அதுல இல்ல. ஆனா அது என்னோடது!",
+   "coverRoman": "en peru adhula illa aana adhu ennodadhu"
   },
   {
    "who": "kavin",
@@ -70,7 +73,8 @@
    "en": "I've been staring at it for half an hour!",
    "feel": "proud",
    "wait": 3.5,
-   "cover": "எவ்ளோ நேரமா இதையே பாத்துக்கிட்டு இருக்கீங்க?"
+   "cover": "எவ்ளோ நேரமா இதையே பாத்துக்கிட்டு இருக்கீங்க?",
+   "coverRoman": "evlo nerama idhaiye paathukkittu irukkeenga"
   },
   {
    "who": "nila",
@@ -79,7 +83,8 @@
    "en": "Is staring enough? You have to buy it!",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "தெரியும், பாத்தா மட்டும் போதாது."
+   "cover": "தெரியும், பாத்தா மட்டும் போதாது.",
+   "coverRoman": "theriyum paatha mattum podhadhu"
   },
   {
    "who": "kavin",
@@ -88,7 +93,8 @@
    "en": "I forgot my money. That is the problem.",
    "feel": "sorry",
    "wait": 3.5,
-   "cover": "என்ன, காசு எடுக்க மறந்துட்டீங்களா?"
+   "cover": "என்ன, காசு எடுக்க மறந்துட்டீங்களா?",
+   "coverRoman": "enna kaasu edukka marandhutteengala"
   },
   {
    "who": "nila",
@@ -97,7 +103,8 @@
    "en": "Oh, poor thing. Fine, half and half?",
    "feel": "tender",
    "wait": 3.5,
-   "cover": "பாவம் பாத்து பாதி குடுப்பீங்களா?"
+   "cover": "பாவம் பாத்து பாதி குடுப்பீங்களா?",
+   "coverRoman": "paavam paathu paadhi kuduppeengala"
   },
   {
    "who": "kavin",
@@ -106,7 +113,8 @@
    "en": "The bigger half is mine!",
    "feel": "playful",
    "wait": 3.5,
-   "cover": "பெரிய பாதி வேணுமா? ஆசையப் பாரு!"
+   "cover": "பெரிய பாதி வேணுமா? ஆசையப் பாரு!",
+   "coverRoman": "periya paadhi venuma aasaiyap paaru"
   },
   {
    "who": "nila",
@@ -115,7 +123,8 @@
    "en": "Then next time, you pay for the tea!",
    "feel": "hopeful",
    "wait": 3.5,
-   "cover": "சரி, அடுத்த தடவை டீ என் செலவு!"
+   "cover": "சரி, அடுத்த தடவை டீ என் செலவு!",
+   "coverRoman": "sari adutha thadavai tea en selavu"
   }
  ]
 }

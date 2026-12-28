@@ -43,7 +43,8 @@
    "en": "Anu, don't open the door.",
    "feel": "afraid",
    "wait": 3.5,
-   "cover": "హలో అన్నయ్యా? తలుపు తీయొద్దా? ఎందుకు?"
+   "cover": "హలో అన్నయ్యా? తలుపు తీయొద్దా? ఎందుకు?",
+   "coverRoman": "halo annayya talupu teeyodda enduku"
   },
   {
    "who": "anu",
@@ -52,7 +53,8 @@
    "en": "Brother? What happened? Why are you so scared?",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "భయపడకు. నేను చెప్పేది విను."
+   "cover": "భయపడకు. నేను చెప్పేది విను.",
+   "coverRoman": "bhayapadaku nenu cheppedi vinu"
   },
   {
    "who": "ravi",
@@ -61,7 +63,8 @@
    "en": "Someone is standing outside. Turn off the lights.",
    "feel": "afraid",
    "wait": 3.5,
-   "cover": "బయట ఎవరైనా ఉన్నారా? లైట్లు ఆపేయనా?"
+   "cover": "బయట ఎవరైనా ఉన్నారా? లైట్లు ఆపేయనా?",
+   "coverRoman": "bayata evaraina unnara lightlu apeyana"
   },
   {
    "who": "anu",
@@ -70,7 +73,8 @@
    "en": "Done. What do I do now?",
    "feel": "afraid",
    "wait": 3.5,
-   "cover": "లైట్లు ఆపేశావా? మంచిది."
+   "cover": "లైట్లు ఆపేశావా? మంచిది.",
+   "coverRoman": "lightlu apeshava manchidi"
   },
   {
    "who": "ravi",
@@ -79,7 +83,8 @@
    "en": "Go slowly to the window. What do you see?",
    "feel": "nervous",
    "wait": 3.5,
-   "cover": "కిటికీ దగ్గరికి వెళ్తున్నాను."
+   "cover": "కిటికీ దగ్గరికి వెళ్తున్నాను.",
+   "coverRoman": "kitiki daggiriki veltunnanu"
   },
   {
    "who": "anu",
@@ -88,7 +93,8 @@
    "en": "Someone's on the phone. He's wearing your shirt.",
    "feel": "suspicious",
    "wait": 3.5,
-   "cover": "ఫోన్ మాట్లాడుతూ ఒకడు కనిపిస్తున్నాడా?"
+   "cover": "ఫోన్ మాట్లాడుతూ ఒకడు కనిపిస్తున్నాడా?",
+   "coverRoman": "phone matladutu okadu kanipistunnada"
   },
   {
    "who": "ravi",
@@ -97,7 +103,8 @@
    "en": "That's me, Anu. Who is that behind you, inside?",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "అది నువ్వా? అయితే నా వెనక ఎవరు?"
+   "cover": "అది నువ్వా? అయితే నా వెనక ఎవరు?",
+   "coverRoman": "adi nuvva ayite na venaka evaru"
   },
   {
    "who": "anu",
@@ -106,7 +113,8 @@
    "en": "Behind me? I'm the only one in the house.",
    "feel": "shocked",
    "wait": 3.5,
-   "cover": "ఇంట్లో నువ్వు ఒక్కదానివే లేవు, అనూ."
+   "cover": "ఇంట్లో నువ్వు ఒక్కదానివే లేవు, అనూ.",
+   "coverRoman": "intlo nuvvu okkadanive levu anu"
   },
   {
    "who": "ravi",
@@ -115,7 +123,8 @@
    "en": "Don't look back. Open the door and run!",
    "feel": "afraid",
    "wait": 3.5,
-   "cover": "నేను తలుపు తీసి పరిగెత్తుతున్నాను!"
+   "cover": "నేను తలుపు తీసి పరిగెత్తుతున్నాను!",
+   "coverRoman": "nenu talupu teesi parigettutunnanu"
   }
  ]
 }
