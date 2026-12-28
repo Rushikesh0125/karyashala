@@ -23,7 +23,8 @@
       </fieldset>
       <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
       <p id="problem" role="alert"></p>
-      <p class="fine">Headphones work best, so the cast doesn't leak into your microphone. Your recording stays in this browser. The sound of your lines goes to Sarvam to check the words.</p>
+      <p class="fine">Headphones work best, so the cast doesn't leak into your microphone. Your recording stays in this browser unless you share it. The sound of your lines goes to Sarvam to check the words.</p>
+      <div id="shared" hidden><h2>Feedback on your takes</h2><ul id="sharedlist" class="plain"></ul></div>
     </section>
     <section aria-label="Script" class="script"><ol id="script"></ol></section>
   </div>
@@ -50,7 +51,17 @@
       <div class="go"><button id="again" class="main">Do it again</button><a id="save" class="button">Save this take</a><button id="back">Back to the script</button></div>
       <div id="takes" class="takes"></div>
     </section>
-    <section aria-labelledby="yours"><h2 id="yours">Your lines</h2><p class="fine">Press a line to see it again.</p><ol id="results"></ol></section>
+    <section aria-labelledby="yours"><h2 id="yours">Your lines</h2><p class="fine">Press a line to see it again.</p><ol id="results"></ol>
+      <div id="sharing"><h2>Ask a friend or your coach</h2>
+        <form id="shareform"><p class="fine">They watch your take, guess what you were feeling, and can record how they'd play a line. They won't see your answers until they've replied.</p>
+          <div id="aims"></div>
+          <label for="actor">Your name</label><input id="actor" maxlength="40" autocomplete="name">
+          <label for="ask">Anything you want them to look for?</label><input id="ask" maxlength="300">
+          <p class="fine">Anyone with the link can watch. You can delete it any time, and it deletes itself after 7 days.</p>
+          <p id="shareproblem" role="alert"></p><button class="main" id="sharebutton">Upload and make a link</button></form>
+        <div id="linkbox" hidden><label for="link">Send this link</label><input id="link" readonly>
+          <p id="localonly" class="fine">You're running The Prompter on your own computer, so this link opens only here for now.</p>
+          <div class="go"><button id="copy" class="main">Copy link</button><a id="tofeedback" class="button">See feedback</a></div></div></div></section>
   </div>
 </main>
 <script type="module" src="app.js"></script>

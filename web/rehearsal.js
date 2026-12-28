@@ -2,6 +2,7 @@
 import { match } from './match.js';
 import { createCue } from './cue.js';
 import { toWav } from './wav.js';
+import { recorderFor } from './ui.js';
 
 const SETTLE = 0.55;   // quiet needed before checking what was said
 const RECHECK = 3;     // in a noisy room it never gets quiet, so check this often anyway
@@ -73,10 +74,7 @@ export class Rehearsal extends EventTarget {
 
   startRecording() {
     const tracks = [...this.record.stream.getAudioTracks(), ...(this.stream?.getVideoTracks() ?? [])];
-    const video = tracks.some((t) => t.kind === 'video');
-    const type = (video ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/mp4']
-      : ['audio/webm;codecs=opus', 'audio/mp4']).find((t) => MediaRecorder.isTypeSupported(t));
-    this.recorder = new MediaRecorder(new MediaStream(tracks), { ...(type && { mimeType: type }), videoBitsPerSecond: 1_500_000 });
+    this.recorder = recorderFor(new MediaStream(tracks));
     const parts = [];
     this.recorder.ondataavailable = (e) => e.data.size && parts.push(e.data);
     this.finished = new Promise((r) => { this.recorder.onstop = () => r(new Blob(parts, { type: this.recorder.mimeType })); });

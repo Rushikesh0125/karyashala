@@ -1,14 +1,12 @@
 import { Rehearsal } from './rehearsal.js';
+import { $, make, clock, loadScene, loadTake, openDevices, send, shared } from './ui.js';
 
-const $ = (id) => document.getElementById(id);
-const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const scene = await (await fetch('scene.json')).json();
+const scene = await loadScene();
 const people = Object.keys(scene.roles);
 const takes = [];
 let role = people[0], run = null, lastDemo = false;
 
 const show = (id) => { for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; scrollTo(0, 0); };
-const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 $('title').textContent = scene.title;
 $('premise').textContent = scene.setup;
@@ -24,20 +22,6 @@ function drawScript() {
     make('p', { lang: 'hi', textContent: l.text }), make('small', { textContent: `${l.roman} ${l.en}` }))));
 }
 drawScript();
-
-async function openDevices(wantCamera) {
-  const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: false };
-  if (!navigator.mediaDevices) throw new Error('This browser can only use a microphone on a secure (https) page.');
-  if (wantCamera) {
-    try { return await navigator.mediaDevices.getUserMedia({ audio, video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' } }); }
-    catch { /* no camera, or not allowed: sound alone still works */ }
-  }
-  try { return await navigator.mediaDevices.getUserMedia({ audio }); }
-  catch (e) {
-    throw new Error(e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it in the address bar, then start again.'
-      : 'No microphone was found. Connect one, or watch the demo.');
-  }
-}
 
 async function begin(demo) {
   $('problem').textContent = '';
@@ -117,13 +101,7 @@ function review(n) {
   const clean = mine.filter((m) => m.how === 'said').length;
   $('takeinfo').textContent = `${t.demo ? 'Demo take' : `Take ${n + 1}`} as ${scene.roles[t.role].nameEn}: ${clean} of ${mine.length} lines without help${t.complete ? '' : ', stopped early'}`;
   const v = $('take');
-  v.src = t.url;
-  // Browser recordings don't store their length, and without it you can't jump around in them.
-  v.onloadedmetadata = () => {
-    if (Number.isFinite(v.duration)) return;
-    v.ontimeupdate = () => { v.ontimeupdate = null; v.currentTime = 0; };
-    v.currentTime = 1e7;
-  };
+  loadTake(v, t.url);
   $('results').replaceChildren(...mine.map((m) => {
     const b = make('button', { className: m.how }, make('span', { textContent: clock(m.start) }),
       make('span', { lang: 'hi', textContent: scene.lines[m.i].text }),
@@ -139,8 +117,61 @@ function review(n) {
     b.onclick = () => review(k);
     return b;
   })));
+  drawSharing(t);
   show('review');
 }
+
+// Sharing one take with a friend or coach. Nothing leaves this browser until the button is pressed.
+function drawSharing(t) {
+  const able = t.marks.filter((m) => m.mine && (m.how === 'said' || m.how === 'whispered'));
+  $('sharing').hidden = !able.length;
+  $('shareform').hidden = !!t.link;
+  $('linkbox').hidden = !t.link;
+  $('shareproblem').textContent = '';
+  if (t.link) { $('link').value = t.link; $('tofeedback').href = `feedback.html#${t.id}`; }
+  // Suggest up to three lines with different feelings, longest first since they show more. The actor can change them.
+  const picked = new Set(), used = new Set();
+  for (const m of able.toSorted((a, b) => scene.lines[b.i].text.length - scene.lines[a.i].text.length)) { const f = scene.lines[m.i].feel; if (picked.size < 3 && !used.has(f)) { picked.add(m.i); used.add(f); } }
+  $('aims').replaceChildren(...able.map((m) => {
+    const line = scene.lines[m.i];
+    const pick = make('select', {}, make('option', { value: '', textContent: "Don't ask about this line" }),
+      ...Object.entries(scene.feelings).map(([k, name]) => make('option', { value: k, textContent: name })));
+    pick.dataset.line = m.i;
+    pick.value = picked.has(m.i) ? line.feel : '';
+    return make('label', {}, make('span', { lang: 'hi', textContent: line.text }), pick);
+  }));
+  $('shareform').onsubmit = async (e) => {
+    e.preventDefault();
+    const aims = Object.fromEntries([...$('aims').querySelectorAll('select')].filter((s) => s.value).map((s) => [s.dataset.line, s.value]));
+    if (!Object.keys(aims).length) { $('shareproblem').textContent = 'Choose a feeling for at least one line.'; return; }
+    const info = { scene: scene.id, role: t.role, name: $('actor').value, question: $('ask').value, aims, marks: able.map(({ i, start, end }) => ({ i, start, end })) };
+    $('sharebutton').disabled = true;
+    $('sharebutton').textContent = 'Uploading…';
+    try {
+      const { id, key, expires } = await send('api/takes', { info: JSON.stringify(info), take: t.blob });
+      shared.add({ id, key, expires, role: t.role, at: Date.now() });
+      t.id = id;
+      t.link = new URL(`watch.html#${id}`, location.href).href;
+      drawShared();
+      drawSharing(t);
+    } catch (err) { $('shareproblem').textContent = err.message; }
+    $('sharebutton').disabled = false;
+    $('sharebutton').textContent = 'Upload and make a link';
+  };
+}
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('link').value); $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy link'; }, 2000); }
+  catch { $('link').select(); }
+};
+$('localonly').hidden = !['localhost', '127.0.0.1'].includes(location.hostname);
+
+function drawShared() {
+  const list = shared.all().filter((t) => t.expires > Date.now());
+  $('shared').hidden = !list.length;
+  $('sharedlist').replaceChildren(...list.map((t) => make('li', {}, make('a', { href: `feedback.html#${t.id}`,
+    textContent: `${scene.roles[t.role]?.nameEn ?? 'Take'}, shared ${new Date(t.at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` }))));
+}
+drawShared();
 
 $('start').onclick = () => begin(false);
 $('demo').onclick = () => begin(true);
