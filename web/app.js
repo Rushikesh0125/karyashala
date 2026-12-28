@@ -266,4 +266,4 @@ $('remove').onclick = async () => {
   location.hash = '';
 };
 $('stop').onclick = () => run?.stop();
-window.__prompter = { takes, get run() { return run; } };
+window.__karyashala = { takes, get run() { return run; } };

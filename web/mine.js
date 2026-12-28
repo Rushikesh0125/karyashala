@@ -1,6 +1,6 @@
 // The actor's own scenes. They live in this browser only: script, recording and the cast's voices.
 const open = new Promise((ok, no) => {
-  const r = indexedDB.open('prompter', 1);
+  const r = indexedDB.open('prompter', 1); // the app's first name, kept so saved scenes are still found
   r.onupgradeneeded = () => { r.result.createObjectStore('scenes', { keyPath: 'id' }); r.result.createObjectStore('clips'); };
   r.onsuccess = () => ok(r.result);
   r.onerror = () => no(new Error('This browser will not store scenes. Private windows often block it.'));

@@ -1,4 +1,6 @@
-# The Prompter
+# Karyashala
+
+Karyashala (कार्यशाला) means workshop.
 
 Upload your script and rehearse it with an AI cast. The other characters speak their lines and wait for yours. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
 
@@ -45,7 +47,7 @@ To add one, put a file in `web/scenes/`, list it in `web/scenes/index.json`, and
 
 ## What happens in a scene
 
-1. The cast says its lines, recorded with Sarvam's Bulbul voices.
+1. The cast says its lines, recorded with Sarvam's Bulbul voices. They speak plainly on purpose: the acting is your job.
 2. On your line, the app listens. When you go quiet, Sarvam's Saaras turns your speech into text and the app compares it with the script. Small paraphrases are fine.
 3. Each line allows its own dramatic pause. Stay silent longer and you hear the first word or two, then the whole line. After that the scene goes on. In the sample scenes the other actor covers for you; in your own script nobody invents words.
 4. Whispers are played to you but not added to the recording. Without headphones, your microphone may still pick them up.

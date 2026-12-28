@@ -7,7 +7,7 @@ import { handle } from '../api/handler.js';
 import { takes, sweep, KEEP } from '../api/takes.js';
 import { diskStore } from '../api/disk-store.js';
 
-const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'prompter-'));
+const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'karyashala-'));
 const STORE = diskStore(dir);
 test.after(() => fs.rm(dir, { recursive: true, force: true }));
 

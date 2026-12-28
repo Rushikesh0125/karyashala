@@ -40,4 +40,4 @@ http.createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(400);
     res.end();
   }
-}).listen(port, '127.0.0.1', () => console.log(`The Prompter is at http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`Karyashala is at http://localhost:${port}`));

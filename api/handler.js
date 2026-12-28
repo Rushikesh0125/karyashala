@@ -33,7 +33,7 @@ export async function handle(request, env) {
   try {
     const res = await fetch('https://api.sarvam.ai/speech-to-text', {
       method: 'POST', body: form, signal: AbortSignal.timeout(10_000),
-      headers: { 'api-subscription-key': env.SARVAM_API_KEY, 'user-agent': 'the-prompter/1.0' },
+      headers: { 'api-subscription-key': env.SARVAM_API_KEY, 'user-agent': 'karyashala/1.0' },
     });
     if (!res.ok) {
       console.error('Sarvam returned', res.status);
