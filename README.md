@@ -59,6 +59,7 @@ To add one, put a file in `web/scenes/`, list it in `web/scenes/index.json`, and
 2. On your line, the app listens. When you go quiet, Sarvam's Saaras turns your speech into text and the app compares it with the script. Small paraphrases are fine.
 3. Each line allows its own dramatic pause. Stay silent longer and you hear the first word or two, then the whole line. After that the scene goes on. In the sample scenes the other actor covers for you; in your own script nobody invents words.
 4. Whispers are played to you but not added to the recording. Without headphones, your microphone may still pick them up.
+5. On stage the whole script stays in view and follows the scene. Press Space or **Line, please** to be whispered your line at once, hide your own lines to test your memory, pause without leaving a gap in the recording, or start over.
 
 ## Friends and coaches
 
