@@ -36,11 +36,21 @@ export async function clip(scene, name, soon = true) {
   }
   const [kind, i] = name.split('_'), line = scene.lines[i], words = line.spoken ?? line.text;
   const body = request(scene, line, kind === 'hint' ? hintOf(words) : words);
-  const key = `${scene.id}|plain|${JSON.stringify(body)}`; // a changed line or voice is recorded again
+  return kept(`${scene.id}|plain|${JSON.stringify(body)}`, body, soon); // a changed line or voice is recorded again
+}
+
+/** One word by itself, a little slower than in the scene. */
+export const wordClip = (scene, line, word) => {
+  const body = { ...request(scene, line, word), pace: 0.85 };
+  return kept(`${scene.id}|word|${JSON.stringify(body)}`, body, true);
+};
+
+/** Asks for a sound once and keeps it in this browser. */
+async function kept(key, body, soon) {
   if (!waiting.has(key)) {
     waiting.set(key, (async () => {
-      const kept = await getClip(key).catch(() => null);
-      if (kept) return kept;
+      const had = await getClip(key).catch(() => null);
+      if (had) return had;
       const bytes = await inTurn(() => speak(body), soon);
       await putClip(key, bytes).catch(() => {});
       return bytes;
