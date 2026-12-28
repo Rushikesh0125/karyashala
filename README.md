@@ -1,6 +1,6 @@
 # The Prompter
 
-A scene partner for actors, in seven languages. Pick a scene and a role, and the rest of the cast speaks with you. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
+Upload your script and rehearse it with an AI cast. The other characters speak their lines and wait for yours. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
 
 Built for the Sarvam AI Year-End Hackathon, for the "Learn a New Skill" track. **Work in progress.**
 
@@ -10,11 +10,24 @@ You need Node 20.12 or newer and a [Sarvam API key](https://indus.sarvam.ai/key-
 
 1. Copy `.env.example` to `.env` and put your key after `SARVAM_API_KEY=`.
 2. On Windows, double-click `start.cmd`. Anywhere else, run `node server.mjs` and open http://localhost:8130. Keep that window open while you act.
-3. Choose a scene and a role, and press **Start the scene**. Headphones work best.
+3. Upload your scene or pick a sample, choose a role, and press **Start the scene**. Headphones work best.
 
 No microphone? Press **Watch a demo**: a recorded voice plays the actor and forgets a line on purpose. Your key is still needed, because the demo's lines are really checked.
 
-## The scenes
+## Bring your own scene
+
+1. Upload a script as a PDF, Word file, text file or photo of the page, or paste it. Or upload a video or sound recording of the scene.
+2. Sarvam's Document AI reads the pages. For a recording, Saaras writes down the words and separates the speakers.
+3. If there are several scenes, you choose one.
+4. A language model on Sarvam's platform works out the roles, what each person wants, every line, its meaning and its likely feeling. It also reads scripts written in Roman letters, such as Hindi typed in English.
+5. The app then compares that reading with your script. Lines whose words don't match are marked, and spoken lines that were left out are listed, so you don't learn the wrong words. For a recording there is no script to compare with, so check it yourself.
+6. You correct anything, choose the voices, and rehearse. Bulbul speaks the other parts, in any size of cast.
+
+Scripts and voices work in Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam, Gujarati, Punjabi, Odia and English. Limits: 20 pages for each file, 10 minutes for each recording, and about 16,000 characters for each scene.
+
+The model is `deepseekv4.1-flash-1214`. In a small test, `sarvam-105b` left out spoken lines.
+
+## The sample scenes
 
 | Scene | Language | Kind |
 |---|---|---|
@@ -34,7 +47,7 @@ To add one, put a file in `web/scenes/`, list it in `web/scenes/index.json`, and
 
 1. The cast says its lines, recorded with Sarvam's Bulbul voices.
 2. On your line, the app listens. When you go quiet, Sarvam's Saaras turns your speech into text and the app compares it with the script. Small paraphrases are fine.
-3. Each line allows its own dramatic pause. Stay silent longer and you hear the first word or two, then the whole line. After that, the other actor covers and the scene goes on.
+3. Each line allows its own dramatic pause. Stay silent longer and you hear the first word or two, then the whole line. After that the scene goes on. In the sample scenes the other actor covers for you; in your own script nobody invents words.
 4. Whispers are played to you but not added to the recording. Without headphones, your microphone may still pick them up.
 
 ## Friends and coaches
@@ -50,6 +63,9 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 
 ## Privacy
 
+- A script or recording you upload is sent, through this server, to Sarvam to be read. Sarvam's documentation gives 8 days as the time it keeps files sent to Document AI.
+- If you upload a script and a recording together, only the script is sent.
+- Your scenes and their voices are stored in your browser, not on this server. Sharing a take also shares that scene's lines with whoever has the link.
 - A recording stays in the browser and is gone when you close the page, unless you save or share it.
 - The sound of your own lines is sent, through this server, to Sarvam to check the words. Coaches' recordings are not sent to Sarvam.
 - A shared take has a link that can't be guessed, but anyone who has the link can watch it. Only the browser that shared it can read replies or delete it.
@@ -60,6 +76,10 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 | Path | What it does |
 |---|---|
 | `web/scenes/` | The scripts: lines, meaning, feeling, allowed pause, cover lines, voices |
+| `web/new.js`, `web/build.js` | Uploading, and checking the AI's reading against the script |
+| `web/clips.js`, `web/voices.js` | Casting, speaking and whispering lines for uploaded scenes |
+| `web/mine.js` | Keeps your scenes in this browser |
+| `api/scripts.js` | Reads files, understands scenes and speaks lines, through Sarvam |
 | `web/match.js` | Compares what you said with the line |
 | `web/cue.js` | Decides when to whisper and when the cast covers |
 | `web/rehearsal.js` | Runs a take: sound, listening, recording |
