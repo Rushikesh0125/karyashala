@@ -42,9 +42,15 @@ function lineItem(s, l, me, { tap } = {}) {
     make('div', { className: 'who' }, make('b', { textContent: s.roles[l.who].nameEn + (l.who === me ? ' (you)' : '') }), ...(FEELINGS[l.feel] ? [make('span', { className: 'feel', textContent: FEELINGS[l.feel] })] : [])),
     words, ...[l.en === l.text ? '' : l.en, l.note].filter(Boolean).map((x) => make('small', { textContent: x })));
 }
-function drawPreview() {
-  const s = samples.find((x) => x.id === 'talupu') ?? samples[0], me = s.lines[1].who;
-  $('previewname').textContent = `${s.titleEn} · ${s.language}`;
+function drawPreview(s = samples.find((x) => x.id === 'talupu') ?? samples[0]) {
+  const me = s.lines[1].who, tongues = [...new Set(samples.map((x) => x.lang))].filter((l) => l !== 'en-IN');
+  $('previewlangs').replaceChildren(...tongues.map((l) => {
+    const b = make('button', { textContent: LANGS[l][1], lang: l, title: LANGS[l][0] });
+    b.setAttribute('aria-pressed', l === s.lang);
+    b.onclick = () => { drawPreview(samples.find((x) => x.lang === l)); $('previewlangs').children[tongues.indexOf(l)].focus(); };
+    return b;
+  }));
+  $('previewlink').textContent = `Rehearse “${s.titleEn}”`;
   $('previewlink').href = `#${s.id}`;
   $('previewlines').replaceChildren(...s.lines.slice(0, 3).map((l) => {
     const li = lineItem(s, l, me, { tap: l.who === me });

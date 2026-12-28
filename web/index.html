@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karyashala: rehearse with an AI scene partner</title>
+<title>Karyashala: become a multilingual actor</title>
 <meta name="description" content="Upload your script and rehearse with an AI cast that waits for you, and whispers when you forget your line.">
 <meta name="theme-color" content="#121214">
 <script src="mode.js"></script><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="nav"><a class="logo" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5c4 2 8 2 12 0 4 2 8 2 12 0v11c0 7-5 11-12 13C9 27 4 23 4 16z" fill="currentColor"/><path d="M8.5 13c1.8-1.6 3.8-1.6 5.4 0M18.1 13c1.6-1.6 3.6-1.6 5.4 0M10 18.5c3.4 4 8.600 4 12 0" fill="none" stroke="#17120d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Karyashala</b><small>Your AI scene partner</small></span></a>
+<header id="nav"><a class="logo" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5c4 2 8 2 12 0 4 2 8 2 12 0v11c0 7-5 11-12 13C9 27 4 23 4 16z" fill="currentColor"/><path d="M8.5 13c1.8-1.6 3.8-1.6 5.4 0M18.1 13c1.6-1.6 3.6-1.6 5.4 0M10 18.5c3.4 4 8.600 4 12 0" fill="none" stroke="#17120d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Karyashala</b><small>For multilingual actors</small></span></a>
   <nav id="steps" aria-label="Your scene" hidden><button id="toscript">Script</button><button id="tostage">Rehearse</button><button id="toreview">Review</button></nav>
   <div class="barend"><a href="#mine" id="minelink" hidden>Feedback on your takes</a><span id="langpill" hidden></span></div></header>
 
 <main id="home" hidden>
-  <section id="hero"><div class="herotext"><h1>Rehearse your lines with an AI scene partner</h1>
-    <p id="herosetup">Upload a script and pick your role. AI speaks all the other characters, waits for you to say your lines, and whispers them when you forget.</p>
+  <section id="hero"><div class="herotext"><h1>Become a multilingual actor</h1>
+    <p id="herosetup">Rehearse scenes in 10 Indian languages, even ones you can't read. AI shows you how to say every word, plays the other characters, and whispers your line when you forget.</p>
     <div class="go"><a class="button main" href="#new">Upload your script</a><a class="button" href="#pick">Try a sample scene</a></div>
-    <p class="fine">Works in 10 Indian languages and English. Can't read the script? Every word shows how to say it.</p></div>
-    <div id="preview"><div class="strip"><b id="previewname"></b><a id="previewlink">Rehearse this scene</a></div><ol id="previewlines" class="lines"></ol><p class="fine">Tap a word in your line to hear it.</p></div></section>
+    <ul id="tongues" aria-label="Languages you can act in"><li lang="hi">हिन्दी</li><li lang="ta">தமிழ்</li><li lang="te">తెలుగు</li><li lang="bn">বাংলা</li><li lang="mr">मराठी</li><li lang="kn">ಕನ್ನಡ</li><li lang="ml">മലയാളം</li><li lang="gu">ગુજરાતી</li><li lang="pa">ਪੰਜਾਬੀ</li><li lang="or">ଓଡ଼ିଆ</li><li>English</li></ul></div>
+    <div id="preview"><div class="strip"><b id="previewask">Act in</b><div id="previewlangs" class="chips" role="group" aria-labelledby="previewask"></div></div><ol id="previewlines" class="lines"></ol><div class="foot"><p class="fine">Tap a word in your line to hear it.</p><a id="previewlink"></a></div></div></section>
   <section id="own" class="shelf" hidden><h2>Your scenes</h2><ul id="ownlist" class="posters"></ul></section>
   <section class="how"><h2>How it works</h2><ol>
-    <li><b>Upload your script</b><p>A PDF, a photo of the page, or a recording of the scene. AI finds every role and line, what it means and how it feels.</p></li>
-    <li><b>Pick your role</b><p>AI voices play everyone else. You can choose each voice.</p></li>
-    <li><b>Act it out</b><p>The cast says their lines and waits for yours. Go quiet, and a voice only you hear whispers what comes next.</p></li>
+    <li><b>Upload your script</b><p>In any of 10 Indian languages or English. A PDF, a photo of the page, or a recording of the scene.</p></li>
+    <li><b>Understand every word</b><p>See how to say it in English letters, what the line means and how it feels. Tap a word to hear it.</p></li>
+    <li><b>Act it out</b><p>Pick your role. AI voices play everyone else and wait for your lines. Go quiet, and a voice only you hear whispers what comes next.</p></li>
     <li><b>Watch your take</b><p>See which lines you missed. Send the take to a coach, who can record how they'd play it.</p></li></ol></section>
   <section class="shelf" aria-labelledby="pick"><h2 id="pick">Sample scenes</h2><div id="langs" class="chips" role="group" aria-label="Language"></div><ul id="posters" class="posters"></ul></section>
   <section id="mine" class="shelf" hidden><h2>Feedback on your takes</h2><ul id="sharedlist" class="plain"></ul></section>
