@@ -5,6 +5,7 @@ import { LANGS, VOICES, stillHere } from './voices.js';
 import { request, speak } from './clips.js';
 import { saveMine } from './mine.js';
 import { toWav } from './wav.js';
+import { needsSounds } from './say.js';
 
 const LONGEST = 600; // seconds of recording
 const MEDIA = /\.(mp3|m4a|aac|wav|ogg|opus|webm|mp4|mov|m4v|3gp)$/i, PLAIN = /\.(txt|fountain|md)$/i;
@@ -67,13 +68,18 @@ $('bringform').onsubmit = async (e) => {
       let file = script;
       if (!file) { step('Taking the sound out of your recording'); file = await soundOf(recording); heard = true; }
       step(heard ? 'Listening for who says what. This usually takes one to two minutes.' : 'Reading the pages');
-      const { job } = await send('api/read', { file, lang: lang ?? '', people: heard ? $('count').value : '' });
-      for (let n = 0; still(); n++) {
-        await sleep(heard ? 4000 : 2000);
-        const r = await answer(await fetch(`api/read/${job}`).catch(() => null), n < 200);
-        if (r?.done) { text = r.text; break; }
-        if (n > 200) throw new Error('That took too long. Try a shorter part.');
-      }
+      const read = async (more) => {
+        const { job } = await send('api/read', { file, lang: lang ?? '', people: heard ? $('count').value : '', ...more });
+        for (let n = 0; still(); n++) {
+          await sleep(heard ? 4000 : 2000);
+          const r = await answer(await fetch(`api/read/${job}`).catch(() => null), n < 200);
+          if (r?.done) return r.text;
+          if (n > 200) throw new Error('That took too long. Try a shorter part.');
+        }
+      };
+      text = await read();
+      // The text stored inside a PDF is often scrambled for Indian scripts, though the page looks right. So look at the page.
+      if (still() && /\.pdf$/i.test(file.name) && needsSounds(text)) text = (await read({ look: '1' }).catch(() => '')) || text;
     }
     if (!still()) return;
     text = text.replace(/\r\n?/g, '\n').trim();

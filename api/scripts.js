@@ -59,7 +59,8 @@ async function read(env, form) {
   out.set('file', new Blob([file], { type: DOCS[ext] }), `script.${ext}`); // the real name stays here
   if (lang) out.set('language', lang);
   out.set('output_format', 'json');
-  if (ext === 'pdf') out.set('digital_text', 'true'); // exact words when the PDF has them, reading the picture only when not
+  // Exact words when the PDF has them. With `look`, the page is read as a picture instead.
+  if (ext === 'pdf' && !form.get('look')) out.set('digital_text', 'true');
   const job = await sarvam(env, '/doc-ai/v1/job/parse', { method: 'POST', body: out }, 60);
   return { job: `pages/${job.job_id}` };
 }
