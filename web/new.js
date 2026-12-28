@@ -165,7 +165,7 @@ function drawCheck(scene, missing, heard = false) {
     who.onchange = () => { l.who = who.value; };
     const text = make('textarea', { value: l.text, rows: Math.max(1, Math.ceil(l.text.length / 48)), maxLength: 600, ariaLabel: 'Line', lang: scene.lang });
     // Edited words are said and checked as typed, since the old reading no longer fits them.
-    text.oninput = () => { l.text = text.value; delete l.spoken; if (l.changed) { delete l.changed; li.classList.remove('doubt'); } };
+    text.oninput = () => { l.text = text.value; delete l.spoken; delete l.roman; if (l.changed) { delete l.changed; li.classList.remove('doubt'); } };
     const feel = make('select', { ariaLabel: 'Feeling' }, ...Object.entries(FEELINGS).map(([k, n]) => make('option', { value: k, textContent: n })));
     feel.value = l.feel;
     feel.onchange = () => { l.feel = feel.value; };

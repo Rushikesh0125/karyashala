@@ -117,7 +117,7 @@ function cleanScript(s) {
     const c = s.cast?.[id] ?? {}, voices = VOICES[s.lang].flat();
     return [id, { speaker: voices.includes(c.speaker) ? c.speaker : voices[0], pace: Number(c.pace) || 1, pitch: Number(c.pitch) || 0 }];
   }));
-  const lines = s.lines.map((l) => ({ who: l?.who, text: text(l?.text, 700), en: text(l?.en, 1000), feel: word(l?.feel) ?? 'calm', ...(l?.spoken && { spoken: text(l.spoken, 700) }) }));
+  const lines = s.lines.map((l) => ({ who: l?.who, text: text(l?.text, 700), en: text(l?.en, 1000), feel: word(l?.feel) ?? 'calm', ...(l?.spoken && { spoken: text(l.spoken, 700) }), ...(l?.roman && { roman: text(l.roman, 2000) }) }));
   if (lines.some((l) => !ids.includes(l.who) || !l.text)) return null;
   return { id: s.id, mine: true, lang: s.lang, language: LANGS[s.lang][0], title: text(s.title, 120), titleEn: text(s.titleEn, 120), roles, cast, lines };
 }

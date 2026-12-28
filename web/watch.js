@@ -1,4 +1,5 @@
 // For the friend or coach who opens a shared link.
+import { dialogue } from './say.js';
 import { speak, request } from './clips.js';
 import { $, make, art, clock, FEELINGS, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
 
@@ -30,7 +31,7 @@ function open() {
     const mark = take.marks.find((m) => m.i === i), line = scene.lines[i];
     const play = make('button', { type: 'button', textContent: `Play at ${clock(mark.start)}` });
     play.onclick = () => playPart($('take'), mark);
-    const set = make('fieldset', { className: 'guess' }, make('legend', { lang: scene.lang, textContent: line.text }), make('p', { className: 'fine', textContent: line.en }), play);
+    const set = make('fieldset', { className: 'guess' }, make('legend', { lang: scene.lang }, ...dialogue(scene, line.text, line.roman)), make('p', { className: 'fine', textContent: line.en }), play);
     const chips = make('div', { className: 'chips' });
     for (const [key, label] of Object.entries(FEELINGS)) {
       chips.append(make('label', {}, make('input', { type: 'radio', name: `g${i}`, value: key }), make('span', { textContent: label })));
@@ -43,7 +44,7 @@ function open() {
   show('watch');
 }
 
-const say = (t) => { $('demostate').textContent = t; };
+const say = (t, line) => { $('demostate').replaceChildren(t, ...(line ? dialogue(scene, line.text, line.roman) : [])); };
 function clearDemo() {
   demo = null;
   $('demo').hidden = $('discard').hidden = true;
@@ -67,7 +68,7 @@ $('record').onclick = async () => {
     // The line before it, so the coach answers someone instead of speaking into thin air.
     const before = scene.lines[i - 1];
     if (before && before.who !== take.role) {
-      say(`${scene.roles[before.who].nameEn}: ${before.text}`);
+      say(`${scene.roles[before.who].nameEn}: `, before);
       const cue = new Audio(scene.mine ? URL.createObjectURL(new Blob([await speak(request(scene, before, before.spoken ?? before.text))], { type: 'audio/mpeg' })) : `audio/${scene.id}/line_${i - 1}.mp3`);
       await new Promise((r) => { cue.onended = cue.onerror = r; cue.play().catch(r); });
     }
@@ -79,7 +80,7 @@ $('record').onclick = async () => {
     $('record').disabled = false;
     $('send').disabled = true;
     $('record').textContent = 'Stop recording';
-    say(`Go: ${scene.lines[i].text}`);
+    say('Go: ', scene.lines[i]);
     const limit = setTimeout(() => rec.state !== 'inactive' && rec.stop(), LONGEST * 1000);
     await ended;
     clearTimeout(limit);
@@ -117,7 +118,7 @@ $('form').onsubmit = async (e) => {
     const actor = take.name || 'the actor';
     $('thanks').textContent = `Sent to ${actor}.`;
     $('reveal').replaceChildren(...Object.entries(aims).map(([i, aim]) => make('li', {},
-      make('p', { lang: scene.lang, textContent: scene.lines[i].text }),
+      make('p', { lang: scene.lang }, ...dialogue(scene, scene.lines[i].text, scene.lines[i].roman)),
       make('p', { textContent: `They were going for ${FEELINGS[aim].toLowerCase()}. ${!guesses[i] ? "You didn't guess." : guesses[i] === aim ? 'You saw it too.' : `You saw ${FEELINGS[guesses[i]].toLowerCase()}.`}` }))));
     show('sent');
   } catch (err) { $('problem').textContent = err.message; }

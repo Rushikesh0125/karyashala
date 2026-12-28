@@ -1,8 +1,9 @@
 import { hintOf } from './match.js';
 import { Rehearsal } from './rehearsal.js';
 import { warm } from './clips.js';
-import { allMine, dropMine } from './mine.js';
+import { allMine, dropMine, saveMine } from './mine.js';
 import { openNew } from './new.js';
+import { addSounds, dialogue } from './say.js';
 import { LANGS } from './voices.js';
 import { $, make, art, clock, FEELINGS, loadScenes, loadTake, openDevices, send, shared } from './ui.js';
 
@@ -65,10 +66,18 @@ function choose(s) {
 function drawScript() {
   $('script').replaceChildren(...scene.lines.map((l) => {
     const words = make('p');
-    say(words, l.text);
+    words.append(...dialogue(scene, l.text, l.roman));
+    words.lang = scene.lang;
     return make('li', { className: l.who === role ? 'mine' : '' }, make('b', { textContent: scene.roles[l.who].nameEn + (l.who === role ? ' (you)' : '') }), words,
-      ...[l.roman, l.en, [FEELINGS[l.feel], l.note].filter(Boolean).join('. ')].filter((x, n) => x && (n < 2 || scene.mine)).map((x) => make('small', { textContent: x })));
+      ...[l.en, [FEELINGS[l.feel], l.note].filter(Boolean).join('. ')].filter((x, n) => x && (!n || scene.mine)).map((x) => make('small', { textContent: x })));
   }));
+}
+
+/** Uploaded scenes get their pronunciations once, then keep them. Until then the app's own spelling shows. */
+async function spellOut(s) {
+  if (!(await addSounds(s)) || !mine.includes(s)) return; // edited or deleted meanwhile
+  if (scene === s) drawScript();
+  await saveMine(s).catch(() => {});
 }
 
 // The address says which scene is open, so Back works and a scene can be linked to.
@@ -81,7 +90,7 @@ function route() {
     openNew((ready) => { mine = [ready, ...mine.filter((x) => x.id !== ready.id)]; role = null; location.hash = ready.id; }, mine.find((x) => `edit-${x.id}` === id));
     return show('new');
   }
-  if (s) { choose(s); show('scene'); if (s.mine) warm(s); return; }
+  if (s) { choose(s); show('scene'); if (s.mine) { warm(s); spellOut(s); } return; }
   drawHome();
   show('home');
   if (id === 'mine') $('mine').scrollIntoView();
@@ -134,10 +143,7 @@ async function begin(demo) {
 }
 
 function follow(r) {
-  const spoken = (line, hit) => {
-    const parts = line.text.split(/\s+/);
-    $('caption').replaceChildren(...parts.flatMap((w, n) => [make('span', { textContent: w, className: hit[n] ? '' : 'no' }), ' ']));
-  };
+  const caption = (text, roman, options) => $('caption').replaceChildren(...dialogue(scene, text, roman, options));
   const light = (who) => people.forEach((id, n) => $('names').children[n].classList.toggle('on', id === who));
   const on = (type, fn) => r.addEventListener(type, (e) => fn(e.detail));
   on('line', ({ i, mine }) => {
@@ -146,13 +152,13 @@ function follow(r) {
     light(line.who);
     $('turn').textContent = mine ? 'Your line' : scene.roles[line.who].nameEn;
     const visible = !mine || $('showlines').checked;
-    $('caption').textContent = visible ? line.text : '';
+    if (visible) caption(line.text, line.roman); else $('caption').textContent = '';
     $('captionEn').textContent = visible ? line.en : '';
   });
-  on('heard', ({ i, hit }) => { if (hit.length === scene.lines[i].text.split(/\s+/).length) spoken(scene.lines[i], hit); });
+  on('heard', ({ i, hit }) => { if (hit.length === scene.lines[i].text.split(/\s+/).length) caption(scene.lines[i].text, scene.lines[i].roman, { hit }); });
   on('whisper', ({ i, kind }) => {
-    const t = scene.lines[i].text;
-    $('wings').textContent = kind === 'hint' ? `${hintOf(t)}…` : t;
+    const { text, roman } = scene.lines[i];
+    $('wings').replaceChildren(...dialogue(scene, text, roman, { first: kind === 'hint' ? hintOf(text).split(/\s+/).length : undefined }), ...(kind === 'hint' ? ['…'] : []));
     $('wings').className = 'on';
   });
   on('lineend', ({ i, how }) => { $('wings').className = ''; $('beats').children[i].classList.add('past', how ?? 'said'); });
@@ -163,7 +169,7 @@ function follow(r) {
     const other = people.find((p) => p !== role);
     light(other);
     $('turn').textContent = `${scene.roles[other].nameEn} covers for you`;
-    $('caption').textContent = scene.lines[i].cover;
+    caption(scene.lines[i].cover, scene.lines[i].coverRoman);
     $('captionEn').textContent = '';
   });
   on('trouble', () => { $('turn').textContent = "Can't check your words right now. Carry on."; });
@@ -182,7 +188,7 @@ function review(n) {
   loadTake(v, t.url);
   $('results').replaceChildren(...mine.map((m) => {
     const b = make('button', { className: m.how }, make('span', { textContent: clock(m.start) }),
-      make('span', { lang: scene.lang, textContent: scene.lines[m.i].text }),
+      make('span', { lang: scene.lang }, ...dialogue(scene, scene.lines[m.i].text, scene.lines[m.i].roman)),
       make('small', { textContent: m.unchecked ? 'Not checked: no connection' : HOW[m.how] }));
     b.onclick = () => { v.currentTime = Math.max(0, m.start - 0.3); v.play(); };
     return make('li', {}, b);
@@ -217,7 +223,7 @@ function drawSharing(t) {
       ...Object.entries(FEELINGS).map(([k, name]) => make('option', { value: k, textContent: name })));
     pick.dataset.line = m.i;
     pick.value = picked.has(m.i) ? line.feel : '';
-    return make('label', {}, make('span', { lang: scene.lang, textContent: line.text }), pick);
+    return make('label', {}, make('span', { lang: scene.lang }, ...dialogue(scene, line.text, line.roman)), pick);
   }));
   $('shareform').onsubmit = async (e) => {
     e.preventDefault();

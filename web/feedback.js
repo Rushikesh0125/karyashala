@@ -1,4 +1,5 @@
 // The actor's private page: what people saw, what they said, and how they would play it.
+import { dialogue } from './say.js';
 import { $, make, art, FEELINGS, loadScene, loadTake, playPart, shared } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
@@ -44,7 +45,7 @@ function draw(replies) {
   const lines = [...new Set([...Object.keys(take.aims).map(Number), ...replies.flatMap((r) => (r.demo ? [r.demo.line] : []))])].sort((a, b) => a - b);
   $('lines').replaceChildren(...lines.map((i) => {
     const mark = take.marks.find((m) => m.i === i), aim = take.aims[i];
-    const li = make('li', { className: 'verdict' }, make('p', { lang: scene.lang, textContent: scene.lines[i].text }));
+    const li = make('li', { className: 'verdict' }, make('p', { lang: scene.lang }, ...dialogue(scene, scene.lines[i].text, scene.lines[i].roman)));
     const guesses = replies.filter((r) => r.guesses[i]);
     if (aim) {
       const got = guesses.filter((r) => r.guesses[i] === aim).length;
