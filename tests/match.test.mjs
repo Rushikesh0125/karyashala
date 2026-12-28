@@ -58,3 +58,11 @@ test('every scene is complete and every clip is recorded', () => {
     });
   }
 });
+
+test('words the recogniser joined or split still count', () => {
+  assert.ok(match('बसा बाई. तिकीट माझ्याकडून.', 'बसाबाई, तिकीट माझ्याकडून.').done);
+  assert.deepEqual(match('बसा बाई. तिकीट माझ्याकडून.', 'बसाबाई, तिकीट माझ्याकडून.').hit, [true, true, true, true]);
+  assert.ok(match('Notice period', 'not ice period').done);
+  // A word that was never said is not forgiven because its neighbour was.
+  assert.deepEqual(match('a longword', 'longword').hit, [false, true]);
+});

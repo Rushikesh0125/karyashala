@@ -29,6 +29,9 @@ function distance(a, b) {
 
 const same = (a, b) => a === b || distance(a, b) <= Math.floor(Math.max(a.length, b.length) / 3);
 
+// Stricter than same(), or a short word nobody said would be forgiven inside a long one.
+const joined = (a, b) => a === b || (a.length === b.length && distance(a, b) <= 1);
+
 /** The first words of a line: enough to jog a memory. Must agree with hint() in voices.py. */
 export function hintOf(line) {
   const w = line.split(/\s+/);
@@ -38,15 +41,22 @@ export function hintOf(line) {
 /** Which words of the line were said, in order. */
 export function match(line, said) {
   const want = words(line), got = words(said);
+  // Speech recognition also joins and splits words: बसा बाई can come back as बसाबाई.
+  const steps = (i, j) => [
+    [1, 1, same(want[i], got[j])],
+    [2, 1, i + 1 < want.length && joined(want[i] + want[i + 1], got[j])],
+    [1, 2, j + 1 < got.length && joined(want[i], got[j] + got[j + 1])],
+  ].filter((s) => s[2]);
   const best = Array.from({ length: want.length + 1 }, () => new Array(got.length + 1).fill(0));
   for (let i = want.length - 1; i >= 0; i--) {
     for (let j = got.length - 1; j >= 0; j--) {
-      best[i][j] = same(want[i], got[j]) ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
+      best[i][j] = Math.max(best[i + 1][j], best[i][j + 1], ...steps(i, j).map(([a, b]) => best[i + a][j + b] + a));
     }
   }
   const hit = want.map(() => false);
   for (let i = 0, j = 0; i < want.length && j < got.length;) {
-    if (same(want[i], got[j]) && best[i][j] === best[i + 1][j + 1] + 1) hit[i++] = true, j++;
+    const step = steps(i, j).find(([a, b]) => best[i][j] === best[i + a][j + b] + a);
+    if (step) { hit.fill(true, i, i + step[0]); i += step[0]; j += step[1]; }
     else if (best[i + 1][j] >= best[i][j + 1]) i++;
     else j++;
   }
