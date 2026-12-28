@@ -2,7 +2,7 @@
 
 Karyashala (कार्यशाला) means workshop.
 
-Upload your script and rehearse it with an AI cast. The other characters speak their lines and wait for yours. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
+Karyashala helps actors work in more than one language. Upload a script in any of ten Indian languages or English and rehearse it with an AI cast, even if you can't read the script: every word shows how to say it and every line says what it means. The other characters speak their lines and wait for yours. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
 
 Built for the Sarvam AI Year-End Hackathon, for the "Learn a New Skill" track. **Work in progress.**
 
