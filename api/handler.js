@@ -1,7 +1,7 @@
 // The only code that sees the Sarvam key. Uses web-standard Request and Response,
 // so the same file runs under Node here and on an edge host later.
 import { takes } from './takes.js';
-import { scripts } from './scripts.js';
+import { scripts, plainWav } from './scripts.js';
 import { LANGS } from '../web/voices.js';
 
 const MAX_BYTES = 1_000_000; // 30 seconds of 16 kHz mono sound, Sarvam's limit for one request
@@ -12,7 +12,7 @@ export async function handle(request, env) {
   // Other websites must not be able to spend this key from a visitor's browser.
   const origin = request.headers.get('origin');
   if (origin && (!URL.canParse(origin) || new URL(origin).host !== url.host)) return json({ error: 'Wrong site' }, 403);
-  if (/^\/api\/takes(\/|$)/.test(url.pathname)) return takes(request, env.STORE, url.pathname.slice('/api/takes'.length));
+  if (/^\/api\/takes(\/|$)/.test(url.pathname)) return takes(request, env, url.pathname.slice('/api/takes'.length));
   if (/^\/api\/(read|outline|understand|say|voice)(\/|$)/.test(url.pathname)) return scripts(request, env, url.pathname.slice('/api'.length));
   if (url.pathname !== '/api/hear') return json({ error: 'Not found' }, 404);
   if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
@@ -23,7 +23,9 @@ export async function handle(request, env) {
   if (Number(request.headers.get('content-length')) > MAX_BYTES) return json({ error: 'Too long' }, 413);
   const sound = await request.arrayBuffer();
   if (sound.byteLength > MAX_BYTES) return json({ error: 'Too long' }, 413);
-  if (new TextDecoder().decode(sound.slice(0, 4)) !== 'RIFF') return json({ error: 'Send a WAV file' }, 415);
+  if (!plainWav(sound)) return json({ error: 'Send a WAV file' }, 415);
+  const refusal = await env.spend?.(Math.ceil(sound.byteLength / 32_000 * 0.82)); // 49 paise a minute
+  if (refusal) return json({ error: refusal }, 403);
 
   const form = new FormData();
   form.set('model', 'saaras:v4');
