@@ -29,6 +29,12 @@ Scripts and voices work in Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Mala
 
 The model is `deepseekv4.1-flash-1214`. In a small test, `sarvam-105b` left out spoken lines.
 
+## Say it without reading the script
+
+Every word of dialogue has its sound right below it in English letters, so you can act in Tamil without reading Tamil: வடை is shown with *vadai* under it. This works for all ten Indian languages, in the script, on stage, in the whispers and on the page your friend or coach sees.
+
+For uploaded scenes a language model spells the words the way people say them. `web/say.js` checks each one against its own letter-by-letter spelling and uses that instead when the two disagree. Sarvam's transliteration API was tried first, but it swapped some words for ones from other languages.
+
 ## The sample scenes
 
 | Scene | Language | Kind |
@@ -80,6 +86,7 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 | `web/scenes/` | The scripts: lines, meaning, feeling, allowed pause, cover lines, voices |
 | `web/new.js`, `web/build.js` | Uploading, and checking the AI's reading against the script |
 | `web/clips.js`, `web/voices.js` | Casting, speaking and whispering lines for uploaded scenes |
+| `web/say.js` | How each word sounds, in English letters |
 | `web/mine.js` | Keeps your scenes in this browser |
 | `api/scripts.js` | Reads files, understands scenes and speaks lines, through Sarvam |
 | `web/match.js` | Compares what you said with the line |
