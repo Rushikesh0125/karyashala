@@ -17,7 +17,7 @@ const tidy = () => sweep(env.STORE).catch((e) => console.error('Could not clear 
 tidy();
 setInterval(tidy, 3_600_000).unref();
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.webp': 'image/webp' };
 
 http.createServer(async (req, res) => {
   try {
