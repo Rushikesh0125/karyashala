@@ -1,0 +1,43 @@
+{
+  "id": "chaabi",
+  "title": "चाबी",
+  "titleEn": "The Key",
+  "lang": "hi-IN",
+  "setup": "Meera left home after a fight three years ago. Tonight she has come back, only to return the key.",
+  "roles": {
+    "meera": { "name": "मीरा", "nameEn": "Meera", "about": "The daughter, 28. Came to return a key. Hoped someone would stop her." },
+    "baba": { "name": "रघुनाथ", "nameEn": "Raghunath", "about": "The father, 60. Too proud to say sorry, so he makes tea." }
+  },
+  "feelings": {
+    "nervous": "Nervous", "hurt": "Hurt", "cold": "Cold", "angry": "Angry", "tender": "Tender",
+    "afraid": "Afraid", "proud": "Proud", "sorry": "Sorry", "shocked": "Shocked"
+  },
+  "lines": [
+    { "who": "baba", "text": "कौन? दरवाज़ा खुला है।", "roman": "Kaun? Darvaaza khula hai.", "en": "Who is it? The door's open.", "feel": "nervous", "wait": 2.5,
+      "cover": "पापा? मैं अंदर आ रही हूँ।" },
+    { "who": "meera", "text": "मैं हूँ, पापा।", "roman": "Main hoon, Papa.", "en": "It's me, Papa.", "feel": "nervous", "wait": 4,
+      "cover": "बोलोगी नहीं? तुम्हारे क़दमों की आहट पहचानता हूँ।" },
+    { "who": "baba", "text": "मीरा? तीन साल बाद घर का रास्ता याद आया?", "roman": "Meera? Teen saal baad ghar ka raasta yaad aaya?", "en": "Meera? Three years, and now you remember the way home?", "feel": "proud", "wait": 4,
+      "cover": "हाँ, मैं। जानती हूँ, तीन साल हो गए।" },
+    { "who": "meera", "text": "रास्ता कभी भूली नहीं थी। बस, हिम्मत नहीं हुई।", "roman": "Raasta kabhi bhooli nahin thi. Bas, himmat nahin hui.", "en": "I never forgot the way. I just never had the courage.", "feel": "hurt", "wait": 3.5,
+      "cover": "हिम्मत नहीं हुई होगी। समझता हूँ।" },
+    { "who": "baba", "text": "चाय चढ़ाई है। दो कप। रोज़ दो ही बनाता हूँ।", "roman": "Chai chadhaai hai. Do cup. Roz do hi banaata hoon.", "en": "I've put tea on. Two cups. I make two every day.", "feel": "tender", "wait": 3.5,
+      "cover": "चूल्हे पर चाय है? दो कप?" },
+    { "who": "meera", "text": "मैं चाय पीने नहीं आई। ये चाबी लौटाने आई हूँ।", "roman": "Main chai peene nahin aayi. Ye chaabi lautaane aayi hoon.", "en": "I didn't come for tea. I came to return this key.", "feel": "cold", "wait": 3.5,
+      "cover": "तुम्हारे हाथ में क्या है? चाबी?" },
+    { "who": "baba", "text": "अपने घर की चाबी कोई लौटाता है?", "roman": "Apne ghar ki chaabi koi lautaata hai?", "en": "Who returns the key to their own home?", "feel": "shocked", "wait": 3.5,
+      "cover": "हाँ, चाबी। अपने ही घर की।" },
+    { "who": "meera", "text": "आपने ही कहा था, ये घर अब मेरा नहीं है।", "roman": "Aapne hi kaha tha, ye ghar ab mera nahin hai.", "en": "You're the one who said this home isn't mine any more.", "feel": "angry", "wait": 3.5,
+      "cover": "जानता हूँ। मैंने ही कहा था, ये घर अब तुम्हारा नहीं है।" },
+    { "who": "baba", "text": "ग़ुस्से में कहा था। अगली सुबह से दरवाज़ा खुला रखा है।", "roman": "Gusse mein kaha tha. Agli subah se darvaaza khula rakha hai.", "en": "I said it in anger. The door has been open since the next morning.", "feel": "sorry", "wait": 4,
+      "cover": "ग़ुस्से में कहा था ना? मुझे भी यही लगा था।" },
+    { "who": "meera", "text": "तो एक बार फ़ोन क्यों नहीं किया?", "roman": "To ek baar phone kyon nahin kiya?", "en": "Then why didn't you call, even once?", "feel": "hurt", "wait": 4,
+      "cover": "पूछोगी नहीं, फ़ोन क्यों नहीं किया?" },
+    { "who": "baba", "text": "डर लगता था। कहीं तुम उठाओ ही नहीं।", "roman": "Dar lagta tha. Kahin tum uthao hi nahin.", "en": "I was afraid. What if you didn't pick up?", "feel": "afraid", "wait": 5,
+      "cover": "डर लगता था, है ना? मुझे भी।" },
+    { "who": "meera", "text": "चाय में अदरक डाली है ना?", "roman": "Chai mein adrak daali hai na?", "en": "You did put ginger in the tea, didn't you?", "feel": "tender", "wait": 5,
+      "cover": "अदरक डाली है। तुम्हें पसंद है ना।" },
+    { "who": "baba", "text": "हमेशा। और ये चाबी जेब में रख लो।", "roman": "Hamesha. Aur ye chaabi jeb mein rakh lo.", "en": "Always. And put that key back in your pocket.", "feel": "tender", "wait": 4,
+      "cover": "ठीक है। चाबी अपने पास ही रख लेती हूँ।" }
+  ]
+}
