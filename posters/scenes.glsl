@@ -83,6 +83,17 @@ vec2 map(vec3 p){ vec2 h=vec2(p.y,1.); add(h,p.z+1.75,2.);
   vec3 t=p-vec3(.62,0,-.3); float tb=cyl(t-vec3(0,.6,0),.016,.27); tb=min(tb,seg(t,vec3(0,.0,0),vec3(0,.6,0),.024)); tb=min(tb,cyl(t-vec3(0,.015,0),.015,.17)); add(h,tb,1.);
   add(h,tumbler(t-vec3(0,.69,0),.07,.036),4.); add(h,cyl(t-vec3(0,.735,0),.004,.036),13.); add(h,max(cyl(t-vec3(0,.632,0),.018,.075),-cyl(t-vec3(0,.64,0),.018,.07)),4.);
   return h; }
+#elif SCENE==7
+// An empty stage: one hard light from above, one chair, a curtain that is only just there.
+const vec3 LC=vec3(-.9,6.2,.7), LU=vec3(.17,0,0), LV=vec3(0,0,.17), LE=vec3(1.,.80,.55)*900.; const float FOG=.055;
+const vec3 L2C=vec3(3.6,3.4,-1.6), L2U=vec3(.3,0,.2), L2V=vec3(0,.3,0), L2E=vec3(.8,.18,.12)*22.;
+void camera(out vec3 ro,out vec3 ta,out float zoom,out float focus){ ro=vec3(.5,.72,5.0); ta=vec3(.05,1.12,-.4); zoom=1.6; focus=5.0; }
+vec2 map(vec3 p){ vec2 h=vec2(p.y,1.); float c=p.z+3.+.16*sin(p.x*7.+.6*sin(p.x*2.3))+.05*sin(p.x*19.); add(h,c*.55,7.);
+  vec3 g=p-vec3(-.9,4.6,.7); float sh=max(abs(length(g.xz)-1.0-.0*g.y)-.02,abs(g.y-1.2)-.25); add(h,sh,12.);
+  vec3 q=p-vec3(0,0,-.1); q.xz=rot(.6)*q.xz; float s=box(q-vec3(0,.46,0),vec3(.23,.02,.22),.012); vec3 l=vec3(abs(q.x)-.2,q.y,q.z);
+  s=min(s,seg(l,vec3(0,0,.2),vec3(0,.45,.19),.019)); s=min(s,seg(l,vec3(0,0,-.23),vec3(0,1.0,-.27),.02)); s=min(s,box(q-vec3(0,.92,-.265),vec3(.22,.09,.014),.012)); s=min(s,box(q-vec3(0,.66,-.25),vec3(.2,.02,.012),.008)); s=min(s,seg(l,vec3(0,.2,.2),vec3(0,.2,-.24),.011)); add(h,s*.9,1.);
+  vec3 b=q-vec3(.02,.482,.03); b.xz=rot(.3)*b.xz; add(h,box(b,vec3(.105,.005,.145),.002),9.);
+  return h; }
 #else
 // Sun through office blinds, a packed box on the desk.
 const vec3 LC=vec3(5.,2.9,.52), LU=vec3(0,0,.5), LV=vec3(.3,.42,0), LE=vec3(1.,.67,.36)*330.; const float FOG=.028;

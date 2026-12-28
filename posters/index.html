@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Rendering scene images</title><body style="background:#111;color:#ddd;font:16px system-ui;margin:12px"><p id="s">Starting</p><div id="o" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
 <script type="module">
-const NAMES = ['chaabi', 'vadai', 'talupu', 'tram', 'tikit', 'mane', 'notice'];
+const NAMES = ['chaabi', 'vadai', 'talupu', 'tram', 'tikit', 'mane', 'notice', 'stage'];
 const sets = await (await fetch('scenes.glsl')).text();
 const HEAD = (n) => `#version 300 es
 precision highp float; precision highp int;
