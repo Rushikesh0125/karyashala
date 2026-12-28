@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+takes/
+review/
+node_modules/
+__pycache__/
+.claude/
+.wrangler/
