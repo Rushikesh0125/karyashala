@@ -30,3 +30,9 @@ test('someone stuck halfway gets the whole line straight away', () => {
 test('nothing is whispered while words are being checked', () => {
   assert.deepEqual(run(createCue({ wait: 2, now: 0 }), 0, 10, () => ({ speaking: false, busy: true })), []);
 });
+test('asking for the line gives its opening, then all of it, and never a cover', () => {
+  const cue = createCue({ wait: 3, now: 0 });
+  assert.deepEqual([cue.ask(0.5), cue.ask(1), cue.ask(1.5)], ['hint', 'full', 'full']);
+  assert.equal(cue.helped, 2);
+  assert.equal(cue.tick(1.5 + AFTER_FULL - 0.1, quiet()), null);
+});

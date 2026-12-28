@@ -10,6 +10,8 @@ export function createCue({ wait, now }) {
   let quietSince = now, step = 0, started = false;
   return {
     get helped() { return step; },
+    /** The actor called for the line. First its opening words, then all of it, as often as they ask. */
+    ask(t) { quietSince = t; step = step === 0 && !started ? 1 : 2; return step === 1 ? 'hint' : 'full'; },
     /** Call often. `speaking`: is the actor making sound. `busy`: a whisper is playing or words are being checked. */
     tick(t, { speaking, busy }) {
       if (speaking || busy) { quietSince = t; started ||= speaking; return null; }

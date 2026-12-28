@@ -36,6 +36,8 @@ export class Rehearsal extends EventTarget {
     this.cast = ctx.createGain();
     this.cast.connect(ctx.destination);
     this.cast.connect(this.record);
+    this.ear = new AnalyserNode(ctx, { fftSize: 1024 }); // only to draw the cast's voices
+    this.cast.connect(this.ear);
     // The wings are heard in the left ear only and never reach the recording.
     this.wings = ctx.createGain();
     this.wings.gain.value = 1.3;
@@ -70,6 +72,22 @@ export class Rehearsal extends EventTarget {
     this.onSound = null;
     levels.sort((a, b) => a - b);
     this.floor = levels[Math.floor(levels.length / 2)] ?? this.floor;
+  }
+
+  /** How loud the cast is right now. */
+  get castLevel() {
+    if (!this.ear) return 0;
+    this.ear.getFloatTimeDomainData(this.earful ??= new Float32Array(this.ear.fftSize));
+    return rms(this.earful);
+  }
+
+  get elapsed() { return this.t0 === undefined ? 0 : this.ctx.currentTime - this.t0; }
+
+  /** Holds everything, the recording too, so a pause leaves no gap in the take. */
+  async pause(hold) {
+    if (this.recorder?.state !== (hold ? 'recording' : 'paused')) return;
+    this.paused = hold;
+    if (hold) { this.recorder.pause(); await this.ctx.suspend(); } else { await this.ctx.resume(); this.recorder.resume(); }
   }
 
   get threshold() { return Math.min(0.05, Math.max(0.006, this.floor * 3)); }
@@ -120,7 +138,7 @@ export class Rehearsal extends EventTarget {
 
     return new Promise((resolve) => {
       const finish = (how) => {
-        this.onSound = this.endTurn = null;
+        this.onSound = this.endTurn = this.please = null;
         resolve({ how, helped: cue.helped, unchecked, spokeAt: firstAt === null ? null : firstAt - this.t0 });
       };
       this.endTurn = () => finish('stopped');
@@ -151,6 +169,9 @@ export class Rehearsal extends EventTarget {
         this.emit('whispered', { i, kind });
       };
 
+      /** The actor asks for the line instead of waiting for it. */
+      this.please = () => { if (!done && !whispering) whisper(cue.ask(now())); };
+
       this.onSound = async (data) => {
         const t = now(), level = rms(data), length = data.length / rate;
         const loud = !whispering && level > this.threshold;
@@ -172,7 +193,7 @@ export class Rehearsal extends EventTarget {
 
         const action = done ? null : cue.tick(t, { speaking, busy: checking || whispering });
         if (action === 'cover') {
-          this.onSound = null;
+          this.onSound = this.please = null;
           this.emit('cover', { i });
           // In the actor's own script nobody makes up new words, so the scene just moves on.
           if (line.cover) await this.play(`cover_${i}`, this.cast);
@@ -193,6 +214,7 @@ export class Rehearsal extends EventTarget {
 
   stop() {
     this.live = false;
+    if (this.paused) this.ctx.resume(); // a sound can only end while the clock runs
     try { this.playing?.stop(); } catch { /* already ended */ }
     this.endTurn?.();
   }
