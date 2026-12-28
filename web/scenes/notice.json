@@ -1,0 +1,130 @@
+{
+ "id": "notice",
+ "title": "Notice Period",
+ "titleEn": "Notice Period",
+ "lang": "en-IN",
+ "language": "English",
+ "genre": "Office comedy",
+ "setup": "Dev has come to resign. Farah from HR is not taking it the way he expected.",
+ "roles": {
+  "dev": {
+   "name": "Dev",
+   "nameEn": "Dev",
+   "about": "Has practised this speech in the lift every morning for a year."
+  },
+  "farah": {
+   "name": "Farah",
+   "nameEn": "Farah",
+   "about": "Head of HR. Calm. Too calm."
+  }
+ },
+ "cast": {
+  "dev": {
+   "speaker": "dev_en_conversational",
+   "pace": 0.97,
+   "temperature": 0.8
+  },
+  "farah": {
+   "speaker": "roopa_en_conversational",
+   "pace": 0.95,
+   "temperature": 0.8
+  },
+  "wings": {
+   "speaker": "aditi_en_stories",
+   "pace": 0.95,
+   "temperature": 0.4
+  }
+ },
+ "lines": [
+  {
+   "who": "dev",
+   "text": "Do you have a minute? I'd like to resign.",
+   "roman": "",
+   "en": "",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "Dev? You look like someone who wants to resign."
+  },
+  {
+   "who": "farah",
+   "text": "Sit down, Dev. Is it the money?",
+   "roman": "",
+   "en": "",
+   "feel": "cold",
+   "wait": 3.5,
+   "cover": "I'll sit, thanks. And no, it isn't the money."
+  },
+  {
+   "who": "dev",
+   "text": "No. I just can't remember the last time I saw the sun.",
+   "roman": "",
+   "en": "",
+   "feel": "hurt",
+   "wait": 3.5,
+   "cover": "Let me guess. You miss the sun."
+  },
+  {
+   "who": "farah",
+   "text": "We put a picture of the sun in the cafeteria.",
+   "roman": "",
+   "en": "",
+   "feel": "proud",
+   "wait": 3.5,
+   "cover": "And please, not the picture in the cafeteria again."
+  },
+  {
+   "who": "dev",
+   "text": "I know. I eat lunch with it every day.",
+   "roman": "",
+   "en": "",
+   "feel": "cold",
+   "wait": 3.5,
+   "cover": "I hear you eat lunch with that picture."
+  },
+  {
+   "who": "farah",
+   "text": "What if I gave you a window seat?",
+   "roman": "",
+   "en": "",
+   "feel": "hopeful",
+   "wait": 3.5,
+   "cover": "You're about to offer me a window seat, aren't you?"
+  },
+  {
+   "who": "dev",
+   "text": "You offered me that last year. It faces a wall.",
+   "roman": "",
+   "en": "",
+   "feel": "angry",
+   "wait": 3.5,
+   "cover": "Yes, I know. That window faces a wall."
+  },
+  {
+   "who": "farah",
+   "text": "Fine. Then tell me, is the new place hiring?",
+   "roman": "",
+   "en": "",
+   "feel": "suspicious",
+   "wait": 3.5,
+   "cover": "Why are you writing down where I am going?"
+  },
+  {
+   "who": "dev",
+   "text": "Farah, are you asking as HR, or as a friend?",
+   "roman": "",
+   "en": "",
+   "feel": "suspicious",
+   "wait": 3.5,
+   "cover": "You want to know if I'm asking as a friend."
+  },
+  {
+   "who": "farah",
+   "text": "As someone who has already packed her bag.",
+   "roman": "",
+   "en": "",
+   "feel": "playful",
+   "wait": 3.5,
+   "cover": "Wait. Is that your bag, all packed?"
+  }
+ ]
+}
