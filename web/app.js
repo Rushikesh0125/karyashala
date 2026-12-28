@@ -46,7 +46,11 @@ function drawPreview() {
   const s = samples.find((x) => x.id === 'talupu') ?? samples[0], me = s.lines[1].who;
   $('previewname').textContent = `${s.titleEn} · ${s.language}`;
   $('previewlink').href = `#${s.id}`;
-  $('previewlines').replaceChildren(...s.lines.slice(0, 3).map((l) => lineItem(s, l, me, { tap: true })));
+  $('previewlines').replaceChildren(...s.lines.slice(0, 3).map((l) => {
+    const li = lineItem(s, l, me, { tap: l.who === me });
+    li.firstElementChild.append(make('span', { className: 'part', textContent: l.who === me ? 'Your turn' : 'AI says this' }));
+    return li;
+  }));
 }
 function drawHome() {
   if (!$('previewlines').children.length) drawPreview();
