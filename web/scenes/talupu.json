@@ -1,0 +1,121 @@
+{
+ "id": "talupu",
+ "title": "తలుపు తీయకు",
+ "titleEn": "Don't Open the Door",
+ "lang": "te-IN",
+ "language": "Telugu",
+ "genre": "Thriller",
+ "setup": "Anu is home alone at midnight. Her brother calls and tells her not to open the door.",
+ "roles": {
+  "anu": {
+   "name": "అను",
+   "nameEn": "Anu",
+   "about": "Alone in the house, trying to sound braver than she feels."
+  },
+  "ravi": {
+   "name": "రవి",
+   "nameEn": "Ravi",
+   "about": "Her brother. He can see something she cannot."
+  }
+ },
+ "cast": {
+  "anu": {
+   "speaker": "mounika_te_narration",
+   "pace": 0.98,
+   "temperature": 0.9
+  },
+  "ravi": {
+   "speaker": "raviteja_te_narration",
+   "pace": 0.95,
+   "temperature": 0.9
+  },
+  "wings": {
+   "speaker": "lavanya_te_narration",
+   "pace": 0.95,
+   "temperature": 0.4
+  }
+ },
+ "lines": [
+  {
+   "who": "ravi",
+   "text": "అనూ, తలుపు తీయకు.",
+   "roman": "Anu, thalupu theeyaku.",
+   "en": "Anu, don't open the door.",
+   "feel": "afraid",
+   "wait": 3.5,
+   "cover": "హలో అన్నయ్యా? తలుపు తీయొద్దా? ఎందుకు?"
+  },
+  {
+   "who": "anu",
+   "text": "అన్నయ్యా? ఏమైంది? ఎందుకంత భయపడుతున్నావు?",
+   "roman": "Annayya? Emaindi? Endukantha bhayapaduthunnavu?",
+   "en": "Brother? What happened? Why are you so scared?",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "భయపడకు. నేను చెప్పేది విను."
+  },
+  {
+   "who": "ravi",
+   "text": "బయట ఎవరో నిలబడి ఉన్నారు. లైట్లు ఆపేయ్.",
+   "roman": "Bayata evaro nilabadi unnaru. Lightlu aapey.",
+   "en": "Someone is standing outside. Turn off the lights.",
+   "feel": "afraid",
+   "wait": 3.5,
+   "cover": "బయట ఎవరైనా ఉన్నారా? లైట్లు ఆపేయనా?"
+  },
+  {
+   "who": "anu",
+   "text": "ఆపేశాను. ఇప్పుడు ఏం చేయాలి?",
+   "roman": "Aapesaanu. Ippudu em cheyali?",
+   "en": "Done. What do I do now?",
+   "feel": "afraid",
+   "wait": 3.5,
+   "cover": "లైట్లు ఆపేశావా? మంచిది."
+  },
+  {
+   "who": "ravi",
+   "text": "మెల్లగా కిటికీ దగ్గరికి వెళ్ళు. ఏం కనిపిస్తోంది?",
+   "roman": "Mellaga kitiki daggariki vellu. Em kanipisthondi?",
+   "en": "Go slowly to the window. What do you see?",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "కిటికీ దగ్గరికి వెళ్తున్నాను."
+  },
+  {
+   "who": "anu",
+   "text": "ఎవరో ఫోన్ మాట్లాడుతున్నారు. నీ చొక్కా వేసుకున్నాడు.",
+   "roman": "Evaro phone maatladuthunnaru. Nee chokka vesukunnadu.",
+   "en": "Someone's on the phone. He's wearing your shirt.",
+   "feel": "suspicious",
+   "wait": 3.5,
+   "cover": "ఫోన్ మాట్లాడుతూ ఒకడు కనిపిస్తున్నాడా?"
+  },
+  {
+   "who": "ravi",
+   "text": "అది నేనే, అనూ. లోపల నీ వెనక ఎవరున్నారు?",
+   "roman": "Adi nene, Anu. Lopala nee venaka evarunnaru?",
+   "en": "That's me, Anu. Who is that behind you, inside?",
+   "feel": "shocked",
+   "wait": 3.5,
+   "cover": "అది నువ్వా? అయితే నా వెనక ఎవరు?"
+  },
+  {
+   "who": "anu",
+   "text": "నా వెనకా? ఇంట్లో నేను ఒక్కదాన్నే ఉన్నాను.",
+   "roman": "Naa venaka? Intlo nenu okkadanne unnanu.",
+   "en": "Behind me? I'm the only one in the house.",
+   "feel": "shocked",
+   "wait": 3.5,
+   "cover": "ఇంట్లో నువ్వు ఒక్కదానివే లేవు, అనూ."
+  },
+  {
+   "who": "ravi",
+   "text": "వెనక్కి చూడకు. తలుపు తీసి పరిగెత్తు!",
+   "roman": "Venakki choodaku. Thalupu theesi parigetthu!",
+   "en": "Don't look back. Open the door and run!",
+   "feel": "afraid",
+   "wait": 3.5,
+   "cover": "నేను తలుపు తీసి పరిగెత్తుతున్నాను!"
+  }
+ ]
+}
