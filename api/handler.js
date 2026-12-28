@@ -13,7 +13,7 @@ export async function handle(request, env) {
   const origin = request.headers.get('origin');
   if (origin && (!URL.canParse(origin) || new URL(origin).host !== url.host)) return json({ error: 'Wrong site' }, 403);
   if (/^\/api\/takes(\/|$)/.test(url.pathname)) return takes(request, env.STORE, url.pathname.slice('/api/takes'.length));
-  if (/^\/api\/(read|outline|understand|voice)(\/|$)/.test(url.pathname)) return scripts(request, env, url.pathname.slice('/api'.length));
+  if (/^\/api\/(read|outline|understand|say|voice)(\/|$)/.test(url.pathname)) return scripts(request, env, url.pathname.slice('/api'.length));
   if (url.pathname !== '/api/hear') return json({ error: 'Not found' }, 404);
   if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
   const lang = url.searchParams.get('lang');
