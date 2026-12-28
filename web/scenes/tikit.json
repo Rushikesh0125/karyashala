@@ -1,0 +1,121 @@
+{
+ "id": "tikit",
+ "title": "तिकीट",
+ "titleEn": "The Ticket",
+ "lang": "mr-IN",
+ "language": "Marathi",
+ "genre": "Slice of life",
+ "setup": "A bus conductor tells an old woman to get off. Then she says his name.",
+ "roles": {
+  "sachin": {
+   "name": "सचिन",
+   "nameEn": "Sachin",
+   "about": "Runs this bus like a kingdom. Once sat on the last bench."
+  },
+  "bai": {
+   "name": "देशपांडे बाई",
+   "nameEn": "Deshpande Bai",
+   "about": "A retired teacher who never forgets a voice."
+  }
+ },
+ "cast": {
+  "sachin": {
+   "speaker": "soham_mr_narration",
+   "pace": 1.0,
+   "temperature": 0.8
+  },
+  "bai": {
+   "speaker": "neha_mr_narration",
+   "pace": 0.88,
+   "temperature": 0.8
+  },
+  "wings": {
+   "speaker": "mrunal_mr_narration",
+   "pace": 0.95,
+   "temperature": 0.4
+  }
+ },
+ "lines": [
+  {
+   "who": "sachin",
+   "text": "तिकीट! तिकीट बोला पटकन!",
+   "roman": "Tikit! Tikit bola patkan!",
+   "en": "Tickets! Come on, tickets, quickly!",
+   "feel": "proud",
+   "wait": 3.5,
+   "cover": "कंडक्टर, तिकीट द्या ना."
+  },
+  {
+   "who": "bai",
+   "text": "एक शिवाजीनगर. सुट्टे नाहीत माझ्याकडे.",
+   "roman": "Ek Shivajinagar. Sutte naahit maajhyakade.",
+   "en": "One for Shivajinagar. I don't have change.",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "कुठे जायचं? शिवाजीनगर? सुट्टे द्या."
+  },
+  {
+   "who": "sachin",
+   "text": "आजी, सुट्टे नसतील तर खाली उतरा.",
+   "roman": "Aaji, sutte nastil tar khaali utra.",
+   "en": "Granny, no change, no ride. Get off.",
+   "feel": "cold",
+   "wait": 3.5,
+   "cover": "सुट्टे नाहीत म्हणून खाली उतरवणार का?"
+  },
+  {
+   "who": "bai",
+   "text": "आजी नाही, बाई म्हण. आवाज अजून तसाच आहे तुझा, सचिन.",
+   "roman": "Aaji naahi, Bai mhan. Aavaaj ajun tasaach aahe tujha, Sachin.",
+   "en": "Not Granny. Call me Teacher. Your voice is still the same, Sachin.",
+   "feel": "playful",
+   "wait": 3.5,
+   "cover": "आजी नाही तर काय म्हणू? बाई?"
+  },
+  {
+   "who": "sachin",
+   "text": "देशपांडे बाई? तुम्ही मला ओळखलंत?",
+   "roman": "Deshpande Bai? Tumhi mala olakhlant?",
+   "en": "Deshpande Teacher? You recognised me?",
+   "feel": "shocked",
+   "wait": 3.5,
+   "cover": "हो, मी देशपांडे बाई. ओळखलंस ना?"
+  },
+  {
+   "who": "bai",
+   "text": "शेवटच्या बाकावरचा मुलगा कसा विसरेन?",
+   "roman": "Shevatchya baakavarcha mulga kasa visren?",
+   "en": "How could I forget the boy on the last bench?",
+   "feel": "tender",
+   "wait": 3.5,
+   "cover": "मी शेवटच्या बाकावरचा मुलगा. आठवतो का?"
+  },
+  {
+   "who": "sachin",
+   "text": "तुम्ही म्हणाला होतात, माझं काही होणार नाही.",
+   "roman": "Tumhi mhanaala hotaat, maajha kaahi honaar naahi.",
+   "en": "You said nothing would ever come of me.",
+   "feel": "hurt",
+   "wait": 3.5,
+   "cover": "मी म्हणाले होते, तुझं काही होणार नाही."
+  },
+  {
+   "who": "bai",
+   "text": "चुकले मी. आज संपूर्ण बस तुझं ऐकते.",
+   "roman": "Chukle mi. Aaj sampurna bas tujha aikte.",
+   "en": "I was wrong. Today a whole bus listens to you.",
+   "feel": "sorry",
+   "wait": 3.5,
+   "cover": "आज संपूर्ण बस माझं ऐकते, बाई."
+  },
+  {
+   "who": "sachin",
+   "text": "बसा बाई. तिकीट माझ्याकडून.",
+   "roman": "Basa Bai. Tikit maajhyakadun.",
+   "en": "Sit down, Teacher. This ticket is on me.",
+   "feel": "tender",
+   "wait": 3.5,
+   "cover": "तिकीट तुझ्याकडून? बरं, बसते मी."
+  }
+ ]
+}
