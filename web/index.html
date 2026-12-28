@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Prompter</title>
+<meta name="description" content="Rehearse a scene with a cast that waits for you, and a whisper when you forget your line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="book">
+  <header><p class="mark">The Prompter</p><p>Act with a cast that waits for you. Forget a line and someone whispers it.</p></header>
+  <div class="spread">
+    <section class="setup" aria-labelledby="title">
+      <h1 id="title" lang="hi"></h1>
+      <p id="premise"></p>
+      <fieldset id="roles"><legend>Who will you play?</legend></fieldset>
+      <fieldset class="small"><legend>During the scene</legend>
+        <label><input type="checkbox" id="camera" checked> Record me on camera</label>
+        <label><input type="checkbox" id="showlines"> Show my lines on screen</label>
+      </fieldset>
+      <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
+      <p id="problem" role="alert"></p>
+      <p class="fine">Headphones work best, so the cast doesn't leak into your microphone. Your recording stays in this browser. The sound of your lines goes to Sarvam to check the words.</p>
+    </section>
+    <section aria-label="Script" class="script"><ol id="script"></ol></section>
+  </div>
+</main>
+
+<main id="stage" hidden>
+  <video id="mirror" muted playsinline></video>
+  <div class="names" aria-hidden="true"><span id="nameA" lang="hi"></span><span id="nameB" lang="hi"></span></div>
+  <p id="wings" lang="hi" aria-live="polite"></p>
+  <div class="foot">
+    <p id="turn" aria-live="polite"></p>
+    <p id="caption" lang="hi"></p>
+    <p id="captionEn"></p>
+    <div id="meter" aria-hidden="true"><i></i></div>
+  </div>
+  <p id="tag"></p>
+  <button id="stop">Stop the scene</button>
+</main>
+
+<main id="review" hidden>
+  <header><p class="mark">The Prompter</p><p id="takeinfo"></p></header>
+  <div class="spread">
+    <section><video id="take" controls playsinline></video>
+      <div class="go"><button id="again" class="main">Do it again</button><a id="save" class="button">Save this take</a><button id="back">Back to the script</button></div>
+      <div id="takes" class="takes"></div>
+    </section>
+    <section aria-labelledby="yours"><h2 id="yours">Your lines</h2><p class="fine">Press a line to see it again.</p><ol id="results"></ol></section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
