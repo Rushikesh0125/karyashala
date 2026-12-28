@@ -2,6 +2,7 @@
 // so the same file runs under Node here and on an edge host later.
 import { takes } from './takes.js';
 
+const LANGS = ['hi-IN', 'ta-IN', 'te-IN', 'bn-IN', 'mr-IN', 'kn-IN', 'en-IN'];
 const MAX_BYTES = 1_000_000; // 30 seconds of 16 kHz mono sound, Sarvam's limit for one request
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -13,6 +14,8 @@ export async function handle(request, env) {
   if (/^\/api\/takes(\/|$)/.test(url.pathname)) return takes(request, env.STORE, url.pathname.slice('/api/takes'.length));
   if (url.pathname !== '/api/hear') return json({ error: 'Not found' }, 404);
   if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
+  const lang = url.searchParams.get('lang');
+  if (!LANGS.includes(lang)) return json({ error: 'Unknown language' }, 400);
   if (!env.SARVAM_API_KEY) return json({ error: 'The server has no Sarvam key' }, 500);
 
   if (Number(request.headers.get('content-length')) > MAX_BYTES) return json({ error: 'Too long' }, 413);
@@ -23,7 +26,7 @@ export async function handle(request, env) {
   const form = new FormData();
   form.set('model', 'saaras:v4');
   form.set('mode', 'verbatim');
-  form.set('language_code', 'hi-IN');
+  form.set('language_code', lang);
   form.set('file', new Blob([sound], { type: 'audio/wav' }), 'line.wav');
   try {
     const res = await fetch('https://api.sarvam.ai/speech-to-text', {

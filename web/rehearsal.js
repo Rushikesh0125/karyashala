@@ -127,7 +127,7 @@ export class Rehearsal extends EventTarget {
         checking = true;
         checkedAt = now();
         try {
-          const res = await fetch('api/hear', { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: toWav(sound, rate) });
+          const res = await fetch(`api/hear?lang=${this.scene.lang}`, { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: toWav(sound, rate) });
           if (!res.ok) throw new Error(res.status);
           const m = match(line.text, (await res.json()).text);
           if (m.done) done = true;

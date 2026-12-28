@@ -2,7 +2,16 @@
 export const $ = (id) => document.getElementById(id);
 export const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-export const loadScene = async () => (await fetch('scene.json')).json();
+export const FEELINGS = {
+  nervous: 'Nervous', hurt: 'Hurt', cold: 'Cold', angry: 'Angry', tender: 'Tender', afraid: 'Afraid',
+  proud: 'Proud', sorry: 'Sorry', shocked: 'Shocked', playful: 'Playful', hopeful: 'Hopeful', suspicious: 'Suspicious',
+};
+export async function loadScene(id) {
+  if (!/^[a-z]{1,20}$/.test(id)) return null;
+  const res = await fetch(`scenes/${id}.json`);
+  return res.ok ? res.json() : null;
+}
+export const loadScenes = async () => Promise.all((await (await fetch('scenes/index.json')).json()).map(loadScene));
 
 /** Browser recordings don't store their length, and without it you can't jump around in them. */
 export function loadTake(video, src) {
