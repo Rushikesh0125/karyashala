@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karyashala</title>
 <meta name="description" content="Upload your script and rehearse with an AI cast that waits for you, and whispers when you forget your line.">
-<meta name="theme-color" content="#150f13">
+<meta name="theme-color" content="#14110d">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav id="nav"><a class="logo" href="#">Karyashala</a><a href="#mine" id="minelink" hidden>Feedback on your takes</a></nav>
+<header id="nav"><a class="logo" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5c4 2 8 2 12 0 4 2 8 2 12 0v11c0 7-5 11-12 13C9 27 4 23 4 16z" fill="currentColor"/><path d="M8.5 13c1.8-1.6 3.8-1.6 5.4 0M18.1 13c1.6-1.6 3.6-1.6 5.4 0M10 18.5c3.4 4 8.600 4 12 0" fill="none" stroke="#17120d" stroke-width="2" stroke-linecap="round"/></svg><span><b>Karyashala</b><small>Bring your scene. We'll bring the cast.</small></span></a>
+  <nav id="steps" aria-label="Your scene" hidden><button id="toscript">Script</button><button id="tostage">Rehearse</button><button id="toreview">Review</button></nav>
+  <div class="barend"><a href="#mine" id="minelink" hidden>Feedback on your takes</a><span id="langpill" hidden></span></div></header>
 
 <main id="home" hidden>
-  <section id="hero"><img alt="" id="heroart" src="art/stage-wide.webp"><div class="herotext"><h1>Bring your scene.<br>We'll bring the cast.</h1>
+  <section id="hero"><div class="herotext"><h1>Bring your scene.<br>We'll bring the cast.</h1>
     <p id="herosetup">Upload your script or a recording of the scene. AI finds the roles and lines, casts the other parts, and rehearses with you.</p>
-    <div class="go"><a class="button main" href="#new">Upload your scene</a><a class="button" href="#pick">Try a sample</a></div></div></section>
+    <div class="go"><a class="button main" href="#new">Upload your scene</a><a class="button" href="#pick">Try a sample</a></div></div>
+    <div id="preview"><div class="strip"><b id="previewname"></b><a id="previewlink">Rehearse this scene</a></div><ol id="previewlines" class="lines"></ol><p class="fine">Tap any word to hear it.</p></div></section>
   <section id="own" class="shelf" hidden><h2>Your scenes</h2><ul id="ownlist" class="posters"></ul></section>
   <section class="shelf" aria-labelledby="pick"><h2 id="pick">Sample scenes</h2><div id="langs" class="chips" role="group" aria-label="Language"></div><ul id="posters" class="posters"></ul></section>
   <section class="how"><h2>How it works</h2><p>The cast says their lines and waits for yours. Freeze, and someone in the wings whispers the next words. Watch your take back, then send it to a friend or your coach.</p></section>
@@ -51,29 +54,36 @@
   </section>
 </main>
 
-<main id="scene" hidden>
-  <div class="cover"><img alt="" id="art"></div>
-  <div class="about">
-    <p class="kind" id="kind"></p><h1 id="title" class="title"></h1><p id="titleen" class="en"></p><p id="setup" class="lead"></p>
+<main id="scene" class="work" hidden>
+  <section class="reader">
+    <div class="cover"><img alt="" id="art"><div><p class="kind" id="kind"></p><h1 id="title" class="title"></h1><p id="titleen" class="en"></p></div></div>
+    <p id="setup" class="lead"></p>
+    <div class="strip"><h2>The script</h2><span class="fine">Tap any word to hear it.</span><div id="manage" hidden><button id="edit">Edit the script</button><button id="remove">Delete this scene</button></div></div>
+    <ol id="script" class="lines"></ol>
+    <div id="original" hidden><h2>The original scene</h2><video id="source" controls playsinline></video></div>
+  </section>
+  <aside class="rail">
     <fieldset id="roles"><legend>Who will you play?</legend></fieldset>
-    <div class="options"><label><input type="checkbox" id="camera" checked> Record me on camera</label><label><input type="checkbox" id="showlines"> Show my lines while I act</label></div>
-    <div class="go"><button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button></div>
+    <div class="options"><label><input type="checkbox" id="camera" checked> Record me on camera</label><label><input type="checkbox" id="showlines" checked> Show my lines while I act</label></div>
+    <button id="start" class="main">Start the scene</button><button id="demo">Watch a demo</button>
     <p id="casting" aria-live="polite"></p><p id="problem" role="alert"></p>
     <p class="fine">Use headphones, so the cast doesn't leak into your microphone. The sound of your lines goes to Sarvam to check the words. Your recording stays in this browser unless you share it.</p>
-    <div id="original" hidden><h2>The original scene</h2><video id="source" controls playsinline></video></div>
-    <h2>The script</h2><div id="manage" class="go" hidden><button id="edit">Edit the script</button><button id="remove">Delete this scene</button></div><p class="fine">Tap any word to hear it.</p><ol id="script"></ol>
-  </div>
+  </aside>
 </main>
 
-<main id="stage" hidden>
-  <img id="backdrop" alt=""><video id="mirror" muted playsinline></video>
-  <div class="names" id="names" aria-hidden="true"></div>
-  <p id="wings" aria-live="polite"></p>
-  <div class="foot">
-    <p id="turn" aria-live="polite"></p><p id="caption"></p><p id="captionEn"></p>
-    <div id="meter" aria-hidden="true"><i></i></div><ol id="beats" aria-hidden="true"></ol>
-  </div>
-  <p id="tag"></p><button id="stop">Stop</button>
+<main id="stage" class="work live" hidden>
+  <section class="reader">
+    <div class="strip"><b id="nowplaying"></b><span id="timer">0:00</span><span id="turn" aria-live="polite"></span></div>
+    <ol id="beats" aria-hidden="true"></ol>
+    <ol id="prompter" class="lines" tabindex="0" aria-label="The script"></ol>
+    <div id="whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7 7v10M11 3v18M15 7v10M19 9.500v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b id="whispertitle"></b><p id="wings" aria-live="polite"></p></div></div>
+    <div class="dock"><button id="please">Line, please <kbd>Space</kbd></button><button id="pause">Pause</button><button id="peek"></button><button id="restart">Start over</button><button id="stop">Stop</button></div>
+  </section>
+  <aside class="rail">
+    <h2>Your tape</h2>
+    <div class="tape"><img id="backdrop" alt=""><video id="mirror" muted playsinline></video><span id="rec"></span><div id="meter" aria-hidden="true"><i></i></div></div>
+    <h2>The cast</h2><ul id="players"></ul>
+  </aside>
 </main>
 
 <main id="review" class="page" hidden>

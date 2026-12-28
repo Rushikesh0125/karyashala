@@ -15,7 +15,12 @@ let scene = samples[0], people = [], role = null, run = null, lastDemo = false, 
 
 const show = (id) => {
   for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id;
-  $('nav').hidden = id === 'stage';
+  const on = { new: 'toscript', scene: 'toscript', stage: 'tostage', review: 'toreview' }[id];
+  $('steps').hidden = $('langpill').hidden = !on;
+  $('nav').inert = id === 'stage'; // Stop is the way out of a running scene
+  for (const b of $('steps').children) { b.ariaCurrent = b.id === on ? 'step' : null; b.disabled = id === 'new' && b.id !== on; }
+  if (!takes.some((t) => t.scene === scene)) $('toreview').disabled = true; else $('toreview').disabled = id === 'new';
+  if (id === 'new') $('langpill').hidden = true; else $('langpill').textContent = [...new Set([LANGS[scene.lang][1], LANGS[scene.lang][0]])].join(' ');
   scrollTo({ top: 0, behavior: 'instant' });
 };
 const kind = (s) => `${s.language} · ${s.genre}`;
@@ -29,7 +34,22 @@ function card(s) {
     make('div', { className: 'sheet' }, make('img', { src: art(s), alt: '' }), title),
     make('b', { textContent: s.titleEn }), make('small', { textContent: kind(s) })));
 }
+/** One line of a script: who, how they feel, the words with their sounds, and what it means. */
+function lineItem(s, l, me, { tap } = {}) {
+  const words = make('p', { className: 'words', lang: s.lang }), nodes = dialogue(s, l.text, l.roman);
+  words.append(...(tap ? playable(nodes, s, l) : nodes));
+  return make('li', { className: l.who === me ? 'mine' : '' },
+    make('div', { className: 'who' }, make('b', { textContent: s.roles[l.who].nameEn + (l.who === me ? ' (you)' : '') }), ...(FEELINGS[l.feel] ? [make('span', { className: 'feel', textContent: FEELINGS[l.feel] })] : [])),
+    words, ...[l.en === l.text ? '' : l.en, l.note].filter(Boolean).map((x) => make('small', { textContent: x })));
+}
+function drawPreview() {
+  const s = samples.find((x) => x.id === 'talupu') ?? samples[0], me = s.lines[1].who;
+  $('previewname').textContent = `${s.titleEn} · ${s.language}`;
+  $('previewlink').href = `#${s.id}`;
+  $('previewlines').replaceChildren(...s.lines.slice(0, 3).map((l) => lineItem(s, l, me, { tap: true })));
+}
 function drawHome() {
+  if (!$('previewlines').children.length) drawPreview();
   $('own').hidden = !mine.length;
   $('ownlist').replaceChildren(...mine.map(card));
   $('langs').replaceChildren(...[null, ...new Set(samples.map((x) => x.lang))].map((l) => {
@@ -64,15 +84,7 @@ function choose(s) {
   }));
   drawScript();
 }
-function drawScript() {
-  $('script').replaceChildren(...scene.lines.map((l) => {
-    const words = make('p');
-    words.append(...playable(dialogue(scene, l.text, l.roman), scene, l));
-    words.lang = scene.lang;
-    return make('li', { className: l.who === role ? 'mine' : '' }, make('b', { textContent: scene.roles[l.who].nameEn + (l.who === role ? ' (you)' : '') }), words,
-      ...[l.en, [FEELINGS[l.feel], l.note].filter(Boolean).join('. ')].filter((x, n) => x && (!n || scene.mine)).map((x) => make('small', { textContent: x })));
-  }));
-}
+const drawScript = () => $('script').replaceChildren(...scene.lines.map((l) => lineItem(scene, l, role, { tap: true })));
 
 /** Uploaded scenes get their pronunciations once, then keep them. Until then the app's own spelling shows. */
 async function spellOut(s) {
@@ -122,61 +134,122 @@ async function begin(demo) {
 
   lastDemo = demo;
   const filmed = !!stream?.getVideoTracks().length;
-  $('stage').className = filmed ? 'camera' : '';
+  const live = run;
   $('backdrop').src = art(scene, true);
-  $('caption').lang = $('wings').lang = scene.lang.slice(0, 2);
-  $('beats').replaceChildren(...scene.lines.map((l) => make('li', { className: l.who === role ? 'me' : '' })));
+  $('backdrop').hidden = filmed;
   $('mirror').hidden = !filmed;
   $('mirror').srcObject = filmed ? stream : null;
   if (filmed) $('mirror').play();
-  $('names').className = `names${people.length > 2 ? ' many' : ''}`;
-  $('names').replaceChildren(...people.map((id) => { const e = make('span', { className: id === role ? 'me' : '' }); say(e, scene.roles[id].name); return e; }));
-  $('tag').textContent = demo ? 'Demo: a recorded voice plays the actor' : '';
+  $('nowplaying').textContent = `${scene.titleEn} · ${demo ? 'Demo' : `Take ${takes.length + 1}`}`;
   $('turn').textContent = 'Quiet on set…';
-  $('caption').textContent = $('captionEn').textContent = '';
-  $('wings').className = '';
+  $('beats').replaceChildren(...scene.lines.map((l) => make('li', { className: l.who === role ? 'me' : '' })));
+  $('prompter').replaceChildren(...scene.lines.map((l) => lineItem(scene, l, role)));
+  $('prompter').scrollTop = 0;
+  $('players').replaceChildren(...people.map((id) => player(id)));
+  $('wings').lang = scene.lang.slice(0, 2);
+  $('pause').textContent = 'Pause';
+  $('pause').disabled = $('please').disabled = true;
+  $('stage').classList.remove('mine', 'paused');
+  peek();
+  quietWings();
   show('stage');
   follow(run);
   const take = await run.run();
+  clearInterval(live.drawing);
   $('mirror').srcObject = null;
   run = null;
+  if (live.again) return begin(demo);
   if (!take || !take.marks.some((m) => m.mine && m.how !== 'stopped')) { choose(scene); return show('scene'); }
   takes.push({ ...take, scene, url: URL.createObjectURL(take.blob) });
   review(takes.length - 1);
 }
 
+const letters = new Intl.Segmenter();
+/** A member of the cast, with their feeling in the line they are on and their voice as it sounds. */
+function player(id) {
+  const r = scene.roles[id], first = scene.lines.find((l) => l.who === id);
+  const name = make('b', { textContent: r.nameEn + (id === role ? ' (you)' : '') });
+  const face = make('span', { className: 'face', lang: scene.lang, ariaHidden: 'true', textContent: [...letters.segment(r.name)][0]?.segment ?? '' });
+  const li = make('li', { className: id === role ? 'me' : '' }, face, make('div', {}, name, make('small', { textContent: FEELINGS[first?.feel] ?? '' })),
+    make('div', { className: 'wave', ariaHidden: 'true' }, ...Array.from({ length: 14 }, () => make('i'))));
+  li.dataset.who = id;
+  return li;
+}
+function quietWings() {
+  $('whisper').className = '';
+  $('whispertitle').textContent = 'Forgot your line?';
+  $('wings').textContent = 'Go quiet or ask for it. Only you hear the whisper.';
+}
+/** The actor's own lines as words, or only as shapes to remember them by. */
+function peek() {
+  const seen = $('showlines').checked;
+  $('stage').classList.toggle('blind', !seen);
+  $('peek').textContent = seen ? 'Hide my lines' : 'Show my lines';
+}
+
 function follow(r) {
-  const caption = (text, roman, options) => $('caption').replaceChildren(...dialogue(scene, text, roman, options));
-  const light = (who) => people.forEach((id, n) => $('names').children[n].classList.toggle('on', id === who));
+  const rows = [...$('prompter').children], waves = Object.fromEntries([...$('players').children].map((p) => [p.dataset.who, p]));
+  let level = 0, speaker = null;
+  const turn = (who, feel) => {
+    speaker = who;
+    for (const [id, p] of Object.entries(waves)) p.classList.toggle('on', id === who);
+    if (feel) waves[who].querySelector('small').textContent = FEELINGS[feel] ?? '';
+  };
+  const centre = (el) => $('prompter').scrollTo({ top: el.offsetTop - ($('prompter').clientHeight - el.offsetHeight) * 0.4, behavior: 'smooth' });
   const on = (type, fn) => r.addEventListener(type, (e) => fn(e.detail));
   on('line', ({ i, mine }) => {
     const line = scene.lines[i];
     $('stage').classList.toggle('mine', mine);
-    light(line.who);
-    $('turn').textContent = mine ? 'Your line' : scene.roles[line.who].nameEn;
-    const visible = !mine || $('showlines').checked;
-    if (visible) caption(line.text, line.roman); else $('caption').textContent = '';
-    $('captionEn').textContent = visible ? line.en : '';
+    rows.forEach((x, n) => x.classList.toggle('now', n === i));
+    centre(rows[i]);
+    turn(line.who, line.feel);
+    $('turn').textContent = mine ? 'Your line' : `${scene.roles[line.who].nameEn} is speaking`;
+    $('please').disabled = !mine;
+    $('pause').disabled = false;
   });
-  on('heard', ({ i, hit }) => { if (hit.length === scene.lines[i].text.split(/\s+/).length) caption(scene.lines[i].text, scene.lines[i].roman, { hit }); });
+  on('heard', ({ i, hit }) => {
+    const words = rows[i].querySelectorAll('.w');
+    if (hit.length === words.length) words.forEach((w, n) => w.classList.toggle('hit', !!hit[n]));
+  });
   on('whisper', ({ i, kind }) => {
     const { text, roman } = scene.lines[i];
+    $('whispertitle').textContent = kind === 'hint' ? 'It starts with' : 'Your whole line';
     $('wings').replaceChildren(...dialogue(scene, text, roman, { first: kind === 'hint' ? hintOf(text).split(/\s+/).length : undefined }), ...(kind === 'hint' ? ['…'] : []));
-    $('wings').className = 'on';
+    $('whisper').className = 'on';
   });
-  on('lineend', ({ i, how }) => { $('wings').className = ''; $('beats').children[i].classList.add('past', how ?? 'said'); });
+  on('lineend', ({ i, how }) => { quietWings(); rows[i].classList.add('past', how ?? 'said'); $('beats').children[i].classList.add('past', how ?? 'said'); $('please').disabled = true; });
   on('cover', ({ i }) => {
     $('stage').classList.remove('mine');
-    $('wings').className = '';
-    if (!scene.lines[i].cover) { light(null); $('turn').textContent = 'The scene moves on'; return; }
-    const other = people.find((p) => p !== role);
-    light(other);
+    quietWings();
+    $('please').disabled = true;
+    if (!scene.lines[i].cover) { turn(null); $('turn').textContent = 'The scene moves on'; return; }
+    const other = people.find((p) => p !== role), { cover, coverRoman } = scene.lines[i];
+    turn(other);
     $('turn').textContent = `${scene.roles[other].nameEn} covers for you`;
-    caption(scene.lines[i].cover, scene.lines[i].coverRoman);
-    $('captionEn').textContent = '';
+    const extra = lineItem(scene, { who: other, text: cover, roman: coverRoman }, role);
+    extra.classList.add('extra', 'now');
+    extra.querySelector('b').textContent += ' covers for you';
+    rows[i].classList.remove('now');
+    rows[i].after(extra);
+    centre(extra);
+    r.addEventListener('lineend', () => extra.classList.remove('now'), { once: true });
   });
   on('trouble', () => { $('turn').textContent = "Can't check your words right now. Carry on."; });
-  on('level', ({ level }) => { $('meter').firstElementChild.style.transform = `scaleX(${Math.min(1, level * 7)})`; });
+  on('level', (e) => { level = Math.max(level, e.level); });
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  r.drawing = setInterval(() => {
+    const time = clock(Math.max(0, r.elapsed));
+    $('timer').textContent = time;
+    $('rec').textContent = r.paused ? 'Paused' : r.demo ? 'Demo' : `Rec ${time}`;
+    const loud = r.paused ? 0 : Math.min(1, (speaker === role ? level : r.castLevel) * 7);
+    $('meter').firstElementChild.style.transform = `scaleY(${speaker === role ? loud : 0})`;
+    level = 0;
+    if (!still) for (const [id, p] of Object.entries(waves)) {
+      const wave = p.lastElementChild;
+      wave.append(wave.firstElementChild);
+      wave.lastElementChild.style.transform = `scaleY(${id === speaker ? Math.max(0.12, loud) : 0.12})`;
+    }
+  }, 70);
 }
 
 const HOW = { said: 'You had it', whispered: 'After a whisper', covered: 'Missed', stopped: 'Scene stopped here' };
@@ -275,4 +348,23 @@ $('remove').onclick = async () => {
   location.hash = '';
 };
 $('stop').onclick = () => run?.stop();
+$('restart').onclick = () => { if (run) { run.again = true; run.stop(); } };
+$('please').onclick = () => run?.please?.();
+$('pause').onclick = async () => {
+  if (!run) return;
+  await run.pause(!run.paused);
+  $('stage').classList.toggle('paused', !!run?.paused);
+  $('pause').textContent = run?.paused ? 'Carry on' : 'Pause';
+};
+$('peek').onclick = () => { $('showlines').checked = !$('showlines').checked; peek(); };
+// After a click the space bar goes back to calling for a line. With the keyboard, focus stays where it is.
+for (const b of document.querySelectorAll('.dock button')) b.addEventListener('click', (e) => e.detail && b.blur());
+addEventListener('keydown', (e) => {
+  if (e.code !== 'Space' || !run || $('stage').hidden || e.target.closest?.('button')) return;
+  e.preventDefault();
+  if (!e.repeat && !run.paused) run.please?.();
+});
+$('toscript').onclick = () => { if ($('new').hidden) $('back').click(); };
+$('tostage').onclick = () => { $('take').pause(); begin(false); };
+$('toreview').onclick = () => review(takes.findLastIndex((t) => t.scene === scene));
 window.__karyashala = { takes, get run() { return run; } };
