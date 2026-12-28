@@ -13,30 +13,31 @@ test.after(() => fs.rm(dir, { recursive: true, force: true }));
 
 const info = { scene: 'chaabi', role: 'meera', name: 'Asha', marks: [{ i: 1, start: 3, end: 5 }, { i: 3, start: 9, end: 14 }], aims: { 3: 'hurt' } };
 const rec = (type = 'video/webm;codecs=vp9', data = '0123456789') => new Blob([data], { type });
-const call = async (method, url, { fields, headers = {} } = {}) => {
-  let body;
-  if (fields) {
-    const f = new FormData();
-    for (const [k, v] of Object.entries(fields)) f.set(k, v instanceof Blob ? v : JSON.stringify(v));
-    const made = new Response(f);
-    body = await made.arrayBuffer();
-    headers = { 'content-type': made.headers.get('content-type'), 'content-length': String(body.byteLength), ...headers };
-  }
-  return handle(new Request(`http://localhost${url}`, { method, headers, body }), { STORE });
+const call = async (method, url, { data, media, headers = {} } = {}, env = { STORE }) => {
+  const body = data ? JSON.stringify(data) : media && await media.arrayBuffer();
+  if (body) headers = { 'content-type': media?.type ?? 'application/json', 'content-length': String(new Blob([body]).size), ...headers };
+  return handle(new Request(`http://localhost${url}`, { method, headers, body }), env);
 };
-const share = async (over = {}) => (await call('POST', '/api/takes', { fields: { take: rec(), info: { ...info, ...over } } })).json();
+const share = async (over = {}, env) => {
+  const made = await (await call('POST', '/api/takes', { data: { ...info, type: rec().type, ...over } }, env)).json();
+  if (made.id) await call('PUT', `/api/takes/${made.id}/video`, { media: rec(), headers: { 'x-owner-key': made.key } }, env);
+  return made;
+};
+const demoFor = async (id, media) => (await (await call('POST', `/api/takes/${id}/demos`, { media })).json()).demo;
 
 test('a friend can watch but is not told the intended feeling until they reply', async () => {
   const { id } = await share();
   const seen = await (await call('GET', `/api/takes/${id}`)).json();
   assert.deepEqual(seen.ask, [3]);
   assert.ok(!JSON.stringify(seen).includes('hurt') && !('owner' in seen));
-  const sent = await call('POST', `/api/takes/${id}/replies`, { fields: { info: { name: 'Ravi', guesses: { 3: 'angry', 1: 'cold' } } } });
+  const sent = await call('POST', `/api/takes/${id}/replies`, { data: { name: 'Ravi', guesses: { 3: 'angry', 1: 'cold' } } });
   assert.deepEqual((await sent.json()).aims, { 3: 'hurt' });
 });
 test('only the actor can read replies, see demos or delete', async () => {
   const { id, key } = await share();
-  await call('POST', `/api/takes/${id}/replies`, { fields: { info: { name: 'Coach', coach: true, demoLine: 3, note: 'Softer' }, demo: rec('video/mp4', 'demo') } });
+  const demo = await demoFor(id, rec('video/mp4', 'demo'));
+  await call('POST', `/api/takes/${id}/replies`, { data: { name: 'Coach', coach: true, demoLine: 3, note: 'Softer', demo, demoType: 'video/mp4' } });
+  assert.equal((await call('PUT', `/api/takes/${id}/video`, { media: rec() })).status, 403);
   const mine = { headers: { 'x-owner-key': key } }, wrong = { headers: { 'x-owner-key': 'x' } };
   assert.equal((await call('GET', `/api/takes/${id}/replies`)).status, 403);
   assert.equal((await call('GET', `/api/takes/${id}/replies`, wrong)).status, 403);
@@ -60,24 +61,28 @@ test('video supports jumping around', async () => {
 test('takes disappear after 7 days', async () => {
   const { id } = await share(), later = Date.now() + KEEP + 1000;
   const old = await share();
-  assert.equal((await takes(new Request('http://localhost/'), STORE, `/${id}`, later)).status, 404);
+  assert.equal((await takes(new Request('http://localhost/'), { STORE }, `/${id}`, later)).status, 404);
   await sweep(STORE, later);
   assert.deepEqual(await STORE.list(`${old.id}/`), []);
 });
 test('bad uploads are refused', async () => {
-  const post = (fields, headers) => call('POST', '/api/takes', { fields, headers });
-  assert.equal((await post({ take: rec('text/html'), info })).status, 415);
-  assert.equal((await post({ take: rec(), info: {} })).status, 400);
-  assert.equal((await post({ take: rec(), info }, { 'content-length': '999999999' })).status, 413);
-  assert.equal((await post({ take: rec(), info }, { origin: 'https://evil.example' })).status, 403);
-  assert.equal((await post({ take: rec(), info }, { origin: 'null' })).status, 403);
+  const post = (data, headers) => call('POST', '/api/takes', { data, headers });
+  const good = { ...info, type: 'video/webm' };
+  assert.equal((await post({ ...info, type: 'text/html' })).status, 415);
+  assert.equal((await post({ type: 'video/webm' })).status, 400);
+  assert.equal((await post(good, { 'content-length': '999999999' })).status, 413);
+  assert.equal((await post(good, { origin: 'https://evil.example' })).status, 403);
+  assert.equal((await post(good, { origin: 'null' })).status, 403);
+  const mine = await share(), put = (media, headers) => call('PUT', `/api/takes/${mine.id}/video`, { media, headers: { 'x-owner-key': mine.key, ...headers } });
+  assert.equal((await put(rec('text/html'))).status, 415);
+  assert.equal((await put(rec(), { 'content-length': '24000001' })).status, 413);
   const { id } = await share();
-  assert.equal((await call('POST', `/api/takes/${id}/replies`, { fields: { info: { name: 'Empty' } } })).status, 400);
+  assert.equal((await call('POST', `/api/takes/${id}/replies`, { data: { name: 'Empty' } })).status, 400);
   assert.equal((await call('GET', '/api/takes/..%2f..%2f.env')).status, 404);
 });
 test('one take stops at 30 replies', async () => {
   const { id } = await share();
-  const send = () => call('POST', `/api/takes/${id}/replies`, { fields: { info: { note: 'hi' } } });
+  const send = () => call('POST', `/api/takes/${id}/replies`, { data: { note: 'hi' } });
   for (let n = 0; n < 30; n++) assert.equal((await send()).status, 201);
   assert.equal((await send()).status, 429);
 });
@@ -89,4 +94,11 @@ test("the actor's own script travels with the take, and a broken one is refused"
   assert.equal(seen.script.lines[1].text, 'Two');
   assert.ok(!('media' in seen.script) && seen.script.cast.ra.speaker !== 'made_up');
   for (const bad of [{ lines: [] }, { lang: 'xx' }, { id: 'other' }, { lines: [{ who: 'zz', text: 'x' }] }]) assert.ok((await share({ ...own, script: { ...script, ...bad } })).error);
+});
+test('a hosted copy can refuse a recording when it is full, and keeps nothing', async () => {
+  const asked = [], env = { STORE, room: async (id, bytes, until) => { asked.push([id, bytes, until > Date.now()]); return 'Full'; } };
+  const { id, key } = await share({}, env);
+  assert.deepEqual(asked, [[id, 10, true]]);
+  assert.equal((await call('PUT', `/api/takes/${id}/video`, { media: rec(), headers: { 'x-owner-key': key } }, env)).status, 403);
+  assert.equal((await call('GET', `/api/takes/${id}/video`)).status, 404);
 });

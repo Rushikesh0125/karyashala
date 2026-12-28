@@ -6,7 +6,7 @@ import { openNew } from './new.js';
 import { addSounds, dialogue } from './say.js';
 import { hush, playable } from './hear.js';
 import { LANGS } from './voices.js';
-import { $, make, art, clock, FEELINGS, loadScenes, loadTake, openDevices, send, shared } from './ui.js';
+import { $, make, art, clock, FEELINGS, loadScenes, loadTake, openDevices, sendJson, sendMedia, shared, MOST_TAKE } from './ui.js';
 
 const samples = await loadScenes();
 let mine = await allMine();
@@ -320,7 +320,9 @@ function drawSharing(t) {
     $('sharebutton').disabled = true;
     $('sharebutton').textContent = 'Uploading…';
     try {
-      const { id, key, expires } = await send('api/takes', { info: JSON.stringify(info), take: t.blob });
+      if (t.blob.size > MOST_TAKE) throw new Error('This take is too long to share. Save it to your device instead, or do a shorter take.');
+      const { id, key, expires } = await sendJson('api/takes', { ...info, type: t.blob.type });
+      await sendMedia(`api/takes/${id}/video`, t.blob, { method: 'PUT', headers: { 'x-owner-key': key } });
       shared.add({ id, key, expires, title: scene.titleEn, scene: scene.id, role: t.role, at: Date.now() });
       t.id = id;
       t.link = new URL(`watch.html#${id}`, location.href).href;

@@ -5,7 +5,7 @@ import { LANGS, VOICES } from '../web/voices.js';
 
 const DAY = 86_400_000;
 export const KEEP = 7 * DAY;
-const MAX_TAKE = 40_000_000, MAX_DEMO = 15_000_000, MAX_REPLIES = 30;
+const MAX_TAKE = 24_000_000, MAX_DEMO = 15_000_000, MAX_REPLIES = 30;
 const MEDIA = ['video/webm', 'video/mp4', 'audio/webm', 'audio/mp4'];
 const ID = /^[A-Za-z0-9_-]{22}$/;
 
@@ -18,16 +18,36 @@ const decode = (b) => JSON.parse(new TextDecoder().decode(b));
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const word = (v) => (typeof v === 'string' && /^[a-z]{1,20}$/.test(v) ? v : null);
 const lineNo = (v) => (Number.isInteger(v) && v >= 0 && v < 200 ? v : null);
-const kindOf = (file) => MEDIA.find((m) => m === file.type.split(';')[0]);
+const kindOf = (type) => MEDIA.find((m) => m === String(type ?? '').split(';')[0]);
 
-/** Reads a form after checking its size, or returns the refusal to send back. */
-async function readForm(request, max) {
+/** Reads the details of a take or reply, or returns the refusal to send back. */
+async function readInfo(request) {
   const length = Number(request.headers.get('content-length'));
   if (!length) return no(411, 'Size missing');
-  if (length > max + 400_000) return no(413, 'That recording is too large');
-  try { return await request.formData(); } catch { return no(400, 'Could not read that'); }
+  if (length > 400_000) return no(413, 'That is too long');
+  const given = await request.json().catch(() => null);
+  return given && typeof given === 'object' ? given : no(400, 'Details missing');
 }
 
+/** Recordings are sent by themselves and go straight to storage, so the server never has to unpack them. */
+async function keep(request, env, id, key, max, meta) {
+  const bytes = Number(request.headers.get('content-length')), type = kindOf(request.headers.get('content-type'));
+  if (!type) return no(415, 'That is not a recording');
+  if (!bytes) return no(411, 'Size missing');
+  if (bytes > max) return no(413, 'That recording is too large');
+  const refusal = await env.room?.(id, bytes, meta.expires);
+  if (refusal) return no(403, refusal);
+  await env.STORE.put(key, request.body, meta.expires);
+  return null;
+}
+
+async function play(store, key, type, request) {
+  const whole = store.stream && !request.headers.has('range');
+  const found = whole ? await store.stream(key) : await store.get(key);
+  return found ? media(found, type, request) : no(404, 'Not found');
+}
+
+/** `bytes` can be a stream when the whole recording is wanted. */
 function media(bytes, type, request) {
   const headers = { 'content-type': type, 'accept-ranges': 'bytes', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; sandbox" };
   const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') ?? '');
@@ -39,8 +59,9 @@ function media(bytes, type, request) {
   return new Response(bytes.subarray(from, to + 1), { status: 206, headers: { ...headers, 'content-range': `bytes ${from}-${to}/${size}` } });
 }
 
-/** `store` has put(key, bytes), get(key), list(prefix) and remove(prefix). `path` is what follows /api/takes. */
-export async function takes(request, store, path, now = Date.now()) {
+/** `env.STORE` has put(key, bytes or stream, until), get(key), list(prefix) and remove(prefix). `path` is what follows /api/takes. */
+export async function takes(request, env, path, now = Date.now()) {
+  const store = env.STORE;
   const [id, part, item, ...rest] = path.split('/').filter(Boolean);
   if (rest.length) return no(404, 'Not found');
   if (!id) return request.method === 'POST' ? create(request, store, now) : no(405, 'Use POST');
@@ -65,7 +86,18 @@ export async function takes(request, store, path, now = Date.now()) {
     await store.remove(`${id}/`);
     return json({ ok: true });
   }
-  if (part === 'video' && !item && method === 'GET') return media(await store.get(`${id}/take`), meta.type, request);
+  if (part === 'video' && !item && method === 'PUT') {
+    if (!await isOwner()) return no(403, 'Only the actor can do that');
+    return await keep(request, env, id, `${id}/take`, MAX_TAKE, meta) ?? json({ ok: true }, 201);
+  }
+  if (part === 'video' && !item && method === 'GET') {
+    return play(store, `${id}/take`, meta.type, request);
+  }
+  // A coach's recording comes first and gets a name. The reply that follows mentions it.
+  if (part === 'demos' && !item && method === 'POST') {
+    const demo = secret();
+    return await keep(request, env, id, `${id}/demo-${demo}`, MAX_DEMO, meta) ?? json({ demo }, 201);
+  }
   if (part === 'replies' && !item && method === 'POST') return reply(request, store, id, meta, now);
   if (part === 'replies' && method === 'GET') {
     if (!await isOwner()) return no(403, 'Only the actor can read replies');
@@ -75,36 +107,33 @@ export async function takes(request, store, path, now = Date.now()) {
       return json(all.sort((a, b) => a.at - b.at));
     }
     if (!ID.test(item)) return no(404, 'Not found');
-    const info = await store.get(`${id}/reply-${item}`), demo = await store.get(`${id}/demo-${item}`);
-    return info && demo ? media(demo, decode(info).demo.type, request) : no(404, 'Not found');
+    const info = await store.get(`${id}/reply-${item}`), about = info && decode(info).demo;
+    return about ? play(store, `${id}/demo-${about.id}`, about.type, request) : no(404, 'Not found');
   }
   return no(404, 'Not found');
 }
 
 async function create(request, store, now) {
-  const form = await readForm(request, MAX_TAKE);
-  if (form instanceof Response) return form;
-  const file = form.get('take');
-  if (!(file instanceof Blob) || !kindOf(file) || !file.size) return no(415, 'That is not a recording');
-  let given;
-  try { given = JSON.parse(form.get('info')); } catch { return no(400, 'Details missing'); }
-  const marks = (Array.isArray(given?.marks) ? given.marks : []).slice(0, 200)
+  const given = await readInfo(request);
+  if (given instanceof Response) return given;
+  const type = kindOf(given.type);
+  if (!type) return no(415, 'That is not a recording');
+  const marks = (Array.isArray(given.marks) ? given.marks : []).slice(0, 200)
     .map((m) => ({ i: lineNo(m?.i), start: Number(m?.start), end: Number(m?.end) }))
     .filter((m) => m.i !== null && Number.isFinite(m.start) && Number.isFinite(m.end));
   const aims = {};
-  for (const [i, feel] of Object.entries(given?.aims ?? {}).slice(0, 10)) {
+  for (const [i, feel] of Object.entries(given.aims ?? {}).slice(0, 10)) {
     if (word(feel) && marks.some((m) => m.i === Number(i))) aims[Number(i)] = feel;
   }
-  if (!word(given?.scene) || !word(given?.role) || !marks.length || !Object.keys(aims).length) return no(400, 'Details missing');
+  if (!word(given.scene) || !word(given.role) || !marks.length || !Object.keys(aims).length) return no(400, 'Details missing');
 
   // A sample scene is on every device. The actor's own scene has to travel with the take.
   const script = given.script ? cleanScript(given.script) : null;
   if (given.script && (!script || script.id !== given.scene || !script.roles[given.role] || marks.some((m) => !script.lines[m.i]))) return no(400, 'That script could not be read');
 
   const id = secret(), key = secret();
-  const meta = { ...(script && { script }), scene: given.scene, role: given.role, name: text(given.name, 40), question: text(given.question, 300), marks, aims, type: kindOf(file), at: now, expires: now + KEEP, owner: await digest(key) };
-  await store.put(`${id}/take`, new Uint8Array(await file.arrayBuffer()));
-  await store.put(`${id}/meta`, encode(meta));
+  const meta = { ...(script && { script }), scene: given.scene, role: given.role, name: text(given.name, 40), question: text(given.question, 300), marks, aims, type, at: now, expires: now + KEEP, owner: await digest(key) };
+  await store.put(`${id}/meta`, encode(meta), meta.expires);
   return json({ id, key, expires: meta.expires }, 201);
 }
 
@@ -124,19 +153,16 @@ function cleanScript(s) {
 
 async function reply(request, store, id, meta, now) {
   if ((await store.list(`${id}/reply-`)).length >= MAX_REPLIES) return no(429, 'This take already has 30 replies');
-  const form = await readForm(request, MAX_DEMO);
-  if (form instanceof Response) return form;
-  let given;
-  try { given = JSON.parse(form.get('info')); } catch { return no(400, 'Details missing'); }
+  const given = await readInfo(request);
+  if (given instanceof Response) return given;
   const guesses = {};
-  for (const i of Object.keys(meta.aims)) if (word(given?.guesses?.[i])) guesses[i] = given.guesses[i];
-  const file = form.get('demo'), line = lineNo(given?.demoLine);
-  const hasDemo = file instanceof Blob && file.size > 0;
-  if (hasDemo && (!kindOf(file) || file.size > MAX_DEMO || !meta.marks.some((m) => m.i === line))) return no(415, 'That is not a recording of one of these lines');
-  const out = { id: secret(), at: now, name: text(given?.name, 40) || 'Someone', coach: given?.coach === true, guesses, note: text(given?.note, 1000), demo: hasDemo ? { line, type: kindOf(file) } : null };
+  for (const i of Object.keys(meta.aims)) if (word(given.guesses?.[i])) guesses[i] = given.guesses[i];
+  const line = lineNo(given.demoLine), type = kindOf(given.demoType);
+  const hasDemo = given.demo !== undefined;
+  if (hasDemo && (!ID.test(given.demo) || !type || !meta.marks.some((m) => m.i === line))) return no(415, 'That is not a recording of one of these lines');
+  const out = { id: secret(), at: now, name: text(given.name, 40) || 'Someone', coach: given.coach === true, guesses, note: text(given.note, 1000), demo: hasDemo ? { id: given.demo, line, type } : null };
   if (!Object.keys(guesses).length && !out.note && !hasDemo) return no(400, 'Add a guess, a note or a recording first');
-  if (hasDemo) await store.put(`${id}/demo-${out.id}`, new Uint8Array(await file.arrayBuffer()));
-  await store.put(`${id}/reply-${out.id}`, encode(out));
+  await store.put(`${id}/reply-${out.id}`, encode(out), meta.expires);
   return json({ ok: true, aims: meta.aims }, 201); // now they may see what the actor was going for
 }
 

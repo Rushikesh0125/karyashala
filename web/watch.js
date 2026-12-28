@@ -1,7 +1,7 @@
 // For the friend or coach who opens a shared link.
 import { dialogue } from './say.js';
 import { speak, request } from './clips.js';
-import { $, make, art, clock, FEELINGS, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
+import { $, make, art, clock, FEELINGS, loadScene, loadTake, fetchTake, playPart, openDevices, recorderFor, sendJson, sendMedia, MOST_DEMO } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const LONGEST = 30; // seconds for one demonstrated line
@@ -25,7 +25,7 @@ function open() {
   $('heading').textContent = `${actor} as ${role.nameEn}`;
   $('question').textContent = take.question || 'Watch it once all the way through, then answer below.';
   $('take').poster = art(scene, true);
-  loadTake($('take'), `${api}/video`);
+  fetchTake($('take'), `${api}/video`);
 
   for (const i of take.ask) {
     const mark = take.marks.find((m) => m.i === i), line = scene.lines[i];
@@ -113,7 +113,9 @@ $('form').onsubmit = async (e) => {
   $('problem').textContent = '';
   $('send').disabled = $('record').disabled = true;
   try {
-    const { aims } = await send(`${api}/replies`, { info: JSON.stringify(info), ...(demo && { demo: demo.blob }) });
+    // Kept once sent, so trying again doesn't upload it twice.
+    if (demo) demo.sent ??= (await sendMedia(`${api}/demos`, demo.blob, { most: MOST_DEMO })).demo;
+    const { aims } = await sendJson(`${api}/replies`, { ...info, ...(demo && { demo: demo.sent, demoType: demo.blob.type }) });
     $('take').pause();
     const actor = take.name || 'the actor';
     $('thanks').textContent = `Sent to ${actor}.`;

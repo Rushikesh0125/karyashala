@@ -1,6 +1,6 @@
 // The actor's private page: what people saw, what they said, and how they would play it.
 import { dialogue } from './say.js';
-import { $, make, art, FEELINGS, loadScene, loadTake, playPart, shared } from './ui.js';
+import { $, make, art, FEELINGS, loadScene, loadTake, fetchTake, playPart, shared } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const mine = shared.all().find((t) => t.id === id);
@@ -25,7 +25,7 @@ if (!scene || !take.aims) {
   $('retake').href = `./#${scene.id}`;
   $('expires').textContent = `Deleted automatically on ${new Date(take.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}, with every reply.`;
   $('take').poster = art(scene, true);
-  loadTake($('take'), `${api}/video`);
+  fetchTake($('take'), `${api}/video`);
   show('feedback');
   await refresh();
   timer = setInterval(() => document.hidden || refresh(), 15000);

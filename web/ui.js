@@ -25,8 +25,19 @@ export function loadTake(video, src) {
   video.src = src;
 }
 
+/** Gets a whole shared take before playing it, so jumping between lines is instant. */
+export function fetchTake(video, url) {
+  const note = make('p', { className: 'fine', role: 'status', textContent: 'Getting the recording…' });
+  video.after(note);
+  video.ready = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then((b) => { loadTake(video, URL.createObjectURL(b)); note.remove(); })
+    .catch(() => { note.textContent = 'The recording could not be opened. Reload the page to try again.'; });
+}
+
 /** Plays one line of a take and stops at its end. Resolves when it stops for any reason. */
-export function playPart(video, { start, end }) {
+export async function playPart(video, { start, end }) {
+  await video.ready;
+  if (!video.src) return;
   return new Promise((done) => {
     const stop = () => { video.removeEventListener('timeupdate', watch); video.removeEventListener('pause', stop); done(); };
     const watch = () => { if (video.currentTime >= end + 0.2) video.pause(); };
@@ -52,19 +63,27 @@ export function recorderFor(stream) {
   const video = stream.getVideoTracks().length > 0;
   const mimeType = (video ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/mp4'] : ['audio/webm;codecs=opus', 'audio/mp4'])
     .find((t) => MediaRecorder.isTypeSupported(t));
-  return new MediaRecorder(stream, { ...(mimeType && { mimeType }), videoBitsPerSecond: 1_500_000 });
+  return new MediaRecorder(stream, { ...(mimeType && { mimeType }), videoBitsPerSecond: 1_000_000 });
 }
 
-/** Sends a form and returns the answer, or throws the server's own explanation. */
-export async function send(url, fields) {
+/** Sends a form, or whatever `how` says, and returns the answer or throws the server's own explanation. */
+export async function send(url, fields, how) {
   const form = new FormData();
-  for (const [k, v] of Object.entries(fields)) form.set(k, v);
+  for (const [k, v] of Object.entries(fields ?? {})) form.set(k, v);
   let res;
-  try { res = await fetch(url, { method: 'POST', body: form }); } catch { throw new Error('No connection. Try again.'); }
+  try { res = await fetch(url, { method: 'POST', body: form, ...how }); } catch { throw new Error('No connection. Try again.'); }
   const out = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(out.error ?? 'That did not work. Try again.');
   return out;
 }
+
+export const sendJson = (url, data) => send(url, null, { body: JSON.stringify(data), headers: { 'content-type': 'application/json' } });
+/** Sends a recording by itself. */
+export function sendMedia(url, blob, { most = Infinity, ...how } = {}) {
+  if (blob.size > most) throw new Error('This recording is too long to share. Save it to your device instead, or do a shorter take.');
+  return send(url, null, { body: blob, ...how, headers: { 'content-type': blob.type, ...how.headers } });
+}
+export const MOST_TAKE = 24_000_000, MOST_DEMO = 15_000_000;
 
 // Which takes this browser shared, with the private keys that open their replies.
 export const shared = {

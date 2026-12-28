@@ -1,13 +1,13 @@
-// Keeps shared takes in a folder on this computer. A hosted version swaps this for online storage.
+// Keeps shared takes in a folder on this computer. The hosted version uses kv-store.js instead.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 export function diskStore(root) {
   const at = (key) => path.join(root, ...key.split('/'));
   return {
-    async put(key, bytes) {
+    async put(key, body) { // bytes or a stream
       await fs.mkdir(path.dirname(at(key)), { recursive: true });
-      await fs.writeFile(at(key), bytes);
+      await fs.writeFile(at(key), new Uint8Array(await new Response(body).arrayBuffer()));
     },
     get: (key) => fs.readFile(at(key)).then((b) => new Uint8Array(b), (e) => { if (e.code === 'ENOENT') return null; throw e; }),
     async list(prefix) {
