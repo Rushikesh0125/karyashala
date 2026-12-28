@@ -1,0 +1,121 @@
+{
+ "id": "mane",
+ "title": "ಬಾಡಿಗೆ ಮನೆ",
+ "titleEn": "House for Rent",
+ "lang": "kn-IN",
+ "language": "Kannada",
+ "genre": "Ghost comedy",
+ "setup": "The rent is suspiciously low. The landlady is suspiciously pale.",
+ "roles": {
+  "arjun": {
+   "name": "ಅರ್ಜುನ್",
+   "nameEn": "Arjun",
+   "about": "Has seen forty flats this month and will overlook almost anything."
+  },
+  "kaveri": {
+   "name": "ಕಾವೇರಿ",
+   "nameEn": "Kaveri",
+   "about": "Has lived here for sixty years. Lived is not quite the word."
+  }
+ },
+ "cast": {
+  "arjun": {
+   "speaker": "prajwal_kn_narration",
+   "pace": 1.02,
+   "temperature": 0.8
+  },
+  "kaveri": {
+   "speaker": "suchitra_kn_narration",
+   "pace": 0.92,
+   "temperature": 0.8
+  },
+  "wings": {
+   "speaker": "hamsa_kn_narration",
+   "pace": 0.95,
+   "temperature": 0.4
+  }
+ },
+ "lines": [
+  {
+   "who": "arjun",
+   "text": "ಮನೆ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ. ಬಾಡಿಗೆ ಯಾಕೆ ಇಷ್ಟು ಕಡಿಮೆ?",
+   "roman": "Mane tumba chennagide. Baadige yaake ishtu kadime?",
+   "en": "The house is lovely. Why is the rent so low?",
+   "feel": "suspicious",
+   "wait": 3.5,
+   "cover": "ಬಾಡಿಗೆ ಕಡಿಮೆ ಅಂತ ಯೋಚನೆ ಮಾಡ್ತಿದ್ದೀರಾ?"
+  },
+  {
+   "who": "kaveri",
+   "text": "ಹಳೇ ಮನೆ ಅಲ್ವಾ? ಯಾರೂ ಜಾಸ್ತಿ ದಿನ ಇರಲ್ಲ.",
+   "roman": "Hale mane alva? Yaaru jaasti dina iralla.",
+   "en": "It's an old house. Nobody stays very long.",
+   "feel": "cold",
+   "wait": 3.5,
+   "cover": "ಹಳೇ ಮನೆ ಅಂತ ಯಾರೂ ಇರಲ್ವಾ?"
+  },
+  {
+   "who": "arjun",
+   "text": "ಯಾಕೆ? ನೀರಿನ ಸಮಸ್ಯೆನಾ?",
+   "roman": "Yaake? Neerina samasyena?",
+   "en": "Why? Is it a water problem?",
+   "feel": "nervous",
+   "wait": 3.5,
+   "cover": "ನೀರಿನ ಸಮಸ್ಯೆ ಇಲ್ಲ, ಭಯ ಬೇಡ."
+  },
+  {
+   "who": "kaveri",
+   "text": "ಇಲ್ಲ. ರಾತ್ರಿ ಸ್ವಲ್ಪ ಶಬ್ದ ಬರುತ್ತೆ.",
+   "roman": "Illa. Raatri swalpa shabda barutte.",
+   "en": "No. There is a little noise at night.",
+   "feel": "playful",
+   "wait": 3.5,
+   "cover": "ರಾತ್ರಿ ಶಬ್ದ ಬರುತ್ತಾ? ಪರವಾಗಿಲ್ಲ."
+  },
+  {
+   "who": "arjun",
+   "text": "ಪರವಾಗಿಲ್ಲ. ನೀವು ಎಷ್ಟು ವರ್ಷದಿಂದ ಇಲ್ಲಿದ್ದೀರಾ?",
+   "roman": "Paravaagilla. Neevu eshtu varshadinda illiddiira?",
+   "en": "No problem. How many years have you been here?",
+   "feel": "hopeful",
+   "wait": 3.5,
+   "cover": "ನಾನು ಎಷ್ಟು ವರ್ಷದಿಂದ ಇಲ್ಲಿದ್ದೀನಿ ಗೊತ್ತಾ?"
+  },
+  {
+   "who": "kaveri",
+   "text": "ಅರವತ್ತು ವರ್ಷ ಆಯ್ತು. ಸತ್ತ ಮೇಲೆ ಲೆಕ್ಕ ಇಟ್ಟಿಲ್ಲ.",
+   "roman": "Aravattu varsha aaytu. Satta mele lekka ittilla.",
+   "en": "Sixty years. I stopped counting after I died.",
+   "feel": "playful",
+   "wait": 3.5,
+   "cover": "ಅರವತ್ತು ವರ್ಷನಾ? ನೋಡಿದ್ರೆ ಹಾಗೆ ಅನ್ಸಲ್ಲ!"
+  },
+  {
+   "who": "arjun",
+   "text": "ಸತ್ತ ಮೇಲೆ? ಅಂದ್ರೆ ನೀವು ದೆವ್ವನಾ?",
+   "roman": "Satta mele? Andre neevu devvana?",
+   "en": "After you died? You mean you are a ghost?",
+   "feel": "shocked",
+   "wait": 3.5,
+   "cover": "ಹೆದರಬೇಡಿ. ನಾನು ಒಳ್ಳೇ ದೆವ್ವ."
+  },
+  {
+   "who": "kaveri",
+   "text": "ಹೌದು. ಆದ್ರೆ ಫಿಲ್ಟರ್ ಕಾಫಿ ಚೆನ್ನಾಗಿ ಮಾಡ್ತೀನಿ.",
+   "roman": "Haudu. Aadre filter coffee chennagi maadtini.",
+   "en": "Yes. But I make very good filter coffee.",
+   "feel": "proud",
+   "wait": 3.5,
+   "cover": "ನೀವು ಕಾಫಿ ಮಾಡ್ತೀರಾ?"
+  },
+  {
+   "who": "arjun",
+   "text": "ಕಾಫಿ ಸಿಗುತ್ತಾ? ಹಾಗಾದ್ರೆ ನಾಳೆನೇ ಬರ್ತೀನಿ!",
+   "roman": "Coffee sigutta? Haagaadre naalene bartini!",
+   "en": "There's coffee? Then I'm moving in tomorrow!",
+   "feel": "hopeful",
+   "wait": 3.5,
+   "cover": "ಹಾಗಾದ್ರೆ ನಾಳೆನೇ ಬನ್ನಿ. ಕಾಫಿ ರೆಡಿ ಇರುತ್ತೆ."
+  }
+ ]
+}
