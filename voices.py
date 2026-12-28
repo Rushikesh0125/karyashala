@@ -16,9 +16,6 @@ WEB = ROOT / "web"
 SCENES = WEB / "scenes"
 load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 
-# Small changes to delivery for what the moment needs.
-FEEL = {"hurt": -0.06, "tender": -0.06, "afraid": -0.08, "sorry": -0.07, "cold": 0.0, "angry": 0.1, "shocked": 0.05, "playful": 0.03}
-
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
 # Replaces the voice's pitch with noise, which is what a real whisper is.
 WHISPER = ("afftfilt=real='hypot(re,im)*cos((random(0)*2-1)*2*3.14)':imag='hypot(re,im)*sin((random(1)*2-1)*2*3.14)'"
@@ -41,7 +38,7 @@ def post(path, body, ctype="application/json"):
     data = json.dumps(body).encode() if isinstance(body, dict) else body
     for attempt in range(4):
         req = urllib.request.Request("https://api.sarvam.ai" + path, data, {
-            "api-subscription-key": KEY, "Content-Type": ctype, "User-Agent": "the-prompter/1.0"})
+            "api-subscription-key": KEY, "Content-Type": ctype, "User-Agent": "karyashala/1.0"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
@@ -64,20 +61,19 @@ def hint(text):
 
 
 def clips(SCENE):
-    """Every (name, text, voice, feeling): each line, its cover, and two whispers."""
+    """Every (name, text, voice): each line, its cover, and two whispers."""
     for i, line in enumerate(SCENE["lines"]):
         other = next(r for r in SCENE["roles"] if r != line["who"])
-        yield f"line_{i}", line["text"], line["who"], line["feel"]
-        yield f"cover_{i}", line["cover"], other, "tender"
-        yield f"hint_{i}", hint(line["text"]), "wings", None
-        yield f"full_{i}", line["text"], "wings", None
+        yield f"line_{i}", line["text"], line["who"]
+        yield f"cover_{i}", line["cover"], other
+        yield f"hint_{i}", hint(line["text"]), "wings"
+        yield f"full_{i}", line["text"], "wings"
 
 
-def request(SCENE, text, voice, feel):
-    v = dict(SCENE["cast"][voice])
-    v["pace"] = round(v["pace"] + FEEL.get(feel, 0), 2)
+def request(SCENE, text, voice):
+    """The cast speaks plainly, whatever the feeling. The acting is the actor's job."""
     return {"text": text, "language_code": SCENE["lang"], "model": "bulbul:v4-flash",
-            "speech_sample_rate": 24000, "output_audio_codec": "wav", **v}
+            "speech_sample_rate": 24000, "output_audio_codec": "wav", **SCENE["cast"][voice]}
 
 
 def record(job):
@@ -101,8 +97,8 @@ def voice(scenes):
         out = WEB / "audio" / S["id"]
         out.mkdir(parents=True, exist_ok=True)
         man = mans[out] = load(out / "manifest.json") if (out / "manifest.json").exists() else {}
-        for name, text, who, feel in clips(S):
-            body = request(S, text, who, feel)
+        for name, text, who in clips(S):
+            body = request(S, text, who)
             h = hashlib.sha256((json.dumps(body, sort_keys=True) + (WHISPER if who == "wings" else "")).encode()).hexdigest()[:12]
             if man.get(name, {}).get("h") != h or not (out / f"{name}.mp3").exists():
                 jobs.append((out, name, body, h, who == "wings"))
@@ -129,7 +125,7 @@ def hear(job):
 
 
 def listen(scenes):
-    jobs = [(S, n, x) for S in scenes for n, x, _, _ in clips(S)]
+    jobs = [(S, n, x) for S in scenes for n, x, _ in clips(S)]
     with ThreadPoolExecutor(2) as pool:
         rows = sorted(pool.map(hear, jobs))
     for S in scenes:

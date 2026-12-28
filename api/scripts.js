@@ -13,7 +13,7 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { 'c
 class Refused extends Error { constructor(status, message) { super(message); this.status = status; } }
 
 async function sarvam(env, path, { json: data, ...init } = {}, seconds = 30) {
-  const headers = { 'api-subscription-key': env.SARVAM_API_KEY, 'user-agent': 'the-prompter/1.0', ...(data && { 'content-type': 'application/json' }) };
+  const headers = { 'api-subscription-key': env.SARVAM_API_KEY, 'user-agent': 'karyashala/1.0', ...(data && { 'content-type': 'application/json' }) };
   const res = await fetch(API + path, { ...init, headers, ...(data && { method: 'POST', body: JSON.stringify(data) }), signal: AbortSignal.timeout(seconds * 1000) });
   if (res.ok) return res.json();
   const why = await res.text();
@@ -164,7 +164,7 @@ async function voice(env, g) {
   if (typeof g?.text !== 'string' || !/[\p{L}\p{N}]/u.test(g.text) || g.text.length > MAX_SPOKEN) throw new Refused(400, 'That line cannot be spoken');
   if (!Object.hasOwn(VOICES, g.lang) || !VOICES[g.lang].flat().includes(g.speaker)) throw new Refused(400, 'Unknown voice');
   const out = await sarvam(env, '/text-to-speech', { json: {
-    text: g.text, language_code: g.lang, model: 'bulbul:v4-flash', speaker: g.speaker, temperature: 0.8,
+    text: g.text, language_code: g.lang, model: 'bulbul:v4-flash', speaker: g.speaker, temperature: 0.3, // plain, not performed
     pace: num(g.pace, 0.7, 1.3, 1), pitch: num(g.pitch, -0.2, 0.2, 0), speech_sample_rate: 24000, output_audio_codec: 'mp3',
   } });
   const bytes = Uint8Array.from(atob(out.audios[0]), (c) => c.charCodeAt(0));

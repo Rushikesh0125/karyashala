@@ -1,8 +1,8 @@
 // Finds the sound for each line: a file for the sample scenes, a freshly cast voice for uploaded ones.
 import { hintOf } from './match.js';
 import { getClip, putClip } from './mine.js';
+import { stillHere } from './voices.js';
 
-const PACE = { hurt: -0.06, tender: -0.06, afraid: -0.08, sorry: -0.07, angry: 0.1, shocked: 0.05, playful: 0.03 };
 const waiting = new Map(), queue = [];
 let busy = 0;
 
@@ -24,7 +24,7 @@ export async function speak(body) {
 
 export const request = (scene, line, text) => {
   const c = scene.cast[line.who];
-  return { text, lang: scene.lang, speaker: c.speaker, pace: Math.round((c.pace + (PACE[line.feel] ?? 0)) * 100) / 100, pitch: c.pitch ?? 0 };
+  return { text, lang: scene.lang, speaker: stillHere(scene.lang, c.speaker), pace: c.pace, pitch: c.pitch ?? 0 };
 };
 
 /** Sound data for names like line_3, hint_3 or full_3. */
@@ -36,7 +36,7 @@ export async function clip(scene, name, soon = true) {
   }
   const [kind, i] = name.split('_'), line = scene.lines[i], words = line.spoken ?? line.text;
   const body = request(scene, line, kind === 'hint' ? hintOf(words) : words);
-  const key = `${scene.id}|${JSON.stringify(body)}`; // a changed line or voice is recorded again
+  const key = `${scene.id}|plain|${JSON.stringify(body)}`; // a changed line or voice is recorded again
   if (!waiting.has(key)) {
     waiting.set(key, (async () => {
       const kept = await getClip(key).catch(() => null);

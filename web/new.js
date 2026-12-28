@@ -1,7 +1,7 @@
 // Bringing your own scene: choose files, let the AI read them, then check its work before rehearsing.
 import { $, make, FEELINGS, send } from './ui.js';
 import { build, cut, hasScenes } from './build.js';
-import { LANGS, VOICES } from './voices.js';
+import { LANGS, VOICES, stillHere } from './voices.js';
 import { request, speak } from './clips.js';
 import { saveMine } from './mine.js';
 import { toWav } from './wav.js';
@@ -145,7 +145,7 @@ function drawCheck(scene, missing, heard = false) {
     const name = make('input', { value: r.name, maxLength: 60, ariaLabel: 'Name' });
     name.oninput = () => { if (r.nameEn === r.name) r.nameEn = name.value; r.name = name.value; for (const o of document.querySelectorAll(`#newlines option[value="${id}"]`)) o.textContent = name.value; };
     const voice = make('select', { ariaLabel: `Voice for ${r.nameEn}` }, ...VOICES[scene.lang].map((all, g) => { const o = make('optgroup', { label: g ? 'Women' : 'Men' }); o.append(...all.map((v) => make('option', { value: v, textContent: v[0].toUpperCase() + v.split('_')[0].slice(1) }))); return o; }));
-    voice.value = scene.cast[id].speaker;
+    voice.value = scene.cast[id].speaker = stillHere(scene.lang, scene.cast[id].speaker);
     voice.onchange = () => { scene.cast[id].speaker = voice.value; };
     const hear = make('button', { type: 'button', textContent: 'Hear this voice' });
     hear.onclick = async () => {

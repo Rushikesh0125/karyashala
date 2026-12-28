@@ -4,7 +4,7 @@ import { build, check, cut, hasScenes, parts, castFor } from '../web/build.js';
 import { pagesToText, soundToText } from '../api/scripts.js';
 import { handle } from '../api/handler.js';
 import { VOICES, LANGS } from '../web/voices.js';
-import { whisper } from '../web/clips.js';
+import { whisper, request } from '../web/clips.js';
 
 const SCRIPT = `INT. CANTEEN - NIGHT
 
@@ -88,4 +88,11 @@ test('the server refuses other sites, odd voices, odd files and bad job names', 
   const f = new FormData(); f.set('file', new File(['x'], 'a.exe'));
   assert.equal((await go('/api/read', f)).status, 415);
   assert.equal((await handle(new Request('http://localhost/api/read/pages/..%2Fx'), env)).status, 404);
+});
+test('the cast speaks at one steady pace whatever the feeling, and old voices are replaced', () => {
+  const scene = { lang: 'hi-IN', cast: { a: { speaker: 'ashok_hi_character', pace: 1 }, b: { speaker: 'kavya_hi_conversational', pace: 1 } } };
+  const ask = (who, feel) => request(scene, { who, feel }, 'हाँ');
+  assert.deepEqual(ask('b', 'angry'), ask('b', 'afraid'));
+  assert.equal(ask('b').speaker, 'kavya_hi_conversational');
+  assert.ok(VOICES['hi-IN'][0].includes(ask('a').speaker));
 });

@@ -93,7 +93,7 @@ export function castFor(lang, people) {
     const all = VOICES[lang][g], n = used[g]++, again = Math.floor(n / all.length);
     // More characters than voices: the same voice, moved up or down enough to tell apart.
     const pitch = p.age === 'child' ? 0.15 : again ? (again % 2 ? -0.1 : 0.1) : 0;
-    return { speaker: all[n % all.length], pace: p.age === 'old' ? 0.9 : 1, pitch };
+    return { speaker: all[n % all.length], pace: p.age === 'old' ? 0.95 : 1, pitch };
   });
 }
 
