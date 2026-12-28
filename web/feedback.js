@@ -1,5 +1,5 @@
 // The actor's private page: what people saw, what they said, and how they would play it.
-import { $, make, FEELINGS, loadScene, loadTake, playPart, shared } from './ui.js';
+import { $, make, art, FEELINGS, loadScene, loadTake, playPart, shared } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const mine = shared.all().find((t) => t.id === id);
@@ -12,7 +12,7 @@ addEventListener('hashchange', () => location.reload());
 
 const res = mine ? await fetch(api, { headers }).catch(() => null) : null;
 const take = res?.ok ? await res.json() : null;
-const scene = take && await loadScene(take.scene);
+const scene = take && (take.script ?? await loadScene(take.scene));
 if (!scene || !take.aims) {
   $('why').textContent = !mine ? 'Only the browser that shared this take can open its feedback.'
     : res?.status === 404 ? 'This take is gone. Shared takes are deleted after 7 days.' : 'Your feedback could not be opened. Try again in a moment.';
@@ -23,7 +23,7 @@ if (!scene || !take.aims) {
   $('heading').textContent = 'What people saw';
   $('retake').href = `./#${scene.id}`;
   $('expires').textContent = `Deleted automatically on ${new Date(take.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}, with every reply.`;
-  $('take').poster = `art/${scene.id}-wide.webp`;
+  $('take').poster = art(scene, true);
   loadTake($('take'), `${api}/video`);
   show('feedback');
   await refresh();

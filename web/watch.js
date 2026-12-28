@@ -1,5 +1,6 @@
 // For the friend or coach who opens a shared link.
-import { $, make, clock, FEELINGS, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
+import { speak, request } from './clips.js';
+import { $, make, art, clock, FEELINGS, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const LONGEST = 30; // seconds for one demonstrated line
@@ -9,7 +10,7 @@ addEventListener('hashchange', () => location.reload());
 
 const res = await fetch(api).catch(() => null);
 const take = res?.ok ? await res.json() : null;
-const scene = take && await loadScene(take.scene);
+const scene = take && (take.script ?? await loadScene(take.scene));
 if (!scene) {
   $('why').textContent = res && res.status !== 404 ? 'This take could not be opened. Try again in a moment.' : 'This take is gone. Shared takes are deleted after 7 days, or sooner if the actor removes them.';
   show('gone');
@@ -18,10 +19,11 @@ if (!scene) {
 function open() {
   const actor = take.name || 'The actor', role = scene.roles[take.role];
   $('who').textContent = `${scene.titleEn} · ${scene.language}`;
-  $('act').href = `./#${scene.id}`;
+  $('act').href = scene.mine ? './' : `./#${scene.id}`;
+  if (scene.mine) $('act').textContent = 'Rehearse a scene of your own';
   $('heading').textContent = `${actor} as ${role.nameEn}`;
   $('question').textContent = take.question || 'Watch it once all the way through, then answer below.';
-  $('take').poster = `art/${scene.id}-wide.webp`;
+  $('take').poster = art(scene, true);
   loadTake($('take'), `${api}/video`);
 
   for (const i of take.ask) {
@@ -66,7 +68,7 @@ $('record').onclick = async () => {
     const before = scene.lines[i - 1];
     if (before && before.who !== take.role) {
       say(`${scene.roles[before.who].nameEn}: ${before.text}`);
-      const cue = new Audio(`audio/${scene.id}/line_${i - 1}.mp3`);
+      const cue = new Audio(scene.mine ? URL.createObjectURL(new Blob([await speak(request(scene, before, before.spoken ?? before.text))], { type: 'audio/mpeg' })) : `audio/${scene.id}/line_${i - 1}.mp3`);
       await new Promise((r) => { cue.onended = cue.onerror = r; cue.play().catch(r); });
     }
     const rec = recorderFor(stream), parts = [];

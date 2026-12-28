@@ -1,6 +1,8 @@
 // Shared takes and the replies to them. These are videos of people, so:
 // links can't be guessed, only the actor can read replies or delete, and everything goes after 7 days.
 
+import { LANGS, VOICES } from '../web/voices.js';
+
 const DAY = 86_400_000;
 export const KEEP = 7 * DAY;
 const MAX_TAKE = 40_000_000, MAX_DEMO = 15_000_000, MAX_REPLIES = 30;
@@ -22,7 +24,7 @@ const kindOf = (file) => MEDIA.find((m) => m === file.type.split(';')[0]);
 async function readForm(request, max) {
   const length = Number(request.headers.get('content-length'));
   if (!length) return no(411, 'Size missing');
-  if (length > max + 20_000) return no(413, 'That recording is too large');
+  if (length > max + 400_000) return no(413, 'That recording is too large');
   try { return await request.formData(); } catch { return no(400, 'Could not read that'); }
 }
 
@@ -95,11 +97,29 @@ async function create(request, store, now) {
   }
   if (!word(given?.scene) || !word(given?.role) || !marks.length || !Object.keys(aims).length) return no(400, 'Details missing');
 
+  // A sample scene is on every device. The actor's own scene has to travel with the take.
+  const script = given.script ? cleanScript(given.script) : null;
+  if (given.script && (!script || script.id !== given.scene || !script.roles[given.role] || marks.some((m) => !script.lines[m.i]))) return no(400, 'That script could not be read');
+
   const id = secret(), key = secret();
-  const meta = { scene: given.scene, role: given.role, name: text(given.name, 40), question: text(given.question, 300), marks, aims, type: kindOf(file), at: now, expires: now + KEEP, owner: await digest(key) };
+  const meta = { ...(script && { script }), scene: given.scene, role: given.role, name: text(given.name, 40), question: text(given.question, 300), marks, aims, type: kindOf(file), at: now, expires: now + KEEP, owner: await digest(key) };
   await store.put(`${id}/take`, new Uint8Array(await file.arrayBuffer()));
   await store.put(`${id}/meta`, encode(meta));
   return json({ id, key, expires: meta.expires }, 201);
+}
+
+/** Keeps only what a friend or coach needs, in the shape and size expected. */
+function cleanScript(s) {
+  if (!word(s.id) || !Object.hasOwn(LANGS, s.lang) || !Array.isArray(s.lines) || !s.lines.length || s.lines.length > 200) return null;
+  const ids = Object.keys(s.roles ?? {}).filter(word).slice(0, 30);
+  const roles = Object.fromEntries(ids.map((id) => [id, { name: text(s.roles[id]?.name, 60), nameEn: text(s.roles[id]?.nameEn, 60) }]));
+  const cast = Object.fromEntries(ids.map((id) => {
+    const c = s.cast?.[id] ?? {}, voices = VOICES[s.lang].flat();
+    return [id, { speaker: voices.includes(c.speaker) ? c.speaker : voices[0], pace: Number(c.pace) || 1, pitch: Number(c.pitch) || 0 }];
+  }));
+  const lines = s.lines.map((l) => ({ who: l?.who, text: text(l?.text, 700), en: text(l?.en, 1000), feel: word(l?.feel) ?? 'calm', ...(l?.spoken && { spoken: text(l.spoken, 700) }) }));
+  if (lines.some((l) => !ids.includes(l.who) || !l.text)) return null;
+  return { id: s.id, mine: true, lang: s.lang, language: LANGS[s.lang][0], title: text(s.title, 120), titleEn: text(s.titleEn, 120), roles, cast, lines };
 }
 
 async function reply(request, store, id, meta, now) {

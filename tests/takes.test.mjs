@@ -81,3 +81,12 @@ test('one take stops at 30 replies', async () => {
   for (let n = 0; n < 30; n++) assert.equal((await send()).status, 201);
   assert.equal((await send()).status, 429);
 });
+test("the actor's own script travels with the take, and a broken one is refused", async () => {
+  const script = { id: 'myscene', lang: 'hi-IN', title: 'T', titleEn: 'T', roles: { ra: { name: 'A', nameEn: 'A' }, rb: { name: 'B', nameEn: 'B' } }, cast: { ra: { speaker: 'made_up', pace: 1 } }, media: 'x',
+    lines: [{ who: 'ra', text: 'One', feel: 'calm' }, { who: 'rb', text: 'Two', feel: 'hurt' }] };
+  const own = { scene: 'myscene', role: 'rb', marks: [{ i: 1, start: 1, end: 2 }], aims: { 1: 'hurt' }, script };
+  const seen = await (await call('GET', `/api/takes/${(await share(own)).id}`)).json();
+  assert.equal(seen.script.lines[1].text, 'Two');
+  assert.ok(!('media' in seen.script) && seen.script.cast.ra.speaker !== 'made_up');
+  for (const bad of [{ lines: [] }, { lang: 'xx' }, { id: 'other' }, { lines: [{ who: 'zz', text: 'x' }] }]) assert.ok((await share({ ...own, script: { ...script, ...bad } })).error);
+});
