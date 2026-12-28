@@ -3,6 +3,7 @@ import { match } from './match.js';
 import { createCue } from './cue.js';
 import { toWav } from './wav.js';
 import { recorderFor } from './ui.js';
+import { clip, treat } from './clips.js';
 
 const SETTLE = 0.55;   // quiet needed before checking what was said
 const RECHECK = 3;     // in a noisy room it never gets quiet, so check this often anyway
@@ -11,9 +12,9 @@ const MAX_KEEP = 27;   // seconds of sound per check, under the 30 second limit
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
 
 export class Rehearsal extends EventTarget {
-  constructor({ scene, role, stream = null, demo = false, clipBase }) {
+  constructor({ scene, role, stream = null, demo = false }) {
     super();
-    Object.assign(this, { scene, role, stream, demo, clipBase, marks: [], floor: 0.003, live: true });
+    Object.assign(this, { scene, role, stream, demo, marks: [], floor: 0.003, live: true });
   }
 
   emit(type, detail = {}) { this.dispatchEvent(new CustomEvent(type, { detail })); }
@@ -24,11 +25,12 @@ export class Rehearsal extends EventTarget {
     await ctx.audioWorklet.addModule('mic-worklet.js');
     this.clips = {};
     const names = this.scene.lines.flatMap((l, i) => l.who === this.role
-      ? [`hint_${i}`, `full_${i}`, `cover_${i}`, ...(this.demo ? [`line_${i}`] : [])] : [`line_${i}`]);
+      ? [`hint_${i}`, `full_${i}`, ...(l.cover ? [`cover_${i}`] : []), ...(this.demo ? [`line_${i}`] : [])] : [`line_${i}`]);
+    let ready = 0;
     await Promise.all(names.map(async (n) => {
-      const res = await fetch(`${this.clipBase}/${n}.mp3`);
-      if (!res.ok) throw new Error(`Missing clip ${n}`);
-      this.clips[n] = await ctx.decodeAudioData(await res.arrayBuffer());
+      const sound = await ctx.decodeAudioData(await clip(this.scene, n));
+      this.clips[n] = this.scene.mine ? treat(ctx, sound, /^(hint|full)_/.test(n)) : sound;
+      this.emit('ready', { done: ++ready, of: names.length });
     }));
     this.record = ctx.createMediaStreamDestination();
     this.cast = ctx.createGain();
@@ -129,7 +131,7 @@ export class Rehearsal extends EventTarget {
         try {
           const res = await fetch(`api/hear?lang=${this.scene.lang}`, { method: 'POST', headers: { 'content-type': 'audio/wav' }, body: toWav(sound, rate) });
           if (!res.ok) throw new Error(res.status);
-          const m = match(line.text, (await res.json()).text);
+          const m = match(line.spoken ?? line.text, (await res.json()).text);
           if (m.done) done = true;
           this.emit('heard', { i, hit: m.hit });
         } catch {
@@ -172,7 +174,8 @@ export class Rehearsal extends EventTarget {
         if (action === 'cover') {
           this.onSound = null;
           this.emit('cover', { i });
-          await this.play(`cover_${i}`, this.cast);
+          // In the actor's own script nobody makes up new words, so the scene just moves on.
+          if (line.cover) await this.play(`cover_${i}`, this.cast);
           finish('covered');
         } else if (action) whisper(action);
       };
@@ -183,7 +186,7 @@ export class Rehearsal extends EventTarget {
   /** Demo only: a recorded voice stands in for the actor and forgets one line on purpose. */
   async performDemo(i) {
     const mine = this.scene.lines.flatMap((l, n) => (l.who === this.role ? [n] : []));
-    if (i === mine[1]) await new Promise((r) => this.addEventListener('whispered', r, { once: true }));
+    if (i === mine[Math.min(1, mine.length - 1)]) await new Promise((r) => this.addEventListener('whispered', r, { once: true }));
     await sleep(0.5);
     if (this.live) this.play(`line_${i}`, this.voice);
   }
