@@ -1,16 +1,18 @@
 // The only code that sees the Sarvam key. Uses web-standard Request and Response,
 // so the same file runs under Node here and on an edge host later.
+import { takes } from './takes.js';
 
 const MAX_BYTES = 1_000_000; // 30 seconds of 16 kHz mono sound, Sarvam's limit for one request
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
 export async function handle(request, env) {
   const url = new URL(request.url);
-  if (url.pathname !== '/api/hear') return json({ error: 'Not found' }, 404);
-  if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
   // Other websites must not be able to spend this key from a visitor's browser.
   const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== url.host) return json({ error: 'Wrong site' }, 403);
+  if (origin && (!URL.canParse(origin) || new URL(origin).host !== url.host)) return json({ error: 'Wrong site' }, 403);
+  if (/^\/api\/takes(\/|$)/.test(url.pathname)) return takes(request, env.STORE, url.pathname.slice('/api/takes'.length));
+  if (url.pathname !== '/api/hear') return json({ error: 'Not found' }, 404);
+  if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
   if (!env.SARVAM_API_KEY) return json({ error: 'The server has no Sarvam key' }, 500);
 
   if (Number(request.headers.get('content-length')) > MAX_BYTES) return json({ error: 'Too long' }, 413);

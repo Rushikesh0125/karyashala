@@ -4,11 +4,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle } from './api/handler.js';
+import { sweep } from './api/takes.js';
+import { diskStore } from './api/disk-store.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const web = path.join(root, 'web');
 const port = Number(process.env.PORT) || 8130;
 if (!process.env.SARVAM_API_KEY && fs.existsSync(path.join(root, '.env'))) process.loadEnvFile(path.join(root, '.env'));
+
+const env = { SARVAM_API_KEY: process.env.SARVAM_API_KEY, STORE: diskStore(path.join(root, 'takes')) };
+const tidy = () => sweep(env.STORE).catch((e) => console.error('Could not clear old takes:', e.message));
+tidy();
+setInterval(tidy, 3_600_000).unref();
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml' };
 
@@ -17,7 +24,7 @@ http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (url.pathname.startsWith('/api/')) {
       const body = ['GET', 'HEAD'].includes(req.method) ? undefined : req;
-      const out = await handle(new Request(url, { method: req.method, headers: req.headers, body, duplex: 'half' }), process.env);
+      const out = await handle(new Request(url, { method: req.method, headers: req.headers, body, duplex: 'half' }), env);
       res.writeHead(out.status, Object.fromEntries(out.headers));
       return res.end(Buffer.from(await out.arrayBuffer()));
     }
