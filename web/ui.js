@@ -13,6 +13,9 @@ export async function loadScene(id) {
 export const loadScenes = async () => Promise.all((await (await fetch('scenes/index.json')).json()).map(loadScene));
 
 /** Browser recordings don't store their length, and without it you can't jump around in them. */
+// A recording without a picture shows only its controls, not a black box.
+for (const type of ['loadedmetadata', 'resize']) globalThis.document?.addEventListener(type, ({ target: v }) => { if (v.tagName === 'VIDEO') v.classList.toggle('voice', !v.videoWidth); }, true);
+
 export function loadTake(video, src) {
   video.onloadedmetadata = () => {
     if (Number.isFinite(video.duration)) return;
