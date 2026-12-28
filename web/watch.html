@@ -3,16 +3,15 @@
 <head><meta charset="utf-8"><title>Watch a take | The Prompter</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page" id="gone" hidden><header><p class="mark">The Prompter</p></header><p class="lead" id="why"></p></main>
+<nav id="nav"><a class="logo" href="./">The Prompter</a></nav>
+<main class="page" id="gone" hidden><p class="lead" id="why"></p></main>
 <main class="page" id="watch" hidden>
-  <header><p class="mark">The Prompter</p><p id="who"></p></header>
+  <p class="kind" id="who"></p><h1 id="heading"></h1>
   <div class="spread">
-    <section class="setup"><video id="take" controls playsinline></video><p class="lead" id="question"></p><p class="fine">Please don't pass this on. It's a private take, and it's deleted after 7 days.</p></section>
+    <section class="sticky"><video id="take" controls playsinline></video><p class="lead" id="question"></p><p class="fine">Please don't pass this on. It's a private take, and it's deleted after 7 days.</p></section>
     <form id="form">
       <section><h2>What were they feeling?</h2><p class="fine">Go by what you see, not by the words. You'll find out what they were going for after you send.</p><div id="guesses"></div></section>
       <section><h2>Show them how you'd do it</h2><p class="fine">Optional. Pick a line, hear the cue, and act it. Only the actor will see it.</p>
@@ -29,7 +28,7 @@
     </form>
   </div>
 </main>
-<main class="page" id="sent" hidden><header><p class="mark">The Prompter</p></header><h2 id="thanks"></h2><ul id="reveal" class="plain"></ul><p><a class="button" href="./">Act this scene yourself</a></p></main>
+<main class="page" id="sent" hidden><h2 id="thanks"></h2><ul id="reveal" class="plain"></ul><p><a class="button" id="act" href="./">Act this scene yourself</a></p></main>
 <script type="module" src="watch.js"></script>
 </body>
 </html>

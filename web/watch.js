@@ -1,5 +1,5 @@
 // For the friend or coach who opens a shared link.
-import { $, make, clock, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
+import { $, make, clock, FEELINGS, loadScene, loadTake, playPart, openDevices, recorderFor, send } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const LONGEST = 30; // seconds for one demonstrated line
@@ -7,26 +7,30 @@ const show = (which) => { for (const m of document.querySelectorAll('main')) m.h
 let demo = null, busy = null;
 addEventListener('hashchange', () => location.reload());
 
-const [scene, res] = await Promise.all([loadScene(), fetch(api).catch(() => null)]);
+const res = await fetch(api).catch(() => null);
 const take = res?.ok ? await res.json() : null;
-if (!take || take.scene !== scene.id) {
+const scene = take && await loadScene(take.scene);
+if (!scene) {
   $('why').textContent = res && res.status !== 404 ? 'This take could not be opened. Try again in a moment.' : 'This take is gone. Shared takes are deleted after 7 days, or sooner if the actor removes them.';
   show('gone');
 } else open();
 
 function open() {
   const actor = take.name || 'The actor', role = scene.roles[take.role];
-  $('who').textContent = `${actor} as ${role.nameEn} in ${scene.titleEn}`;
+  $('who').textContent = `${scene.titleEn} · ${scene.language}`;
+  $('act').href = `./#${scene.id}`;
+  $('heading').textContent = `${actor} as ${role.nameEn}`;
   $('question').textContent = take.question || 'Watch it once all the way through, then answer below.';
+  $('take').poster = `art/${scene.id}-wide.webp`;
   loadTake($('take'), `${api}/video`);
 
   for (const i of take.ask) {
     const mark = take.marks.find((m) => m.i === i), line = scene.lines[i];
     const play = make('button', { type: 'button', textContent: `Play at ${clock(mark.start)}` });
     play.onclick = () => playPart($('take'), mark);
-    const set = make('fieldset', { className: 'guess' }, make('legend', { lang: 'hi', textContent: line.text }), make('p', { className: 'fine', textContent: line.en }), play);
+    const set = make('fieldset', { className: 'guess' }, make('legend', { lang: scene.lang, textContent: line.text }), make('p', { className: 'fine', textContent: line.en }), play);
     const chips = make('div', { className: 'chips' });
-    for (const [key, label] of Object.entries(scene.feelings)) {
+    for (const [key, label] of Object.entries(FEELINGS)) {
       chips.append(make('label', {}, make('input', { type: 'radio', name: `g${i}`, value: key }), make('span', { textContent: label })));
     }
     set.append(chips);
@@ -111,8 +115,8 @@ $('form').onsubmit = async (e) => {
     const actor = take.name || 'the actor';
     $('thanks').textContent = `Sent to ${actor}.`;
     $('reveal').replaceChildren(...Object.entries(aims).map(([i, aim]) => make('li', {},
-      make('p', { lang: 'hi', textContent: scene.lines[i].text }),
-      make('p', { textContent: `They were going for ${scene.feelings[aim].toLowerCase()}. ${!guesses[i] ? "You didn't guess." : guesses[i] === aim ? 'You saw it too.' : `You saw ${scene.feelings[guesses[i]].toLowerCase()}.`}` }))));
+      make('p', { lang: scene.lang, textContent: scene.lines[i].text }),
+      make('p', { textContent: `They were going for ${FEELINGS[aim].toLowerCase()}. ${!guesses[i] ? "You didn't guess." : guesses[i] === aim ? 'You saw it too.' : `You saw ${FEELINGS[guesses[i]].toLowerCase()}.`}` }))));
     show('sent');
   } catch (err) { $('problem').textContent = err.message; }
   $('send').disabled = $('record').disabled = false;

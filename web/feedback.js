@@ -1,5 +1,5 @@
 // The actor's private page: what people saw, what they said, and how they would play it.
-import { $, make, loadScene, loadTake, playPart, shared } from './ui.js';
+import { $, make, FEELINGS, loadScene, loadTake, playPart, shared } from './ui.js';
 
 const id = location.hash.slice(1), api = `api/takes/${id}`;
 const mine = shared.all().find((t) => t.id === id);
@@ -10,17 +10,20 @@ const demos = new Map();
 let seen = '', timer;
 addEventListener('hashchange', () => location.reload());
 
-const scene = await loadScene();
 const res = mine ? await fetch(api, { headers }).catch(() => null) : null;
 const take = res?.ok ? await res.json() : null;
-if (!take?.aims) {
+const scene = take && await loadScene(take.scene);
+if (!scene || !take.aims) {
   $('why').textContent = !mine ? 'Only the browser that shared this take can open its feedback.'
     : res?.status === 404 ? 'This take is gone. Shared takes are deleted after 7 days.' : 'Your feedback could not be opened. Try again in a moment.';
   if (mine && res?.status === 404) shared.drop(id);
   show('gone');
 } else {
-  $('who').textContent = `Your take as ${scene.roles[take.role].nameEn} in ${scene.titleEn}`;
+  $('who').textContent = `${scene.titleEn} · Your take as ${scene.roles[take.role].nameEn}`;
+  $('heading').textContent = 'What people saw';
+  $('retake').href = `./#${scene.id}`;
   $('expires').textContent = `Deleted automatically on ${new Date(take.expires).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}, with every reply.`;
+  $('take').poster = `art/${scene.id}-wide.webp`;
   loadTake($('take'), `${api}/video`);
   show('feedback');
   await refresh();
@@ -41,14 +44,14 @@ function draw(replies) {
   const lines = [...new Set([...Object.keys(take.aims).map(Number), ...replies.flatMap((r) => (r.demo ? [r.demo.line] : []))])].sort((a, b) => a - b);
   $('lines').replaceChildren(...lines.map((i) => {
     const mark = take.marks.find((m) => m.i === i), aim = take.aims[i];
-    const li = make('li', { className: 'verdict' }, make('p', { lang: 'hi', textContent: scene.lines[i].text }));
+    const li = make('li', { className: 'verdict' }, make('p', { lang: scene.lang, textContent: scene.lines[i].text }));
     const guesses = replies.filter((r) => r.guesses[i]);
     if (aim) {
       const got = guesses.filter((r) => r.guesses[i] === aim).length;
-      li.append(make('p', { className: 'aim', textContent: `You were going for ${scene.feelings[aim].toLowerCase()}.${guesses.length ? ` ${got} of ${guesses.length} saw it.` : ''}` }));
+      li.append(make('p', { className: 'aim', textContent: `You were going for ${FEELINGS[aim].toLowerCase()}.${guesses.length ? ` ${got} of ${guesses.length} saw it.` : ''}` }));
       const by = Object.groupBy ? Object.groupBy(guesses, (r) => r.guesses[i]) : guesses.reduce((o, r) => ((o[r.guesses[i]] ??= []).push(r), o), {});
       li.append(make('ul', { className: 'plain tally' }, ...Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([feel, who]) =>
-        make('li', { className: feel === aim ? 'hit' : '' }, make('b', { textContent: scene.feelings[feel] ?? feel }), ` ${who.map(nameOf).join(', ')}`))));
+        make('li', { className: feel === aim ? 'hit' : '' }, make('b', { textContent: FEELINGS[feel] ?? feel }), ` ${who.map(nameOf).join(', ')}`))));
     }
     const you = make('button', { textContent: 'Play your version' });
     you.onclick = () => playPart($('take'), mark);
