@@ -16,6 +16,15 @@ You need Node 20.12 or newer and a [Sarvam API key](https://indus.sarvam.ai/key-
 
 No microphone? Press **Watch a demo**: a recorded voice plays the actor and forgets a line on purpose. Your key is still needed, because the demo's lines are really checked.
 
+## Put it online
+
+The app also runs on Cloudflare's free plan. You need a Cloudflare account and [Wrangler](https://developers.cloudflare.com/workers/wrangler/) 4.45 or newer.
+
+1. Run `wrangler deploy`. It creates the storage for shared takes.
+2. Run `wrangler secret put SARVAM_API_KEY` and paste your key. It is kept as a secret and never appears in the code or the pages.
+
+Anyone with the address can then use your Sarvam credit, so the hosted copy has limits. All visitors together can use ₹100 a day, which you can change with `DAILY_RUPEES` in `wrangler.jsonc`, and one visitor can use ₹30. When a limit is reached the sample scenes still work, but spoken lines are no longer checked. The amounts are worked out from Sarvam's December 2026 prices and rounded up, so check them if prices change.
+
 ## Bring your own scene
 
 1. Upload a script as a PDF, Word file, text file or photo of the page, or paste it. Or upload a video or sound recording of the scene.
@@ -25,7 +34,7 @@ No microphone? Press **Watch a demo**: a recorded voice plays the actor and forg
 5. The app then compares that reading with your script. Lines whose words don't match are marked, and spoken lines that were left out are listed, so you don't learn the wrong words. For a recording there is no script to compare with, so check it yourself.
 6. You correct anything, choose the voices, and rehearse. Bulbul speaks the other parts, in any size of cast.
 
-Scripts and voices work in Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam, Gujarati, Punjabi, Odia and English. Limits: 20 pages for each file, 10 minutes for each recording, and about 16,000 characters for each scene.
+Scripts and voices work in Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam, Gujarati, Punjabi, Odia and English. Limits: 20 pages for each file, 10 minutes for each recording, and about 16,000 characters for each scene. A shared take can be up to 24 MB, about three minutes of video.
 
 The model is `deepseekv4.1-flash-1214`. In a small test, `sarvam-105b` left out spoken lines.
 
@@ -80,7 +89,8 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 - A recording stays in the browser and is gone when you close the page, unless you save or share it.
 - The sound of your own lines is sent, through this server, to Sarvam to check the words. Coaches' recordings are not sent to Sarvam.
 - A shared take has a link that can't be guessed, but anyone who has the link can watch it. Only the browser that shared it can read replies or delete it.
-- Shared takes and replies are deleted after 7 days. When you run the app yourself they are kept in the `takes/` folder, which Git ignores.
+- Shared takes and replies are deleted after 7 days. When you run the app yourself they are kept in the `takes/` folder, which Git ignores. The hosted copy keeps them on Cloudflare.
+- To limit how much one visitor can use, the hosted copy keeps a scrambled form of their internet address until the next day's first visitor. This app writes no addresses to logs.
 
 ## Files
 
@@ -101,6 +111,8 @@ The app checks words, not feelings. People judge those. Sarvam's speech recognit
 | `web/feedback.js` | The actor's private feedback page |
 | `api/handler.js`, `server.mjs` | Keeps the key private and talks to Sarvam |
 | `api/takes.js`, `api/disk-store.js` | Private links, replies and automatic deletion |
+| `worker.js`, `api/kv-store.js`, `wrangler.jsonc` | The hosted copy, on Cloudflare |
+| `api/meter.js` | Daily limits for the hosted copy |
 | `posters/` | Renders the scene images: seven small 3D sets lit with a light tracer |
 | `voices.py` | Records the cast and whispers (Python and ffmpeg) |
 
@@ -108,4 +120,4 @@ Run the checks with `npm test`.
 
 ## Not built yet
 
-A hosted version (links open only on your own computer until then), classes for academies, and delivery notes.
+Classes for academies, and delivery notes.
