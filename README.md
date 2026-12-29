@@ -6,7 +6,16 @@ Karyashala (कार्यशाला) means workshop.
 
 Karyashala helps actors work in more than one language. Upload a script in any of ten Indian languages or English and rehearse it with an AI cast, even if you can't read the script: every word shows how to say it and every line says what it means. The other characters speak their lines and wait for yours. If you freeze, a voice from the wings whispers your line. Afterwards you watch your take back, and a friend or acting coach can tell you what they saw and show you how they'd play a line.
 
-Built for the Sarvam AI Year-End Hackathon, for the "Learn a New Skill" track. **Work in progress.**
+Built for the Sarvam AI Year-End Hackathon, for the "Learn a New Skill" track.
+
+## Sarvam products used
+
+| Product | What it does here |
+|---|---|
+| Saaras (`saaras:v4`) | Checks the actor's spoken lines, and writes down uploaded scene recordings |
+| Bulbul (`bulbul:v4-flash`) | Speaks the cast's lines, the whispers and single words |
+| Document AI | Reads scripts from PDFs, Word files and photos |
+| Token Factory (`deepseekv4.1-flash-1214`) | Finds the roles, lines, meanings and feelings, and spells out how each word sounds |
 
 ## Run it
 
